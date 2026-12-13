@@ -3,7 +3,7 @@ test("trace a Python reference using the keyboard", async ({ page }) => {
   await page.goto("/#/Concept/3/0");
   await page
     .locator("main")
-    .getByText(/Choose a stage|Loading Python references/)
+    .getByText("Compare your approach")
     .first()
     .scrollIntoViewIfNeeded();
   const flow = page.locator("study-flow");
