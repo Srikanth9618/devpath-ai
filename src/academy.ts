@@ -746,6 +746,21 @@ export class Academy extends Storage {
       )
       .catch(() => this.reminderState.set("Notifications unavailable"));
   }
+  persistence = signal("");
+  async protectStorage() {
+    try {
+      const granted = await navigator.storage.persist();
+      this.persistence.set(
+        granted
+          ? "Persistent storage granted. Clearing site data still removes local records."
+          : "Browser declined persistent storage. Keep a separate JSON backup.",
+      );
+    } catch {
+      this.persistence.set(
+        "Persistent storage unavailable here. Keep a separate JSON backup.",
+      );
+    }
+  }
   backup(kind: string) {
     const d = this.data();
     let body = JSON.stringify({ version: 1, data: d }),

@@ -63,6 +63,17 @@
       }}</a>
     </header>
     <main>
+      @if (
+        owner === "guest" &&
+        github.last() &&
+        !github.connected() &&
+        page !== "Settings"
+      ) {
+        <a class="line" href="#/Settings"
+          >GitHub disconnected · Last sync {{ github.last() }} · Reconnect in
+          Settings</a
+        >
+      }
       @if (conflicts.length) {
         <a class="line" href="#/Settings"
           >Review {{ conflicts.length }} conflicting notes</a
@@ -1114,9 +1125,14 @@
             <article>
               <h2>Backup & restore</h2>
               <p>
-                Guest records live only in this browser. Clearing site storage
-                removes them. Keep a private backup.
+                Clearing site storage removes local records. Choose Export all
+                now and once a month. Keep the dated JSON files privately on
+                another device for at least a year.
               </p>
+              <button (click)="protectStorage()">
+                Request persistent storage
+              </button>
+              <p role="status">{{ persistence() }}</p>
               <div class="chips">
                 @for (
                   k of [
@@ -1196,24 +1212,39 @@
                     set Contents to Read and write. Use a short expiry. Never
                     share the token in chat.
                   </p>
-                  <label
-                    >GitHub sync token<input
-                      #gitKey
-                      type="password"
-                      autocomplete="off"
-                      spellcheck="false"
-                      placeholder="github_pat_…"
-                  /></label>
-                  <button
-                    class="primary"
-                    [disabled]="github.working()"
-                    (click)="github.connect(gitKey)"
+                  <form
+                    (submit)="$event.preventDefault(); github.connect(gitKey)"
                   >
-                    Connect and sync
-                  </button>
+                    <label
+                      >Sync account<input
+                        name="username"
+                        autocomplete="username"
+                        readonly
+                        value="Srikanth9618/devpath-data"
+                    /></label>
+                    <label
+                      >GitHub sync token<input
+                        #gitKey
+                        id="devpath-token"
+                        required
+                        type="password"
+                        autocomplete="current-password"
+                        spellcheck="false"
+                        placeholder="github_pat_…"
+                    /></label>
+                    <button
+                      class="primary"
+                      [disabled]="github.working()"
+                      type="submit"
+                    >
+                      Connect and sync
+                    </button>
+                  </form>
                   <p>
                     The token stays in this tab’s memory. Reconnect after
-                    reloading. Export a JSON backup before first use.
+                    reloading. You can use a trusted password manager to
+                    autofill the token on this device. Never enter your GitHub
+                    password here. Export a JSON backup before first use.
                   </p>
                 } @else {
                   <p>

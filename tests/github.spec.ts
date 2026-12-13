@@ -76,6 +76,8 @@ test("private sync between devices and safe retry", async ({
     expect(writes).toBe(2);
     await page.reload();
     await expect(page.getByLabel("GitHub sync token")).toHaveValue("");
+    await page.goto("/#/Today");
+    await expect(page.getByText(/GitHub disconnected/)).toBeVisible();
   } finally {
     await mobile.close();
   }
