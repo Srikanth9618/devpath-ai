@@ -1,5 +1,7 @@
 # DevPath AI
 
+My Personal AI Engineering Learning Academy
+
 Learn. Practice. Validate. Master.
 
 A personal 120-day engineering study workspace for an experienced Angular developer moving into Python, backend services and AI products. Use it for daily reading, independent exercises, spaced recall, job preparation and portfolio planning. This local release has working guest workflows and concise curriculum coverage. See [implementation status](IMPLEMENTATION_STATUS.md) and [content review](CONTENT_REVIEW.md) for gaps. Study results do not establish professional experience or guarantee job offers.
