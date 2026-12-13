@@ -8,6 +8,7 @@ test("guest study and restore", async ({ page: p }) => {
   await p.getByText("Complete concept", { exact: true }).click();
   await p.getByText("Bookmark", { exact: true }).click();
   await p.getByText("Complete day", { exact: true }).click();
+  await expect(p.getByText("Reopen day")).toBeVisible();
   await expect(p.locator(".save")).toHaveText("Saved locally");
   await p.reload();
   await expect(note).toHaveValue("boundary conversion");
@@ -87,6 +88,13 @@ test("offline lesson", async ({ page, context }) => {
   await page.goto("/#/Lesson/88");
   await expect(page.getByText("What is a cache stampede?")).toBeVisible();
   await page.locator("textarea").fill("offline note");
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(page.locator(".save")).toContainText("Saved locally");
   await page.reload();
   await expect(page.locator("textarea")).toHaveValue("offline note");
 });

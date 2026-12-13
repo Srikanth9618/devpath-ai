@@ -28,12 +28,16 @@ export interface Catalog {
 }
 export type Data = Record<string, string>;
 export function date(time = Date.now()) {
-  return new Intl.DateTimeFormat("en-CA", {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(time);
+  });
+  const parts = formatter.formatToParts(time);
+  return ["year", "month", "day"]
+    .map((type) => parts.find((p) => p.type === type)?.value)
+    .join("-");
 }
 export function plus(start: string, n: number) {
   return new Date(Date.parse(start) + 86400000 * n).toISOString().slice(0, 10);

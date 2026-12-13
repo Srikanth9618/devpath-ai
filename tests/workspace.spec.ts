@@ -49,6 +49,7 @@ test("timer pause and manual log", async ({ page: p }) => {
   await p.getByText("Start timer").click();
   await expect(p.locator("article h2")).not.toHaveText("0 seconds");
   await p.getByText("Pause", { exact: true }).click();
+  await expect(p.getByText("Resume")).toBeVisible();
   await expect(p.locator(".save")).toHaveText("Saved locally");
   const time = await p.locator("article h2").innerText();
   await p.reload();
