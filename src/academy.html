@@ -1,0 +1,1043 @@
+<div
+  class="shell"
+  [class.compact]="collapsed"
+  [class.open]="menu"
+  [attr.data-theme]="read('theme', 'System')"
+>
+  @if (menu) {
+    <button
+      class="shade"
+      aria-label="Close navigation"
+      (click)="menu = false"
+    ></button>
+  }
+  <aside>
+    <a class="brand" href="#/Dashboard"
+      ><img src="mark.svg" width="34" alt="" />DevPath <b>AI</b></a
+    >
+    @for (g of groups; track g) {
+      <small>{{ g[0] }}</small>
+      @for (p of g.slice(1); track p) {
+        <a [href]="'#/' + p" [class.active]="page === p"
+          ><i [attr.data-lucide]="icons[p]"></i
+          >{{
+            p === "Today"
+              ? "Today's
+      learning"
+              : p
+          }}
+          @if (p === "Revision" && due.length) {
+            <b>{{ due.length }}</b>
+          }
+        </a>
+      }
+    }
+  </aside>
+  <div class="main">
+    <header>
+      <button
+        class="plain desktop"
+        aria-label="Toggle sidebar"
+        (click)="collapsed = !collapsed"
+      >
+        <i data-lucide="menu"></i></button
+      ><button
+        class="plain mobile"
+        aria-label="Open navigation"
+        (click)="menu = true"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+      <label class="search"
+        ><i data-lucide="search"></i
+        ><input
+          aria-label="Search academy"
+          placeholder="Search lessons, notes, practice…"
+          [formControl]="query"
+      /></label>
+      <span class="save" role="status">{{
+        online() ? status() : "Offline · " + status()
+      }}</span>
+      <a class="avatar" href="#/Settings" aria-label="Account settings">{{
+        owner === "guest" ? "G" : "A"
+      }}</a>
+    </header>
+    <main>
+      @if (conflicts.length) {
+        <a class="line" href="#/Settings"
+          >Review {{ conflicts.length }} conflicting notes</a
+        >
+      }
+      @if (failed || !ready() || !days.length) {
+        <article>
+          {{ failed ? "Lessons unavailable" : status() }}
+          <button (click)="reload()">Retry</button>
+        </article>
+      } @else {
+        @if (page === "Dashboard") {
+          <div class="row">
+            <div>
+              <small>Personal academy</small>
+              <h1>Learning dashboard</h1>
+            </div>
+            <a class="btn" href="#/Timer"
+              ><i data-lucide="clock"></i
+              >{{
+                read("running")
+                  ? run + "s"
+                  : "Study
+          timer"
+              }}</a
+            >
+          </div>
+          <p>
+            {{
+              owner === "guest"
+                ? "Guest mode · Your work is saved in this browser on
+        this device."
+                : "Account mode · " + status()
+            }}
+          </p>
+          <section class="hero">
+            <div>
+              <em
+                >DAY {{ current }} OF 120 &nbsp; / &nbsp;
+                {{ weeks[weekIndex()] }}</em
+              >
+              <h2>
+                {{
+                  current === 1
+                    ? "Python foundations"
+                    : days[current - 1].topics[0]
+                }}
+              </h2>
+              <p>{{ days[current - 1].topics.slice(0, 4).join(" · ") }}</p>
+              <a class="btn" href="#/Today"
+                >{{
+                  read("done" + current) ? "Review lesson" : "Start learning"
+                }}
+                <i data-lucide="arrow-right"></i
+              ></a>
+            </div>
+            <div class="orbit">
+              <div
+                class="ring"
+                [style.background]="
+                  'conic-gradient(#9cfff1 ' +
+                  percent(completed, 120) +
+                  '%,#ffffff35 0)'
+                "
+              >
+                <div>
+                  <strong>{{ percent(completed, 120) }}%</strong>Complete
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="stats">
+            @for (
+              m of [
+                ["Days complete", completed + " / 120"],
+                [
+                  "Study streak",
+                  chain +
+                    "
+        days",
+                ],
+                ["Time studied", (seconds / 3600).toFixed(1) + " h"],
+                [
+                  "Reviews
+        due",
+                  due.length,
+                ],
+              ];
+              track m[0]
+            ) {
+              <article>
+                <p>{{ m[0] }}</p>
+                <strong>{{ m[1] }}</strong>
+              </article>
+            }
+          </div>
+          <div class="grid2">
+            <article>
+              <div class="row">
+                <h2>Today's plan</h2>
+                <b>{{ total }} min</b>
+              </div>
+              @for (
+                s of [
+                  "English",
+                  "DSA",
+                  "Today",
+                  "Projects",
+                  "Revision",
+                  "Roadmap",
+                ];
+                track s;
+                let i = $index
+              ) {
+                @if (plan[i]) {
+                  <a class="line" [href]="'#/' + s"
+                    ><i [attr.data-lucide]="icons[s]"></i
+                    >{{
+                      i === 0 || i === 1 || i === 2 || i === 4
+                        ? read(
+                            "schedule" + (i === 4 ? 3 : i),
+                            ["07:00", "07:20", "20:30", "", "21:30"][i]
+                          ) +
+                          "
+            · "
+                        : ""
+                    }}{{
+                      [
+                        "English practice",
+                        days[current - 1].dsa,
+                        "Technical
+            lesson",
+                        "CodeTrust AI",
+                        "Recall & revision",
+                        "Weekly
+            planning",
+                      ][i]
+                    }}<span>{{ plan[i] }} min</span></a
+                  >
+                }
+              }
+              <p>
+                {{ today }} · Asia/Kolkata ·
+                {{ (recent(1) / 60).toFixed(1) }} min logged
+              </p>
+            </article>
+            <article>
+              <h2>Quick study</h2>
+              <p>Choose the time you have today.</p>
+              <div class="chips">
+                @for (m of ["Auto", "15", "30", "60", "120", "240"]; track m) {
+                  <button
+                    [class.primary]="read('mode', 'Auto') === m"
+                    (click)="put('mode', m)"
+                  >
+                    {{ m }}
+                  </button>
+                }
+              </div>
+              <h3>Up next</h3>
+              @if (reminders.length) {
+                <a class="line" href="#/Career"
+                  >{{ reminders.length }} application follow-ups due</a
+                >
+              }
+              @if (due.length) {
+                <a href="#/Revision">{{ due.length }} pending reviews →</a>
+              }
+              @if (missed.length) {
+                <a [href]="'#/Lesson/' + missed[0].id"
+                  >Sunday recovery · {{ missed.length }} unfinished</a
+                ><button (click)="shift()">
+                  Extend by {{ missed.length }} days
+                </button>
+              } @else {
+                <p>No overdue lessons.</p>
+              }
+              <a href="#/Roadmap">Explore the roadmap →</a>
+            </article>
+          </div>
+        } @else if (["Today", "Lesson", "Concept"].includes(page)) {
+          <div class="row">
+            <small>Day {{ id }} / 120 · Essential</small
+            ><button (click)="toggle('star' + id)">
+              {{ read("star" + id) ? "Bookmarked" : "Bookmark" }}
+            </button>
+          </div>
+          <h1>{{ day.topics[sub] }}</h1>
+          <nav class="chips">
+            @for (t of day.topics; track $index; let j = $index) {
+              <a
+                class="btn"
+                [class.primary]="j === sub"
+                [href]="'#/Concept/' + id + '/' + j"
+                >{{ read("concept" + id + "_" + j) ? "✓ " : "" }}{{ t }}</a
+              >
+            }
+          </nav>
+          <article class="lesson">
+            @if (id === 1) {
+              <h2>Learn the concept</h2>
+              <p>{{ one[sub][0] }}</p>
+              <pre><code [innerHTML]="one[sub][1] | python"></code></pre>
+              <a [href]="one[sub][2]" target="_blank" rel="noopener noreferrer"
+                >Python reference ↗</a
+              >
+            } @else if (day.notes) {
+              <h2>Learn the concept</h2>
+              <p>{{ quick }}</p>
+              <small>Interview practice · Day {{ id }}</small>
+            }
+            <h2>{{ day.question }}</h2>
+            <p>{{ day.answer }}</p>
+            <a [href]="day.resource" rel="noopener noreferrer" target="_blank"
+              >Further reading ↗</a
+            >
+            <h3>Independent practice</h3>
+            <p>{{ day.exercise }}</p>
+            <details>
+              <summary>Quick recall</summary>
+              {{ quick }} Close this card, explain it without looking and give a
+              counterexample.
+            </details>
+            <button (click)="toggle('concept' + id + '_' + sub)">
+              {{
+                read("concept" + id + "_" + sub)
+                  ? "✓ Concept complete"
+                  : "Complete concept"
+              }}
+            </button>
+          </article>
+          <article>
+            <h2>Personal notes</h2>
+            <label
+              >Explain {{ day.topics[sub] }} in your own words<textarea
+                placeholder="What clicked? What would you test next?"
+                [value]="read(note)"
+                (focus)="versionNote()"
+                (input)="edit($any($event.target).value)"
+              ></textarea>
+            </label>
+            <p>{{ status() }} · {{ read("edited" + note) }}</p>
+            <div class="chips">
+              <button (click)="versionNote(); save()">Save version</button
+              ><button (click)="remove()">Clear note</button>
+            </div>
+            <details>
+              <summary>Markdown preview</summary>
+              <div class="md" [innerHTML]="read(note) | markdown"></div>
+            </details>
+            <label
+              >Tags<input
+                [value]="read('tags' + note)"
+                (input)="put('tags' + note, $any($event.target).value)"
+            /></label>
+            <details>
+              <summary>Note history</summary>
+              @for (k of history(); track k) {
+                <pre>{{ read(k) }}</pre>
+                <button (click)="restoreNote(k)">Restore version</button>
+              } @empty {
+                No saved versions yet.
+              }
+            </details>
+            <details>
+              <summary>Additional notes</summary>
+              @for (k of journal; track k) {
+                <pre>{{ read(k) }}</pre>
+                <button (click)="put(k, '')">Remove entry</button>
+              }
+              <label>New entry<input #entry /></label
+              ><button
+                (click)="
+                  entry.value &&
+                    put('journal' + id + '_' + sub + '_' + now(), entry.value);
+                  entry.value = ''
+                "
+              >
+                Add entry
+              </button>
+            </details>
+            <label
+              >Confidence · {{ read("confidence" + id, "3") }} / 5<input
+                type="range"
+                min="1"
+                max="5"
+                [value]="read('confidence' + id, '3')"
+                (input)="put('confidence' + id, $any($event.target).value)"
+            /></label>
+          </article>
+          <div class="chips">
+            @for (
+              s of ["DSA", "English", "Interviews", "Lab", "Timer"];
+              track s
+            ) {
+              <a class="btn" [href]="'#/' + s + '/' + id">{{ s }}</a>
+            }
+          </div>
+          <footer class="row">
+            @if (id > 1) {
+              <a [href]="'#/Lesson/' + (id - 1)">← Previous</a>
+            }
+            <button class="primary" (click)="complete()">
+              {{ read("done" + id) ? "Reopen day" : "Complete day" }}
+            </button>
+            @if (id < 120) {
+              <a [href]="'#/Lesson/' + (id + 1)">Next day →</a>
+            }
+          </footer>
+        } @else {
+          <h1>{{ page }}</h1>
+          @if (
+            [
+              "DSA",
+              "English",
+              "Lab",
+              "Assessments",
+              "Interviews",
+              "Timer",
+            ].includes(page)
+          ) {
+            <div class="row">
+              <a [href]="'#/Lesson/' + id"
+                >Day {{ id }} · {{ day.topics[0] }}</a
+              >
+              <div class="chips">
+                @if (id > 1) {
+                  <a class="btn" [href]="'#/' + page + '/' + (id - 1)"
+                    >Previous</a
+                  >
+                }
+                @if (id < 120) {
+                  <a class="btn" [href]="'#/' + page + '/' + (id + 1)">Next</a>
+                }
+              </div>
+            </div>
+            <article>
+              @switch (page) {
+                @case ("Timer") {
+                  <h2>{{ run }} seconds</h2>
+                  <button
+                    class="primary"
+                    (click)="
+                      read('running') ? stop() : put('running', '' + now())
+                    "
+                  >
+                    {{
+                      read("running")
+                        ? "Stop & save"
+                        : read("paused")
+                          ? "Resume"
+                          : "Start
+          timer"
+                    }}
+                  </button>
+                  @if (read("running")) {
+                    <button (click)="pause()">Pause</button>
+                  } @else if (read("paused")) {
+                    <button (click)="stop()">Save paused session</button>
+                  }
+                  <button (click)="reset()">Reset</button>
+                  <label
+                    >Category<select
+                      (change)="put('category', $any($event.target).value)"
+                    >
+                      @for (
+                        c of [
+                          "Lesson",
+                          "DSA",
+                          "English",
+                          "Project",
+                          "Interview",
+                          "Revision",
+                        ];
+                        track c
+                      ) {
+                        <option [selected]="read('category', 'Lesson') === c">
+                          {{ c }}
+                        </option>
+                      }
+                    </select></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      [checked]="read('focus')"
+                      (change)="toggle('focus')"
+                    />
+                    Pomodoro · 25 minute focus</label
+                  >
+                  @if (read("focus")) {
+                    <p role="status">
+                      {{
+                        run >= 1500
+                          ? "Take a five-minute break."
+                          : 1500 -
+                            run +
+                            " seconds
+          remaining"
+                      }}
+                    </p>
+                  }
+                  <label
+                    >Manual minutes<input
+                      type="number"
+                      min="1"
+                      max="1440"
+                      #manual /></label
+                  ><button
+                    (click)="log(num(manual.value) * 60); manual.value = ''"
+                  >
+                    Log time
+                  </button>
+                  <p>
+                    Today {{ (recent(1) / 60).toFixed(1) }} / {{ total }} min ·
+                    Last 7 days {{ (recent(7) / 60).toFixed(1) }} min
+                  </p>
+                  <details>
+                    <summary>History</summary>
+                    @for (k of sessions.slice().reverse(); track k) {
+                      <p>
+                        {{ k.split("_")[1] }} · Day {{ k.split("_")[3] }} ·
+                        {{ k.split("_")[4] }} · {{ read(k) }}s
+                      </p>
+                    }
+                  </details>
+                  <p>
+                    {{ sessions.length }} sessions · {{ seconds }} seconds
+                    logged
+                  </p>
+                }
+                @case ("DSA") {
+                  <small>{{
+                    day.review ? "Timed revision" : "Independent coding"
+                  }}</small>
+                  <h2>{{ day.dsa }}</h2>
+                  @if (day.problem; as prob) {
+                    <small
+                      >{{ prob[0][0] === "E" ? "Easy" : "Medium" }} ·
+                      {{ prob[0].slice(2) }}</small
+                    >
+                    <p>{{ prob[1] }}</p>
+                    <details>
+                      <summary>Approach and complexity</summary>
+                      {{ prob[2] }}
+                    </details>
+                  }
+                  <p>
+                    Try independently. State the simplest baseline, write a
+                    failing case and check time and space costs before reading a
+                    solution.
+                  </p>
+                  <a
+                    [href]="
+                      'https://leetcode.com/problems/' + slug(day.dsa) + '/'
+                    "
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Open problem ↗</a
+                  >
+                  @if (day.solution; as sol) {
+                    <p>
+                      Arguments · {{ stringify(sol.input) }} →
+                      {{ stringify(sol.output) }}
+                    </p>
+                    <details>
+                      <summary>Reference solutions</summary>
+                      <p>
+                        Practice signatures use solve. Tree and list arrays
+                        represent nodes with val and left/right or next fields.
+                        Stack and cache examples accept batches of operations. A
+                        one-item cache operation reads a key. First Bad Version
+                        uses a simulated boundary.
+                      </p>
+                      <h3>Python</h3>
+                      <pre><code [innerHTML]="sol.python | python"></code></pre>
+                      <h3>JavaScript</h3>
+                      <pre>{{ sol.javascript }}</pre>
+                    </details>
+                  }
+                }
+                @case ("English") {
+                  <h2>Speak aloud</h2>
+                  <p>{{ day.english }}</p>
+                  <p>
+                    Start with “The problem we saw was…” Give the impact, one
+                    decision and the next check.
+                  </p>
+                }
+                @case ("Interviews") {
+                  <h2>{{ day.question }}</h2>
+                  <details>
+                    <summary>Reveal answer</summary>
+                    <p>{{ day.answer }}</p>
+                  </details>
+                }
+                @case ("Lab") {
+                  <details>
+                    <summary>Machine coding · 45 minutes</summary>
+                    @for (item of machines; track item; let j = $index) {
+                      <details>
+                        <summary>{{ item[0] }}</summary>
+                        <p>{{ item[1] }}</p>
+                        <b>Acceptance check</b>
+                        <p>{{ item[2] }}</p>
+                        <label
+                          >Implementation and test evidence<textarea
+                            [value]="read('machine' + j)"
+                            (input)="
+                              put('machine' + j, $any($event.target).value)
+                            "
+                          ></textarea>
+                        </label>
+                      </details>
+                    }
+                  </details>
+                  <details>
+                    <summary>System design · HLD and LLD</summary>
+                    @for (item of designs; track item; let j = $index) {
+                      <details>
+                        <summary>{{ item[0] }}</summary>
+                        <p>HLD · {{ item[1] }}</p>
+                        <p>LLD · {{ item[2] }}</p>
+                        <label
+                          >Architecture, trade-offs and failure tests<textarea
+                            [value]="read('design' + j)"
+                            (input)="
+                              put('design' + j, $any($event.target).value)
+                            "
+                          ></textarea>
+                        </label>
+                      </details>
+                    }
+                  </details>
+                  <h2>{{ labs[(id - 1) % labs.length][0] }}</h2>
+                  <p>
+                    Find a failing case. Write a fix independently and describe
+                    the regression test.
+                  </p>
+                  <pre>{{ labs[(id - 1) % labs.length][1] }}</pre>
+                  <details>
+                    <summary>Review findings</summary>
+                    {{ labs[(id - 1) % labs.length][2] }}
+                  </details>
+                }
+                @case ("Assessments") {
+                  <h2>{{ day.exercise }}</h2>
+                  <p>Self-assessment · {{ score() }}%</p>
+                  @for (
+                    t of [
+                      "Implemented without AI",
+                      "Passed boundary cases",
+                      "Explained
+        trade-offs",
+                      "Demonstrated recovery",
+                    ];
+                    track t;
+                    let j = $index
+                  ) {
+                    <label
+                      ><input
+                        type="checkbox"
+                        [checked]="read('test' + id + '_' + j)"
+                        (change)="toggle('test' + id + '_' + j)"
+                      />
+                      {{ t }}</label
+                    >
+                  }
+                }
+              }
+              @if (page !== "Timer") {
+                <label
+                  >Your attempt and reflection<textarea
+                    [value]="read(page.toLowerCase() + id)"
+                    (input)="
+                      put(page.toLowerCase() + id, $any($event.target).value)
+                    "
+                  ></textarea>
+                </label>
+                <button (click)="toggle('attempt' + page + id)">
+                  {{
+                    read("attempt" + page + id)
+                      ? "✓ Practiced"
+                      : "Mark practiced"
+                  }}
+                </button>
+              }
+            </article>
+          } @else if (page === "Projects") {
+            <p>
+              CodeTrust AI · Build with public or synthetic data. Record actual
+              measurements only.
+            </p>
+            @for (t of projects; track t; let j = $index) {
+              <details>
+                <summary>
+                  {{ read("projectDone" + j) ? "✓ " : "" }}{{ j + 1 }} · {{ t }}
+                </summary>
+                <p>{{ milestones[j][0] }}</p>
+                <h3>Acceptance check</h3>
+                <p>{{ milestones[j][1] }}</p>
+                @if (j > 0) {
+                  <p>Previous milestone · {{ projects[j - 1] }}</p>
+                }
+                <p>Record evidence below.</p>
+                @for (
+                  f of ["GitHub URL", "Measured results", "Notes"];
+                  track f
+                ) {
+                  <label
+                    >{{ f
+                    }}<input
+                      [value]="read('project' + j + '_' + $index)"
+                      (input)="
+                        put(
+                          'project' + j + '_' + $index,
+                          $any($event.target).value
+                        )
+                      "
+                  /></label>
+                }
+                <button (click)="toggle('projectDone' + j)">
+                  Toggle complete
+                </button>
+              </details>
+            }
+          } @else if (page === "Career") {
+            <article>
+              <h2>Hyderabad applications</h2>
+              <details>
+                <summary>Target mix</summary>
+                @for (
+                  t of [
+                    "Full-stack with AI",
+                    "Frontend on AI products",
+                    "Applied
+          AI",
+                  ];
+                  track t;
+                  let i = $index
+                ) {
+                  <label
+                    >{{ t }} (%)<input
+                      type="number"
+                      min="0"
+                      max="100"
+                      [value]="read('priority' + i, ['45', '35', '20'][i])"
+                      (input)="put('priority' + i, $any($event.target).value)"
+                  /></label>
+                }
+                @if (
+                  num(read("priority0", "45")) +
+                    num(read("priority1", "35")) +
+                    num(read("priority2", "20")) !==
+                  100
+                ) {
+                  <p>Adjust the total to 100%.</p>
+                }
+              </details>
+              @for (job of reminders; track job) {
+                <p>
+                  Follow up · {{ read(job + "_0") }} · {{ read(job + "_11") }}
+                </p>
+              }
+              <p>
+                Collect roles → update portfolio → seek referrals → practice
+                interviews. Confirm written terms before resigning.
+              </p>
+              <details>
+                <summary>Employer portals</summary>
+                @for (url of portals; track url) {
+                  <a
+                    class="line"
+                    [href]="'https://' + url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ url }} ↗</a
+                  >
+                }
+              </details>
+              <button class="primary" (click)="addJob()">
+                Add application
+              </button>
+              @for (k of jobs; track k) {
+                <details>
+                  <summary>
+                    {{ read(k + "_0", "New application") }} · {{ read(k) }}
+                  </summary>
+                  <label
+                    >Stage<select (change)="put(k, $any($event.target).value)">
+                      @for (s of stages; track s) {
+                        <option [selected]="read(k) === s">{{ s }}</option>
+                      }
+                    </select></label
+                  >
+                  @for (f of fields; track f; let j = $index) {
+                    <label
+                      >{{ f
+                      }}<input
+                        [type]="[7, 10, 11].includes(j) ? 'date' : 'text'"
+                        [value]="read(k + '_' + j, j === 2 ? 'Hyderabad' : '')"
+                        (input)="put(k + '_' + j, $any($event.target).value)"
+                    /></label>
+                  }
+                </details>
+              }
+            </article>
+            <article>
+              <h2>Compensation · ₹ lakh</h2>
+              <p>
+                Target change
+                {{ hike(num(read("pay0", "14")), num(read("pay1", "25"))) }}
+              </p>
+              <div class="grid2">
+                @for (
+                  f of [
+                    "Current annual CTC",
+                    "Expected annual
+          CTC",
+                    "Fixed",
+                    "Variable",
+                    "Joining bonus (once)",
+                    "Annual equity",
+                    "Other
+          annual",
+                    "Notice period (days)",
+                  ];
+                  track f;
+                  let j = $index
+                ) {
+                  <label
+                    >{{ f
+                    }}<input
+                      type="number"
+                      min="0"
+                      [value]="
+                        read(
+                          'pay' + j,
+                          ['14', '25', '0', '0', '0', '0', '0', '60'][j]
+                        )
+                      "
+                      (input)="put('pay' + j, $any($event.target).value)"
+                  /></label>
+                }
+              </div>
+              <p>
+                Recurring total
+                {{
+                  num(read("pay2")) +
+                    num(read("pay3")) +
+                    num(read("pay5")) +
+                    num(read("pay6"))
+                }}. Practice asking “Could we discuss the fixed component
+                separately from the joining bonus?”
+              </p>
+            </article>
+          } @else if (page === "Analytics") {
+            <article>
+              <h2>{{ completed }} of 120 days complete</h2>
+              <canvas aria-label="Completed days per week" role="img"></canvas>
+              <p>
+                {{ seconds }} seconds studied · {{ due.length }} due for recall
+                · {{ missed.length }} unfinished past days
+              </p>
+            </article>
+          } @else if (
+            ["Settings", "Login", "Register", "Recover"].includes(page)
+          ) {
+            <article>
+              <h2>Preferences</h2>
+              <p>Study times in Asia/Kolkata</p>
+              <div class="grid2">
+                @for (
+                  item of ["English", "DSA", "Technical study", "Revision"];
+                  track item;
+                  let i = $index
+                ) {
+                  <label
+                    >{{ item
+                    }}<input
+                      type="time"
+                      [value]="
+                        read(
+                          'schedule' + i,
+                          ['07:00', '07:20', '20:30', '21:30'][i]
+                        )
+                      "
+                      (change)="put('schedule' + i, $any($event.target).value)"
+                  /></label>
+                }
+              </div>
+              <label
+                >Start date<input
+                  type="date"
+                  min="1900-01-01"
+                  max="9998-12-31"
+                  [value]="start"
+                  (change)="
+                    $any($event.target).validity.valid &&
+                      $any($event.target).value &&
+                      put('start', $any($event.target).value)
+                  "
+              /></label>
+              <label
+                >Theme<select
+                  (change)="put('theme', $any($event.target).value)"
+                >
+                  @for (t of ["System", "Light", "Dark"]; track t) {
+                    <option [selected]="read('theme', 'System') === t">
+                      {{ t }}
+                    </option>
+                  }
+                </select></label
+              >
+            </article>
+            <article>
+              <h2>Backup & restore</h2>
+              <p>
+                Guest records live only in this browser. Clearing site storage
+                removes them. Keep a private backup.
+              </p>
+              <div class="chips">
+                @for (
+                  k of [
+                    "all",
+                    "notes",
+                    "session",
+                    "dsa",
+                    "interview",
+                    "project",
+                    "job",
+                    "calendar",
+                  ];
+                  track k
+                ) {
+                  <button (click)="backup(k)">Export {{ k }}</button>
+                }
+              </div>
+              <label
+                >Import mode<select #mode>
+                  <option>Merge</option>
+                  <option>Replace</option>
+                </select></label
+              >
+              <label
+                >Version 1 JSON<input
+                  type="file"
+                  accept=".json"
+                  (change)="restore($any($event.target).files[0], mode.value)"
+              /></label>
+              @for (k of conflicts; track k) {
+                <p>Other version · {{ k }}</p>
+                <pre>{{ read(k) }}</pre>
+                <button (click)="put(k, '')">Keep current</button
+                ><button
+                  (click)="
+                    put(k.split('_').slice(1, -1).join('_'), read(k));
+                    put(k, '')
+                  "
+                >
+                  Use this version
+                </button>
+              }
+            </article>
+            <article>
+              <h2>Account</h2>
+              @if (!cloud) {
+                <p>
+                  Guest mode · Set up Supabase in public/config.json to enable
+                  sign-in and sync.
+                </p>
+              } @else {
+                <label>Email<input type="email" #email /></label
+                ><label>Password<input type="password" #pw /></label>
+                <div class="chips">
+                  @for (
+                    a of owner === "guest"
+                      ? ["Login", "Register", "Recover"]
+                      : ["Logout", "Password", "Delete"];
+                    track a
+                  ) {
+                    <button (click)="auth(a, email.value, pw.value)">
+                      {{ a === "Password" ? "Update password" : a }}
+                    </button>
+                  }
+                  @if (owner !== "guest") {
+                    <button (click)="sync()">Sync now</button
+                    ><button (click)="migrate()">Merge guest data</button>
+                  }
+                </div>
+              }
+            </article>
+          } @else if (page === "Not found") {
+            <a href="#/Dashboard">Return home</a>
+          } @else {
+            <nav class="chips">
+              @for (t of tracks; track t) {
+                <a class="btn" [href]="'#/' + t">{{ t }}</a>
+              }
+            </nav>
+            <label
+              >Show<select (change)="filter = $any($event.target).value">
+                @for (t of filters; track t) {
+                  <option [selected]="filter === t">{{ t }}</option>
+                }
+              </select></label
+            >
+            @if (page === "Search" && q) {
+              @for (t of projects; track t) {
+                @if (t.toLowerCase().includes(q.toLowerCase())) {
+                  <a class="line" href="#/Projects">{{ t }}</a>
+                }
+              }
+            }
+            @for (d of results; track d.id) {
+              <article>
+                <div class="row">
+                  <small>Day {{ d.id }} · {{ plus(start, d.id - 1) }}</small>
+                  @if (read("done" + d.id)) {
+                    <b>✓ Complete</b>
+                  }
+                </div>
+                <a class="title" [href]="'#/Lesson/' + d.id">{{
+                  d.topics[0]
+                }}</a>
+                @if (page === "Revision") {
+                  <p>Due {{ read("due" + d.id) }}</p>
+                  <details>
+                    <summary>{{ d.question }}</summary>
+                    <p>{{ d.answer }}</p>
+                    <a [href]="'#/Lesson/' + d.id">Review explanation</a>
+                    @for (k of notes(d.id); track k) {
+                      <p>{{ read(k) }}</p>
+                    }
+                    <div class="chips">
+                      @for (
+                        r of ["Forgot", "Difficult", "Good", "Easy"];
+                        track r
+                      ) {
+                        <button (click)="rate(d.id, $index)">
+                          {{ r }}
+                        </button>
+                      }
+                    </div>
+                  </details>
+                } @else {
+                  <p>
+                    @for (topic of d.topics; track $index) {
+                      <a [href]="'#/Concept/' + d.id + '/' + $index">{{
+                        topic
+                      }}</a>{{ $last ? "" : " · " }}
+                    }
+                  </p>
+                  <a [href]="'#/DSA/' + d.id">{{ d.dsa }}</a> ·
+                  <a [href]="'#/Interviews/' + d.id">{{ d.question }}</a>
+                }
+                @if (page === "Notes" || page === "Search") {
+                  @for (k of notes(d.id); track k) {
+                    <a
+                      class="line"
+                      [href]="'#/Concept/' + d.id + '/' + k.split('_')[1]"
+                      >{{ read(k) }}</a
+                    >
+                  }
+                }
+              </article>
+            } @empty {
+              <article>
+                No matching records yet.
+                <a href="#/Today">Open today’s lesson</a>
+              </article>
+            }
+          }
+        }
+      }
+    </main>
+  </div>
+</div>

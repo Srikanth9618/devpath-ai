@@ -1,0 +1,1500 @@
+{
+  "days": [
+    {
+      "id": 1,
+      "topics": [
+        "Python installation",
+        "Interpreter and execution",
+        "Variables",
+        "Basic data types",
+        "Type inspection",
+        "Input and output",
+        "Dynamic typing",
+        "Comparison with JavaScript",
+        "Big-O fundamentals",
+        "Salary calculator exercise"
+      ],
+      "dsa": "Two Sum",
+      "review": false
+    },
+    {
+      "id": 2,
+      "topics": [
+        "Arithmetic operators",
+        "Comparison operators",
+        "Logical operators",
+        "Conditional statements",
+        "Loops",
+        "Range",
+        "Break and continue",
+        "Input validation",
+        "Number guessing application"
+      ],
+      "dsa": "Contains Duplicate",
+      "review": false
+    },
+    {
+      "id": 3,
+      "topics": [
+        "Lists",
+        "Tuples",
+        "Sets",
+        "Dictionaries",
+        "Mutability",
+        "Collection methods",
+        "Collection selection",
+        "Time complexity of common operations",
+        "Word-frequency counter"
+      ],
+      "dsa": "Valid Anagram",
+      "review": false
+    },
+    {
+      "id": 4,
+      "topics": [
+        "Functions",
+        "Parameters",
+        "Return values",
+        "Positional arguments",
+        "Keyword arguments",
+        "Default arguments",
+        "Variable-length arguments",
+        "Scope",
+        "Reusable utility functions"
+      ],
+      "dsa": "Best Time to Buy and Sell Stock",
+      "review": false
+    },
+    {
+      "id": 5,
+      "topics": [
+        "Strings",
+        "String methods",
+        "Slicing",
+        "Comprehensions",
+        "References",
+        "Shallow and deep copying",
+        "Text-processing utility"
+      ],
+      "dsa": "Valid Palindrome",
+      "review": false
+    },
+    {
+      "id": 6,
+      "topics": [
+        "File handling",
+        "Context manager introduction",
+        "JSON",
+        "CSV",
+        "File validation",
+        "Expense tracker project"
+      ],
+      "dsa": "Majority Element",
+      "review": false
+    },
+    {
+      "id": 7,
+      "topics": [
+        "Python assessment",
+        "Independent coding",
+        "Debugging",
+        "Revision",
+        "Backlog recovery",
+        "Weekly English presentation"
+      ],
+      "dsa": "Two Sum",
+      "review": true
+    },
+    {
+      "id": 8,
+      "topics": [
+        "Classes",
+        "Objects",
+        "Constructors",
+        "Self",
+        "Instance attributes",
+        "Class attributes",
+        "Employee management example"
+      ],
+      "dsa": "Move Zeroes",
+      "review": false
+    },
+    {
+      "id": 9,
+      "topics": [
+        "Inheritance",
+        "Composition",
+        "Encapsulation",
+        "Polymorphism",
+        "Abstraction",
+        "Composition versus inheritance",
+        "Notification service design"
+      ],
+      "dsa": "Merge Sorted Array",
+      "review": false
+    },
+    {
+      "id": 10,
+      "topics": [
+        "Exceptions",
+        "Try, except, else and finally",
+        "Custom exceptions",
+        "Context managers",
+        "Error propagation",
+        "Failure handling"
+      ],
+      "dsa": "Remove Duplicates from Sorted Array",
+      "review": false
+    },
+    {
+      "id": 11,
+      "topics": [
+        "Modules",
+        "Packages",
+        "Virtual environments",
+        "Pip",
+        "Dependency management",
+        "Project structure",
+        "Configuration management"
+      ],
+      "dsa": "Intersection of Two Arrays",
+      "review": false
+    },
+    {
+      "id": 12,
+      "topics": [
+        "Type hints",
+        "Dataclasses",
+        "Decorators",
+        "Higher-order functions",
+        "Function metadata",
+        "Static analysis fundamentals"
+      ],
+      "dsa": "Group Anagrams",
+      "review": false
+    },
+    {
+      "id": 13,
+      "topics": [
+        "Iterators",
+        "Generators",
+        "Lazy evaluation",
+        "Memory efficiency",
+        "Async fundamentals",
+        "Concurrency versus parallelism"
+      ],
+      "dsa": "Product of Array Except Self",
+      "review": false
+    },
+    {
+      "id": 14,
+      "topics": [
+        "Pytest",
+        "Assertions",
+        "Test cases",
+        "Debugging",
+        "Python assessment",
+        "Independent implementation"
+      ],
+      "dsa": "Move Zeroes",
+      "review": true
+    },
+    {
+      "id": 15,
+      "topics": [
+        "HTTP",
+        "REST",
+        "Client-server architecture",
+        "Request-response lifecycle",
+        "HTTP methods",
+        "Status codes",
+        "Headers",
+        "First FastAPI endpoint"
+      ],
+      "dsa": "Binary Search",
+      "review": false
+    },
+    {
+      "id": 16,
+      "topics": [
+        "FastAPI routing",
+        "Path parameters",
+        "Query parameters",
+        "Filtering",
+        "Pagination introduction"
+      ],
+      "dsa": "Search Insert Position",
+      "review": false
+    },
+    {
+      "id": 17,
+      "topics": [
+        "Pydantic",
+        "Request schemas",
+        "Response schemas",
+        "Serialization",
+        "Input validation",
+        "Invalid request handling"
+      ],
+      "dsa": "First Bad Version",
+      "review": false
+    },
+    {
+      "id": 18,
+      "topics": [
+        "CRUD",
+        "RESTful API conventions",
+        "Error handling",
+        "Response models",
+        "Consistent API contracts"
+      ],
+      "dsa": "Valid Parentheses",
+      "review": false
+    },
+    {
+      "id": 19,
+      "topics": [
+        "Dependency injection",
+        "Service layers",
+        "Repository patterns",
+        "Separation of concerns",
+        "SOLID introduction",
+        "Backend project architecture"
+      ],
+      "dsa": "Min Stack",
+      "review": false
+    },
+    {
+      "id": 20,
+      "topics": [
+        "Async endpoints",
+        "External API integration",
+        "HTTP clients",
+        "Timeouts",
+        "Error recovery",
+        "Angular and FastAPI integration"
+      ],
+      "dsa": "Daily Temperatures",
+      "review": false
+    },
+    {
+      "id": 21,
+      "topics": [
+        "API testing",
+        "TestClient",
+        "Integration testing",
+        "Debugging",
+        "Backend assessment"
+      ],
+      "dsa": "Binary Search",
+      "review": true
+    },
+    {
+      "id": 22,
+      "topics": [
+        "PostgreSQL",
+        "Relational databases",
+        "Tables",
+        "Data types",
+        "SELECT",
+        "WHERE",
+        "Filtering"
+      ],
+      "dsa": "Reverse Linked List",
+      "review": false
+    },
+    {
+      "id": 23,
+      "topics": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "Aggregation",
+        "GROUP BY",
+        "HAVING",
+        "Subqueries"
+      ],
+      "dsa": "Merge Two Sorted Lists",
+      "review": false
+    },
+    {
+      "id": 24,
+      "topics": [
+        "Primary keys",
+        "Foreign keys",
+        "Relationships",
+        "Constraints",
+        "Normalization",
+        "Schema design"
+      ],
+      "dsa": "Linked List Cycle",
+      "review": false
+    },
+    {
+      "id": 25,
+      "topics": [
+        "SQLAlchemy",
+        "ORM",
+        "Sessions",
+        "Repositories",
+        "Database migrations",
+        "Alembic fundamentals"
+      ],
+      "dsa": "Middle of the Linked List",
+      "review": false
+    },
+    {
+      "id": 26,
+      "topics": [
+        "Transactions",
+        "ACID",
+        "Indexes",
+        "Query plans",
+        "N+1 query problems",
+        "Database performance"
+      ],
+      "dsa": "Remove Nth Node From End of List",
+      "review": false
+    },
+    {
+      "id": 27,
+      "topics": [
+        "Authentication",
+        "Authorization",
+        "Password hashing",
+        "Access control",
+        "Secure authentication libraries",
+        "Full-stack integration"
+      ],
+      "dsa": "Reverse Linked List",
+      "review": true
+    },
+    {
+      "id": 28,
+      "topics": [
+        "Month 1 assessment",
+        "Python mock interview",
+        "SQL mock interview",
+        "Full-stack application demonstration",
+        "Independent API implementation",
+        "Monthly readiness review"
+      ],
+      "dsa": "Merge Two Sorted Lists",
+      "review": true
+    },
+    {
+      "id": 29,
+      "topics": [
+        "Artificial intelligence",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI",
+        "Supervised and unsupervised learning",
+        "AI application engineering versus model training"
+      ],
+      "dsa": "Maximum Subarray",
+      "review": false
+    },
+    {
+      "id": 30,
+      "topics": [
+        "Neural network fundamentals",
+        "Transformers",
+        "Attention",
+        "Model inference",
+        "Conceptual model architecture"
+      ],
+      "dsa": "Maximum Average Subarray I",
+      "review": false
+    },
+    {
+      "id": 31,
+      "topics": [
+        "Tokenization",
+        "Context windows",
+        "Model limitations",
+        "Hallucinations",
+        "Token usage"
+      ],
+      "dsa": "Longest Substring Without Repeating Characters",
+      "review": false
+    },
+    {
+      "id": 32,
+      "topics": [
+        "LLM APIs",
+        "Model selection",
+        "Model parameters",
+        "Temperature",
+        "Python SDK integration",
+        "API error handling"
+      ],
+      "dsa": "Minimum Size Subarray Sum",
+      "review": false
+    },
+    {
+      "id": 33,
+      "topics": [
+        "Prompt design",
+        "System instructions",
+        "Structured outputs",
+        "JSON schemas",
+        "Pydantic validation",
+        "Output reliability"
+      ],
+      "dsa": "Permutation in String",
+      "review": false
+    },
+    {
+      "id": 34,
+      "topics": [
+        "Streaming responses",
+        "Server-sent events",
+        "Cancellation",
+        "Retries",
+        "Timeouts",
+        "Angular AI chat integration"
+      ],
+      "dsa": "Maximum Subarray",
+      "review": true
+    },
+    {
+      "id": 35,
+      "topics": [
+        "LLM assessment",
+        "Hallucination testing",
+        "Independent AI application implementation",
+        "Revision"
+      ],
+      "dsa": "Maximum Average Subarray I",
+      "review": true
+    },
+    {
+      "id": 36,
+      "topics": [
+        "Embeddings",
+        "Vectors",
+        "Semantic similarity",
+        "Cosine similarity",
+        "Embedding model selection"
+      ],
+      "dsa": "Flood Fill",
+      "review": false
+    },
+    {
+      "id": 37,
+      "topics": [
+        "Document ingestion",
+        "Document parsing",
+        "Text extraction",
+        "Metadata",
+        "File validation"
+      ],
+      "dsa": "Maximum Depth of Binary Tree",
+      "review": false
+    },
+    {
+      "id": 38,
+      "topics": [
+        "Chunking",
+        "Chunk size",
+        "Chunk overlap",
+        "Semantic chunking concepts",
+        "Chunking trade-offs"
+      ],
+      "dsa": "Invert Binary Tree",
+      "review": false
+    },
+    {
+      "id": 39,
+      "topics": [
+        "Vector databases",
+        "PostgreSQL pgvector",
+        "Similarity search",
+        "Vector indexing fundamentals"
+      ],
+      "dsa": "Same Tree",
+      "review": false
+    },
+    {
+      "id": 40,
+      "topics": [
+        "Retrieval pipeline",
+        "Context selection",
+        "Prompt augmentation",
+        "Retrieval limitations"
+      ],
+      "dsa": "Diameter of Binary Tree",
+      "review": false
+    },
+    {
+      "id": 41,
+      "topics": [
+        "Document question-answering",
+        "Source citations",
+        "Grounded responses",
+        "Angular RAG interface"
+      ],
+      "dsa": "Binary Tree Level Order Traversal",
+      "review": false
+    },
+    {
+      "id": 42,
+      "topics": [
+        "RAG assessment",
+        "Evaluation dataset creation",
+        "Retrieval quality",
+        "Architecture presentation"
+      ],
+      "dsa": "Flood Fill",
+      "review": true
+    },
+    {
+      "id": 43,
+      "topics": [
+        "Retrieval precision",
+        "Recall",
+        "Hit rate",
+        "Evaluation methodology"
+      ],
+      "dsa": "Validate Binary Search Tree",
+      "review": false
+    },
+    {
+      "id": 44,
+      "topics": [
+        "Keyword search",
+        "Semantic search",
+        "Metadata filtering",
+        "Search trade-offs"
+      ],
+      "dsa": "Search in a Binary Search Tree",
+      "review": false
+    },
+    {
+      "id": 45,
+      "topics": [
+        "Hybrid retrieval",
+        "Reranking",
+        "Ranking quality",
+        "Latency considerations"
+      ],
+      "dsa": "Kth Smallest Element in a BST",
+      "review": false
+    },
+    {
+      "id": 46,
+      "topics": [
+        "Groundedness",
+        "Answer relevance",
+        "Factual accuracy",
+        "Human evaluation",
+        "Limitations of LLM-as-judge evaluation"
+      ],
+      "dsa": "Lowest Common Ancestor of a BST",
+      "review": false
+    },
+    {
+      "id": 47,
+      "topics": [
+        "Unanswerable questions",
+        "Abstention",
+        "Hallucination mitigation",
+        "Insufficient context handling"
+      ],
+      "dsa": "Kth Largest Element in an Array",
+      "review": false
+    },
+    {
+      "id": 48,
+      "topics": [
+        "Evaluation datasets",
+        "Regression testing",
+        "Ragas",
+        "DeepEval",
+        "Evaluation thresholds"
+      ],
+      "dsa": "Top K Frequent Elements",
+      "review": false
+    },
+    {
+      "id": 49,
+      "topics": [
+        "Compare two RAG configurations",
+        "Measure actual improvements",
+        "Document evaluation results",
+        "Weekly assessment"
+      ],
+      "dsa": "Validate Binary Search Tree",
+      "review": true
+    },
+    {
+      "id": 50,
+      "topics": [
+        "Function calling",
+        "Tool schemas",
+        "Structured arguments",
+        "Tool result validation"
+      ],
+      "dsa": "Number of Islands",
+      "review": false
+    },
+    {
+      "id": 51,
+      "topics": [
+        "Deterministic workflows",
+        "Autonomous agents",
+        "When to use agents",
+        "When not to use agents"
+      ],
+      "dsa": "Max Area of Island",
+      "review": false
+    },
+    {
+      "id": 52,
+      "topics": [
+        "LangGraph",
+        "Nodes",
+        "Edges",
+        "State",
+        "Conditional routing"
+      ],
+      "dsa": "Find if Path Exists in Graph",
+      "review": false
+    },
+    {
+      "id": 53,
+      "topics": [
+        "Agent memory",
+        "State persistence",
+        "Checkpointing",
+        "Workflow recovery"
+      ],
+      "dsa": "Rotting Oranges",
+      "review": false
+    },
+    {
+      "id": 54,
+      "topics": [
+        "Human-in-the-loop",
+        "Tool permissions",
+        "Least privilege",
+        "Approval workflows",
+        "Execution boundaries"
+      ],
+      "dsa": "Course Schedule",
+      "review": false
+    },
+    {
+      "id": 55,
+      "topics": [
+        "Model Context Protocol",
+        "MCP clients and servers",
+        "Read-only tool integration",
+        "Trust boundaries"
+      ],
+      "dsa": "Number of Islands",
+      "review": true
+    },
+    {
+      "id": 56,
+      "topics": [
+        "Month 2 assessment",
+        "AI engineering mock interview",
+        "RAG demonstration",
+        "Controlled agent demonstration",
+        "Architecture and trade-off discussion"
+      ],
+      "dsa": "Max Area of Island",
+      "review": true
+    },
+    {
+      "id": 57,
+      "topics": [
+        "JavaScript execution context",
+        "Call stack",
+        "Scope",
+        "Hoisting",
+        "Closures",
+        "Memory implications",
+        "Scenario-based coding"
+      ],
+      "dsa": "Subsets",
+      "review": false
+    },
+    {
+      "id": 58,
+      "topics": [
+        "Event loop",
+        "Microtasks",
+        "Macrotasks",
+        "Promises",
+        "Async-await",
+        "Concurrency",
+        "Race conditions",
+        "Error handling"
+      ],
+      "dsa": "Subsets II",
+      "review": false
+    },
+    {
+      "id": 59,
+      "topics": [
+        "TypeScript generics",
+        "Utility types",
+        "Type narrowing",
+        "Interfaces",
+        "Discriminated unions",
+        "Advanced type-safe API design"
+      ],
+      "dsa": "Permutations",
+      "review": false
+    },
+    {
+      "id": 60,
+      "topics": [
+        "Angular Signals",
+        "RxJS",
+        "Dependency injection",
+        "Change detection",
+        "OnPush",
+        "Component communication",
+        "State management",
+        "Memory leaks"
+      ],
+      "dsa": "Combination Sum",
+      "review": false
+    },
+    {
+      "id": 61,
+      "topics": [
+        "Streaming AI interfaces",
+        "Cancellation",
+        "Accessibility",
+        "Responsive design",
+        "Semantic HTML",
+        "CSS layout",
+        "Frontend performance",
+        "Browser rendering"
+      ],
+      "dsa": "Letter Combinations of a Phone Number",
+      "review": false
+    },
+    {
+      "id": 62,
+      "topics": [
+        "React fundamentals",
+        "Components",
+        "Props",
+        "State",
+        "Hooks",
+        "Angular versus React",
+        "Small React API integration"
+      ],
+      "dsa": "Subsets",
+      "review": true
+    },
+    {
+      "id": 63,
+      "topics": [
+        "Frontend machine coding",
+        "Angular interview assessment",
+        "Frontend system design",
+        "Independent implementation without AI"
+      ],
+      "dsa": "Subsets II",
+      "review": true
+    },
+    {
+      "id": 64,
+      "topics": [
+        "Requirement analysis",
+        "Acceptance criteria",
+        "Code review",
+        "SOLID principles",
+        "Clean architecture",
+        "Maintainability",
+        "Low-level design fundamentals"
+      ],
+      "dsa": "Climbing Stairs",
+      "review": false
+    },
+    {
+      "id": 65,
+      "topics": [
+        "Unit testing",
+        "Fixtures",
+        "Parameterization",
+        "Edge cases",
+        "Boundary conditions",
+        "Test-driven development fundamentals"
+      ],
+      "dsa": "Min Cost Climbing Stairs",
+      "review": false
+    },
+    {
+      "id": 66,
+      "topics": [
+        "Mocking",
+        "Dependency injection for testing",
+        "API integration tests",
+        "LLM provider mocks",
+        "Contract testing concepts"
+      ],
+      "dsa": "House Robber",
+      "review": false
+    },
+    {
+      "id": 67,
+      "topics": [
+        "Ruff",
+        "mypy",
+        "ESLint",
+        "Static analysis",
+        "Type safety",
+        "Dependency auditing",
+        "Code quality gates"
+      ],
+      "dsa": "House Robber II",
+      "review": false
+    },
+    {
+      "id": 68,
+      "topics": [
+        "Playwright",
+        "End-to-end testing",
+        "Critical user journeys",
+        "Test isolation",
+        "Reliable selectors"
+      ],
+      "dsa": "Coin Change",
+      "review": false
+    },
+    {
+      "id": 69,
+      "topics": [
+        "Regression testing",
+        "Production debugging",
+        "Root cause analysis",
+        "Timeout handling",
+        "Failure reproduction",
+        "Logging"
+      ],
+      "dsa": "Climbing Stairs",
+      "review": true
+    },
+    {
+      "id": 70,
+      "topics": [
+        "Complete code validation assessment",
+        "AI-generated code review",
+        "Low-level design exercise",
+        "Testing and debugging mock interview"
+      ],
+      "dsa": "Min Cost Climbing Stairs",
+      "review": true
+    },
+    {
+      "id": 71,
+      "topics": [
+        "Authentication",
+        "Authorization",
+        "RBAC",
+        "Ownership checks",
+        "Multi-user isolation"
+      ],
+      "dsa": "Merge Intervals",
+      "review": false
+    },
+    {
+      "id": 72,
+      "topics": [
+        "Sessions",
+        "JWT",
+        "OAuth",
+        "Token expiration",
+        "Secure token handling"
+      ],
+      "dsa": "Insert Interval",
+      "review": false
+    },
+    {
+      "id": 73,
+      "topics": [
+        "XSS",
+        "CSRF",
+        "CORS",
+        "SQL injection",
+        "Input validation",
+        "Output encoding",
+        "Secure API development"
+      ],
+      "dsa": "Non-overlapping Intervals",
+      "review": false
+    },
+    {
+      "id": 74,
+      "topics": [
+        "Prompt injection",
+        "Indirect prompt injection",
+        "Untrusted retrieved documents",
+        "AI trust boundaries"
+      ],
+      "dsa": "Jump Game",
+      "review": false
+    },
+    {
+      "id": 75,
+      "topics": [
+        "Sensitive data leakage",
+        "Secrets management",
+        "Tool permissions",
+        "Excessive agent autonomy",
+        "Data privacy"
+      ],
+      "dsa": "Gas Station",
+      "review": false
+    },
+    {
+      "id": 76,
+      "topics": [
+        "Threat modeling",
+        "Dependency scanning",
+        "Secure architecture",
+        "Supply-chain risks"
+      ],
+      "dsa": "Merge Intervals",
+      "review": true
+    },
+    {
+      "id": 77,
+      "topics": [
+        "Security assessment",
+        "Cross-user isolation tests",
+        "AI security validation",
+        "Threat-model presentation"
+      ],
+      "dsa": "Insert Interval",
+      "review": true
+    },
+    {
+      "id": 78,
+      "topics": [
+        "Docker images",
+        "Containers",
+        "Dockerfiles",
+        "Volumes",
+        "Container lifecycle"
+      ],
+      "dsa": "Two Sum II",
+      "review": false
+    },
+    {
+      "id": 79,
+      "topics": [
+        "Docker networking",
+        "Docker Compose",
+        "Frontend, backend and database integration"
+      ],
+      "dsa": "3Sum",
+      "review": false
+    },
+    {
+      "id": 80,
+      "topics": [
+        "Git workflows",
+        "Branching",
+        "Pull requests",
+        "Code reviews",
+        "Merge conflicts",
+        "Engineering collaboration"
+      ],
+      "dsa": "Container With Most Water",
+      "review": false
+    },
+    {
+      "id": 81,
+      "topics": [
+        "GitHub Actions",
+        "CI/CD",
+        "Automated testing",
+        "Quality gates",
+        "Deployment strategies"
+      ],
+      "dsa": "Find Minimum in Rotated Sorted Array",
+      "review": false
+    },
+    {
+      "id": 82,
+      "topics": [
+        "AWS IAM",
+        "S3",
+        "Compute",
+        "Networking",
+        "Managed databases",
+        "Cloud cost awareness"
+      ],
+      "dsa": "Search in Rotated Sorted Array",
+      "review": false
+    },
+    {
+      "id": 83,
+      "topics": [
+        "Full-stack deployment",
+        "Environment configuration",
+        "Secrets",
+        "Health checks",
+        "Deployment verification"
+      ],
+      "dsa": "Two Sum II",
+      "review": true
+    },
+    {
+      "id": 84,
+      "topics": [
+        "Month 3 assessment",
+        "Full-stack mock interview",
+        "Deployment demonstration",
+        "Code quality and security review"
+      ],
+      "dsa": "3Sum",
+      "review": true
+    },
+    {
+      "id": 85,
+      "topics": [
+        "Functional requirements",
+        "Non-functional requirements",
+        "Capacity estimation",
+        "Latency",
+        "Throughput",
+        "Availability",
+        "System design interview methodology"
+      ],
+      "dsa": "LRU Cache",
+      "review": false
+    },
+    {
+      "id": 86,
+      "topics": [
+        "API architecture",
+        "Pagination",
+        "Idempotency",
+        "Versioning",
+        "API contracts",
+        "Low-level component design"
+      ],
+      "dsa": "Contains Duplicate",
+      "review": true
+    },
+    {
+      "id": 87,
+      "topics": [
+        "Load balancing",
+        "Horizontal scaling",
+        "Stateless services",
+        "Monolith versus microservices",
+        "Distributed systems fundamentals"
+      ],
+      "dsa": "Valid Anagram",
+      "review": true
+    },
+    {
+      "id": 88,
+      "topics": [
+        "Redis",
+        "Caching",
+        "Cache invalidation",
+        "TTL",
+        "Cache-aside",
+        "Consistency trade-offs"
+      ],
+      "dsa": "Best Time to Buy and Sell Stock",
+      "review": true
+    },
+    {
+      "id": 89,
+      "topics": [
+        "Message queues",
+        "Background jobs",
+        "Asynchronous processing",
+        "Retries",
+        "Duplicate message handling",
+        "Idempotent consumers"
+      ],
+      "dsa": "Valid Palindrome",
+      "review": true
+    },
+    {
+      "id": 90,
+      "topics": [
+        "Database scaling",
+        "Replication",
+        "Partitioning concepts",
+        "Consistency",
+        "Availability",
+        "Transaction trade-offs"
+      ],
+      "dsa": "Majority Element",
+      "review": true
+    },
+    {
+      "id": 91,
+      "topics": [
+        "Full system design mock interview",
+        "Frontend architecture",
+        "Backend architecture",
+        "AI architecture",
+        "Architecture presentation"
+      ],
+      "dsa": "Two Sum",
+      "review": true
+    },
+    {
+      "id": 92,
+      "topics": [
+        "Structured logging",
+        "Metrics",
+        "Tracing",
+        "Request identifiers",
+        "OpenTelemetry fundamentals"
+      ],
+      "dsa": "Move Zeroes",
+      "review": true
+    },
+    {
+      "id": 93,
+      "topics": [
+        "LLM observability",
+        "Langfuse",
+        "Evaluation monitoring",
+        "Retrieval traces"
+      ],
+      "dsa": "Merge Sorted Array",
+      "review": true
+    },
+    {
+      "id": 94,
+      "topics": [
+        "Token usage",
+        "Latency",
+        "AI cost measurement",
+        "Model selection trade-offs",
+        "Cost optimization"
+      ],
+      "dsa": "Remove Duplicates from Sorted Array",
+      "review": true
+    },
+    {
+      "id": 95,
+      "topics": [
+        "Rate limiting",
+        "Retries",
+        "Exponential backoff",
+        "Circuit breakers",
+        "Model fallbacks",
+        "Failure recovery"
+      ],
+      "dsa": "Intersection of Two Arrays",
+      "review": true
+    },
+    {
+      "id": 96,
+      "topics": [
+        "Load testing",
+        "Performance bottlenecks",
+        "Database query performance",
+        "Memory usage",
+        "Optimization"
+      ],
+      "dsa": "Group Anagrams",
+      "review": true
+    },
+    {
+      "id": 97,
+      "topics": [
+        "Production readiness",
+        "Reliability",
+        "Incident response",
+        "Measured improvements",
+        "Technical ownership"
+      ],
+      "dsa": "Product of Array Except Self",
+      "review": true
+    },
+    {
+      "id": 98,
+      "topics": [
+        "Portfolio project completion",
+        "README",
+        "Architecture documentation",
+        "Evaluation report",
+        "Demonstration recording"
+      ],
+      "dsa": "Move Zeroes",
+      "review": true
+    },
+    {
+      "id": 99,
+      "topics": [
+        "JavaScript interview questions",
+        "TypeScript interview questions",
+        "Advanced coding scenarios",
+        "Browser fundamentals"
+      ],
+      "dsa": "Binary Search",
+      "review": true
+    },
+    {
+      "id": 100,
+      "topics": [
+        "Angular interview questions",
+        "RxJS scenarios",
+        "Frontend architecture",
+        "Machine coding"
+      ],
+      "dsa": "Search Insert Position",
+      "review": true
+    },
+    {
+      "id": 101,
+      "topics": [
+        "Python interview questions",
+        "FastAPI interview questions",
+        "SQL interview questions",
+        "Backend design scenarios"
+      ],
+      "dsa": "First Bad Version",
+      "review": true
+    },
+    {
+      "id": 102,
+      "topics": [
+        "LLM interview questions",
+        "RAG interview questions",
+        "AI agent interview questions",
+        "AI evaluation",
+        "AI security"
+      ],
+      "dsa": "Valid Parentheses",
+      "review": true
+    },
+    {
+      "id": 103,
+      "topics": [
+        "Frontend system design",
+        "Backend system design",
+        "AI system design",
+        "Low-level design",
+        "Architecture trade-offs"
+      ],
+      "dsa": "Min Stack",
+      "review": true
+    },
+    {
+      "id": 104,
+      "topics": [
+        "Full technical mock interview",
+        "Timed coding",
+        "Independent debugging",
+        "Code review"
+      ],
+      "dsa": "Daily Temperatures",
+      "review": true
+    },
+    {
+      "id": 105,
+      "topics": [
+        "Identify weak areas",
+        "Targeted revision",
+        "Repeat failed assessments",
+        "Update interview readiness"
+      ],
+      "dsa": "Binary Search",
+      "review": true
+    },
+    {
+      "id": 106,
+      "topics": [
+        "Resume",
+        "LinkedIn",
+        "GitHub portfolio",
+        "Job description matching",
+        "Professional experience presentation"
+      ],
+      "dsa": "Reverse Linked List",
+      "review": true
+    },
+    {
+      "id": 107,
+      "topics": [
+        "Project architecture",
+        "Technical decisions",
+        "Trade-offs",
+        "Technical ownership",
+        "Project interview presentation"
+      ],
+      "dsa": "Merge Two Sorted Lists",
+      "review": true
+    },
+    {
+      "id": 108,
+      "topics": [
+        "Timed coding assessment",
+        "Independent debugging",
+        "Machine coding",
+        "Complexity explanation"
+      ],
+      "dsa": "Linked List Cycle",
+      "review": true
+    },
+    {
+      "id": 109,
+      "topics": [
+        "AI system design interview",
+        "Reliability",
+        "Scalability",
+        "Security",
+        "Cost",
+        "Evaluation"
+      ],
+      "dsa": "Middle of the Linked List",
+      "review": true
+    },
+    {
+      "id": 110,
+      "topics": [
+        "Behavioral interviews",
+        "Managerial interviews",
+        "STAR method",
+        "Conflict resolution",
+        "Technical leadership",
+        "Stakeholder communication"
+      ],
+      "dsa": "Remove Nth Node From End of List",
+      "review": true
+    },
+    {
+      "id": 111,
+      "topics": [
+        "Full mock interview",
+        "Salary negotiation",
+        "Compensation structure",
+        "Notice period discussion"
+      ],
+      "dsa": "Reverse Linked List",
+      "review": true
+    },
+    {
+      "id": 112,
+      "topics": [
+        "Final readiness assessment",
+        "Resume verification",
+        "Application strategy",
+        "Remaining skill gaps",
+        "Continuing learning plan"
+      ],
+      "dsa": "Merge Two Sorted Lists",
+      "review": true
+    },
+    {
+      "id": 113,
+      "topics": [
+        "Complete pending Python and backend concepts."
+      ],
+      "dsa": "Maximum Subarray",
+      "review": true
+    },
+    {
+      "id": 114,
+      "topics": [
+        "Complete pending DSA problems and weak patterns."
+      ],
+      "dsa": "Maximum Average Subarray I",
+      "review": true
+    },
+    {
+      "id": 115,
+      "topics": [
+        "Improve RAG evaluation, AI security and portfolio project quality."
+      ],
+      "dsa": "Longest Substring Without Repeating Characters",
+      "review": true
+    },
+    {
+      "id": 116,
+      "topics": [
+        "Angular, JavaScript, TypeScript and frontend interview revision."
+      ],
+      "dsa": "Minimum Size Subarray Sum",
+      "review": true
+    },
+    {
+      "id": 117,
+      "topics": [
+        "Full HLD and LLD mock interview."
+      ],
+      "dsa": "Permutation in String",
+      "review": true
+    },
+    {
+      "id": 118,
+      "topics": [
+        "Technical, behavioral and managerial mock interviews."
+      ],
+      "dsa": "Maximum Subarray",
+      "review": true
+    },
+    {
+      "id": 119,
+      "topics": [
+        "Resume, portfolio, referrals and targeted job applications."
+      ],
+      "dsa": "Maximum Average Subarray I",
+      "review": true
+    },
+    {
+      "id": 120,
+      "topics": [
+        "Final assessment, career readiness report and continuing learning roadmap."
+      ],
+      "dsa": "Flood Fill",
+      "review": true
+    }
+  ],
+  "project": [
+    "Repository setup",
+    "Python project structure",
+    "FastAPI CRUD endpoints",
+    "PostgreSQL integration",
+    "Angular frontend",
+    "Authentication",
+    "LLM API integration",
+    "Streaming chat",
+    "Document ingestion",
+    "Chunking",
+    "Embeddings",
+    "Vector search",
+    "RAG answers with citations",
+    "Evaluation dataset with at least 20 representative cases",
+    "Controlled read-only tool workflow",
+    "Unit tests",
+    "Integration tests",
+    "End-to-end tests",
+    "Document-level authorization",
+    "Prompt injection testing",
+    "Dependency scanning",
+    "Docker",
+    "CI/CD",
+    "Deployment",
+    "Structured logs",
+    "Observability",
+    "Latency measurement",
+    "Token cost measurement",
+    "RAG configuration comparison",
+    "Performance improvement",
+    "Architecture documentation",
+    "README",
+    "Demonstration",
+    "Interview presentation"
+  ]
+}

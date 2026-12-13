@@ -1,0 +1,996 @@
+{
+  "Two Sum": {
+    "python": "def solve(a, t):\n    seen = {}\n    for i,x in enumerate(a):\n        if t-x in seen: return [seen[t-x],i]\n        seen[x]=i",
+    "javascript": "function solve(a, t) {\n  const m = new Map();\n  for (const [i, x] of a.entries()) {\n    if (m.has(t - x)) return [m.get(t - x), i];\n    m.set(x, i);\n  }\n}\n",
+    "input": [
+      [
+        3,
+        3
+      ],
+      6
+    ],
+    "output": [
+      0,
+      1
+    ]
+  },
+  "Contains Duplicate": {
+    "python": "def solve(a):\n    return len(set(a)) != len(a)",
+    "javascript": "function solve(a) {\n  return new Set(a).size !== a.length;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "output": true
+  },
+  "Valid Anagram": {
+    "python": "def solve(a, b):\n    from collections import Counter\n    return Counter(a)==Counter(b)",
+    "javascript": "function solve(a, b) {\n  const m = new Map();\n  for (const c of a) m.set(c, (m.get(c) || 0) + 1);\n  for (const c of b) m.set(c, (m.get(c) || 0) - 1);\n  return [...m.values()].every((n) => n === 0);\n}\n",
+    "input": [
+      "abc",
+      "cba"
+    ],
+    "output": true
+  },
+  "Best Time to Buy and Sell Stock": {
+    "python": "def solve(a):\n    low=float('inf')\n    best=0\n    for x in a:\n        best=max(best,x-low)\n        low=min(low,x)\n    return best",
+    "javascript": "function solve(a) {\n  let low = Infinity,\n    best = 0;\n  for (const x of a) {\n    best = Math.max(best, x - low);\n    low = Math.min(x, low);\n  }\n  return best;\n}\n",
+    "input": [
+      [
+        7,
+        1,
+        5,
+        3
+      ]
+    ],
+    "output": 4
+  },
+  "Valid Palindrome": {
+    "python": "def solve(s):\n    i,j=0,len(s)-1\n    while i<j:\n        if not s[i].isalnum(): i+=1\n        elif not s[j].isalnum(): j-=1\n        elif s[i].lower()!=s[j].lower(): return False\n        else: i,j=i+1,j-1\n    return True",
+    "javascript": "function solve(s) {\n  let i = 0,\n    j = s.length - 1;\n  while (i < j) {\n    if (!/[a-z0-9]/i.test(s[i])) i++;\n    else if (!/[a-z0-9]/i.test(s[j])) j--;\n    else if (s[i++].toLowerCase() !== s[j--].toLowerCase()) return false;\n  }\n  return true;\n}\n",
+    "input": [
+      "A,b,a"
+    ],
+    "output": true
+  },
+  "Majority Element": {
+    "python": "def solve(a):\n    count=0\n    for x in a:\n        if not count: key=x\n        count+=1 if x==key else -1\n    return key",
+    "javascript": "function solve(a) {\n  let count = 0,\n    key;\n  for (const x of a) {\n    if (!count) key = x;\n    count += x === key ? 1 : -1;\n  }\n  return key;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    "output": 2
+  },
+  "Move Zeroes": {
+    "python": "def solve(a):\n    i=0\n    for x in a:\n        if x: a[i]=x; i+=1\n    while i<len(a): a[i]=0; i+=1\n    return a",
+    "javascript": "function solve(a) {\n  let i = 0;\n  for (const x of a) if (x) a[i++] = x;\n  return a.fill(0, i);\n}\n",
+    "input": [
+      [
+        0,
+        2,
+        0,
+        1
+      ]
+    ],
+    "output": [
+      2,
+      1,
+      0,
+      0
+    ]
+  },
+  "Merge Sorted Array": {
+    "python": "def solve(a, m, b):\n    i,j=m-1,len(b)-1\n    while j>=0:\n        if i>=0 and a[i]>b[j]: a[i+j+1]=a[i];i-=1\n        else: a[i+j+1]=b[j];j-=1\n    return a",
+    "javascript": "function solve(a, m, b) {\n  let i = m - 1,\n    j = b.length - 1;\n  while (j >= 0) a[i + j + 1] = i >= 0 && a[i] > b[j] ? a[i--] : b[j--];\n  return a;\n}\n",
+    "input": [
+      [
+        1,
+        3,
+        0
+      ],
+      2,
+      [
+        2
+      ]
+    ],
+    "output": [
+      1,
+      2,
+      3
+    ]
+  },
+  "Remove Duplicates from Sorted Array": {
+    "python": "def solve(a):\n    i=0\n    for x in a:\n        if i==0 or x!=a[i-1]: a[i]=x;i+=1\n    return i",
+    "javascript": "function solve(a) {\n  let i = 0;\n  for (const x of a) if (!i || x !== a[i - 1]) a[i++] = x;\n  return i;\n}\n",
+    "input": [
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "output": 2
+  },
+  "Intersection of Two Arrays": {
+    "python": "def solve(a, b):\n    if len(a)>len(b): a,b=b,a\n    seen=set(a)\n    out=[]\n    for x in b:\n        if x in seen: out.append(x);seen.remove(x)\n    return out",
+    "javascript": "function solve(a, b) {\n  if (a.length > b.length) [a, b] = [b, a];\n  const seen = new Set(a),\n    out = [];\n  for (const x of b) if (seen.delete(x)) out.push(x);\n  return out;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "output": [
+      2
+    ]
+  },
+  "Group Anagrams": {
+    "python": "def solve(words):\n    groups={}\n    for w in words:\n        groups.setdefault(''.join(sorted(w)),[]).append(w)\n    return list(groups.values())",
+    "javascript": "function solve(words) {\n  const groups = new Map();\n  for (const w of words) {\n    const k = [...w].sort().join(\"\");\n    if (!groups.has(k)) groups.set(k, []);\n    groups.get(k).push(w);\n  }\n  return [...groups.values()];\n}\n",
+    "input": [
+      [
+        "eat",
+        "tea",
+        "bat"
+      ]
+    ],
+    "output": [
+      [
+        "eat",
+        "tea"
+      ],
+      [
+        "bat"
+      ]
+    ]
+  },
+  "Product of Array Except Self": {
+    "python": "def solve(a):\n    out=[1]*len(a)\n    p=1\n    for i,x in enumerate(a): out[i]=p;p*=x\n    p=1\n    for i in reversed(range(len(a))): out[i]*=p;p*=a[i]\n    return out",
+    "javascript": "function solve(a) {\n  let p = 1,\n    out = [];\n  for (const x of a) {\n    out.push(p);\n    p *= x;\n  }\n  p = 1;\n  for (let i = a.length - 1; i >= 0; i--) {\n    out[i] *= p;\n    p *= a[i];\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "output": [
+      0,
+      6,
+      0
+    ]
+  },
+  "Binary Search": {
+    "python": "def solve(a, t):\n    l,r=0,len(a)-1\n    while l<=r:\n        m=(l+r)//2\n        if a[m]==t: return m\n        if a[m]<t: l=m+1\n        else: r=m-1\n    return -1",
+    "javascript": "function solve(a, t) {\n  let l = 0,\n    r = a.length - 1;\n  while (l <= r) {\n    const m = Math.floor((l + r) / 2);\n    if (a[m] === t) return m;\n    if (a[m] < t) l = m + 1;\n    else r = m - 1;\n  }\n  return -1;\n}\n",
+    "input": [
+      [
+        1,
+        3
+      ],
+      3
+    ],
+    "output": 1
+  },
+  "Search Insert Position": {
+    "python": "def solve(a, t):\n    l,r=0,len(a)\n    while l<r:\n        m=(l+r)//2\n        if a[m]<t: l=m+1\n        else: r=m\n    return l",
+    "javascript": "function solve(a, t) {\n  let l = 0,\n    r = a.length;\n  while (l < r) {\n    let m = Math.floor((l + r) / 2);\n    if (a[m] < t) l = m + 1;\n    else r = m;\n  }\n  return l;\n}\n",
+    "input": [
+      [
+        1,
+        3
+      ],
+      2
+    ],
+    "output": 1
+  },
+  "First Bad Version": {
+    "python": "def solve(n, first):\n    def bad(i): return i>=first\n    l,r=1,n\n    while l<r:\n        m=(l+r)//2\n        if bad(m): r=m\n        else: l=m+1\n    return l",
+    "javascript": "function solve(n, first) {\n  const bad = (i) => i >= first;\n  let l = 1,\n    r = n;\n  while (l < r) {\n    let m = Math.floor((l + r) / 2);\n    if (bad(m)) r = m;\n    else l = m + 1;\n  }\n  return l;\n}\n",
+    "input": [
+      5,
+      3
+    ],
+    "output": 3
+  },
+  "Valid Parentheses": {
+    "python": "def solve(s):\n    pair={'(':')','[':']','{':'}'}\n    stack=[]\n    for c in s:\n        if c in pair: stack.append(pair[c])\n        elif not stack or stack.pop()!=c: return False\n    return not stack",
+    "javascript": "function solve(s) {\n  const pair = { \"(\": \")\", \"[\": \"]\", \"{\": \"}\" },\n    stack = [];\n  for (const c of s) {\n    if (pair[c]) stack.push(pair[c]);\n    else if (stack.pop() !== c) return false;\n  }\n  return !stack.length;\n}\n",
+    "input": [
+      "([)]"
+    ],
+    "output": false
+  },
+  "Min Stack": {
+    "python": "def solve(ops):\n    stack=[]\n    out=[]\n    for op in ops:\n        if op=='pop': stack.pop()\n        elif op=='min': out.append(stack[-1][1])\n        elif op=='top': out.append(stack[-1][0])\n        else: stack.append((op,min(op,stack[-1][1]) if stack else op))\n    return out",
+    "javascript": "function solve(ops) {\n  const s = [],\n    out = [];\n  for (const x of ops) {\n    if (x === \"pop\") s.pop();\n    else if (x === \"min\") out.push(s.at(-1)[1]);\n    else if (x === \"top\") out.push(s.at(-1)[0]);\n    else s.push([x, Math.min(x, s.at(-1)?.[1] ?? Infinity)]);\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        "pop",
+        "min"
+      ]
+    ],
+    "output": [
+      2
+    ]
+  },
+  "Daily Temperatures": {
+    "python": "def solve(a):\n    s=[]\n    out=[0]*len(a)\n    for i,x in enumerate(a):\n        while s and a[s[-1]]<x:\n            j=s.pop();out[j]=i-j\n        s.append(i)\n    return out",
+    "javascript": "function solve(a) {\n  const s = [],\n    out = a.map(() => 0);\n  for (let i = 0; i < a.length; i++) {\n    while (s.length && a[s.at(-1)] < a[i]) {\n      let j = s.pop();\n      out[j] = i - j;\n    }\n    s.push(i);\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        70,
+        70,
+        72
+      ]
+    ],
+    "output": [
+      2,
+      1,
+      0
+    ]
+  },
+  "Reverse Linked List": {
+    "python": "def solve(head):\n    prev=None\n    while head:\n        nxt=head.next;head.next=prev;prev=head;head=nxt\n    return prev",
+    "javascript": "function solve(head) {\n  let prev = null;\n  while (head) {\n    let next = head.next;\n    head.next = prev;\n    prev = head;\n    head = next;\n  }\n  return prev;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "output": [
+      3,
+      2,
+      1
+    ]
+  },
+  "Merge Two Sorted Lists": {
+    "python": "def solve(a, b):\n    tail=dummy=Node(0)\n    while a and b:\n        if a.val<=b.val: tail.next=a;a=a.next\n        else: tail.next=b;b=b.next\n        tail=tail.next\n    tail.next=a or b\n    return dummy.next",
+    "javascript": "function solve(a, b) {\n  let dummy = new Node(0),\n    t = dummy;\n  while (a && b) {\n    if (a.val <= b.val) {\n      t.next = a;\n      a = a.next;\n    } else {\n      t.next = b;\n      b = b.next;\n    }\n    t = t.next;\n  }\n  t.next = a || b;\n  return dummy.next;\n}\n",
+    "input": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "output": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "Linked List Cycle": {
+    "python": "def solve(head):\n    slow=fast=head\n    while fast and fast.next:\n        slow=slow.next;fast=fast.next.next\n        if slow is fast: return True\n    return False",
+    "javascript": "function solve(head) {\n  let slow = head,\n    fast = head;\n  while (fast?.next) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) return true;\n  }\n  return false;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "output": false
+  },
+  "Middle of the Linked List": {
+    "python": "def solve(head):\n    slow=fast=head\n    while fast and fast.next: slow=slow.next;fast=fast.next.next\n    return slow",
+    "javascript": "function solve(head) {\n  let s = head,\n    f = head;\n  while (f?.next) {\n    s = s.next;\n    f = f.next.next;\n  }\n  return s;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "output": [
+      3,
+      4
+    ]
+  },
+  "Remove Nth Node From End of List": {
+    "python": "def solve(head, n):\n    dummy=Node(0);dummy.next=head\n    slow=fast=dummy\n    for _ in range(n): fast=fast.next\n    while fast.next: slow=slow.next;fast=fast.next\n    slow.next=slow.next.next\n    return dummy.next",
+    "javascript": "function solve(head, n) {\n  const d = new Node(0);\n  d.next = head;\n  let s = d,\n    f = d;\n  while (n--) f = f.next;\n  while (f.next) {\n    s = s.next;\n    f = f.next;\n  }\n  s.next = s.next.next;\n  return d.next;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        3
+      ],
+      3
+    ],
+    "output": [
+      2,
+      3
+    ]
+  },
+  "Maximum Subarray": {
+    "python": "def solve(a):\n    best=end=a[0]\n    for i in range(1,len(a)):\n        end=max(a[i],end+a[i]);best=max(best,end)\n    return best",
+    "javascript": "function solve(a) {\n  let best = a[0],\n    end = best;\n  for (let i = 1; i < a.length; i++) {\n    end = Math.max(a[i], end + a[i]);\n    best = Math.max(best, end);\n  }\n  return best;\n}\n",
+    "input": [
+      [
+        -3,
+        -1
+      ]
+    ],
+    "output": -1
+  },
+  "Maximum Average Subarray I": {
+    "python": "def solve(a, k):\n    s=best=sum(a[i] for i in range(k))\n    for i in range(k,len(a)):\n        s+=a[i]-a[i-k];best=max(best,s)\n    return best/k",
+    "javascript": "function solve(a, k) {\n  let s = 0;\n  for (let i = 0; i < k; i++) s += a[i];\n  let best = s;\n  for (let i = k; i < a.length; i++) {\n    s += a[i] - a[i - k];\n    best = Math.max(best, s);\n  }\n  return best / k;\n}\n",
+    "input": [
+      [
+        1,
+        3,
+        2
+      ],
+      2
+    ],
+    "output": 2.5
+  },
+  "Longest Substring Without Repeating Characters": {
+    "python": "def solve(s):\n    last={};l=best=0\n    for i,c in enumerate(s):\n        l=max(l,last.get(c,-1)+1);last[c]=i;best=max(best,i-l+1)\n    return best",
+    "javascript": "function solve(s) {\n  let last = new Map(),\n    l = 0,\n    best = 0;\n  for (let i = 0; i < s.length; i++) {\n    l = Math.max(l, (last.get(s[i]) ?? -1) + 1);\n    last.set(s[i], i);\n    best = Math.max(best, i - l + 1);\n  }\n  return best;\n}\n",
+    "input": [
+      "abba"
+    ],
+    "output": 2
+  },
+  "Minimum Size Subarray Sum": {
+    "python": "def solve(a, target):\n    s=l=0;best=len(a)+1\n    for i,x in enumerate(a):\n        s+=x\n        while s>=target: best=min(best,i-l+1);s-=a[l];l+=1\n    return best if best<=len(a) else 0",
+    "javascript": "function solve(a, target) {\n  let l = 0,\n    s = 0,\n    best = Infinity;\n  for (let i = 0; i < a.length; i++) {\n    s += a[i];\n    while (s >= target) {\n      best = Math.min(best, i - l + 1);\n      s -= a[l++];\n    }\n  }\n  return isFinite(best) ? best : 0;\n}\n",
+    "input": [
+      [
+        2,
+        3,
+        1,
+        2
+      ],
+      5
+    ],
+    "output": 2
+  },
+  "Permutation in String": {
+    "python": "def solve(p, s):\n    from collections import Counter\n    need=Counter(p);cur=Counter()\n    for i,c in enumerate(s):\n        cur[c]+=1\n        if i>=len(p): cur[s[i-len(p)]]-=1\n        if cur==need: return True\n    return False",
+    "javascript": "function solve(p, s) {\n  const d = Array(26).fill(0),\n    idx = (c) => c.charCodeAt(0) - 97;\n  for (const c of p) d[idx(c)]++;\n  for (let i = 0; i < s.length; i++) {\n    d[idx(s[i])]--;\n    if (i >= p.length) d[idx(s[i - p.length])]++;\n    if (d.every((x) => x === 0)) return true;\n  }\n  return false;\n}\n",
+    "input": [
+      "ab",
+      "eidba"
+    ],
+    "output": true
+  },
+  "Flood Fill": {
+    "python": "def solve(a, r, c, color):\n    old=a[r][c]\n    if color==old: return a\n    stack=[(r,c)]\n    while stack:\n        i,j=stack.pop()\n        if 0<=i<len(a) and 0<=j<len(a[0]) and a[i][j]==old:\n            a[i][j]=color;stack.extend([(i-1,j),(i+1,j),(i,j-1),(i,j+1)])\n    return a",
+    "javascript": "function solve(a, r, c, color) {\n  let old = a[r][c],\n    s = [[r, c]];\n  if (old === color) return a;\n  while (s.length) {\n    let [i, j] = s.pop();\n    if (a[i]?.[j] === old) {\n      a[i][j] = color;\n      s.push([i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]);\n    }\n  }\n  return a;\n}\n",
+    "input": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      0,
+      0,
+      2
+    ],
+    "output": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "Maximum Depth of Binary Tree": {
+    "python": "def solve(t):\n    return 1+max(solve(t.left),solve(t.right)) if t else 0",
+    "javascript": "function solve(t) {\n  return t ? 1 + Math.max(solve(t.left), solve(t.right)) : 0;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    "output": 2
+  },
+  "Invert Binary Tree": {
+    "python": "def solve(t):\n    if t: t.left,t.right=solve(t.right),solve(t.left)\n    return t",
+    "javascript": "function solve(t) {\n  if (t) [t.left, t.right] = [solve(t.right), solve(t.left)];\n  return t;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    "output": [
+      2,
+      3,
+      1
+    ]
+  },
+  "Same Tree": {
+    "python": "def solve(a, b):\n    if not a or not b: return a is b\n    return a.val==b.val and solve(a.left,b.left) and solve(a.right,b.right)",
+    "javascript": "function solve(a, b) {\n  if (!a || !b) return a === b;\n  return a.val === b.val && solve(a.left, b.left) && solve(a.right, b.right);\n}\n",
+    "input": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "output": true
+  },
+  "Diameter of Binary Tree": {
+    "python": "def solve(t):\n    best=0\n    def depth(n):\n        nonlocal best\n        if not n: return 0\n        a,b=depth(n.left),depth(n.right);best=max(best,a+b)\n        return 1+max(a,b)\n    depth(t)\n    return best",
+    "javascript": "function solve(t) {\n  let best = 0;\n  function depth(n) {\n    if (!n) return 0;\n    let a = depth(n.left),\n      b = depth(n.right);\n    best = Math.max(best, a + b);\n    return 1 + Math.max(a, b);\n  }\n  depth(t);\n  return best;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    "output": 2
+  },
+  "Binary Tree Level Order Traversal": {
+    "python": "def solve(t):\n    level=[t] if t else [];out=[]\n    while level:\n        out.append([n.val for n in level]);level=[c for n in level for c in (n.left,n.right) if c]\n    return out",
+    "javascript": "function solve(t) {\n  let level = t ? [t] : [],\n    out = [];\n  while (level.length) {\n    out.push(level.map((n) => n.val));\n    level = level.flatMap((n) => [n.left, n.right]).filter(Boolean);\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    "output": [
+      [
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "Validate Binary Search Tree": {
+    "python": "def solve(t):\n    def valid(n,l,r):\n        if not n: return True\n        return l<n.val<r and valid(n.left,l,n.val) and valid(n.right,n.val,r)\n    return valid(t,float('-inf'),float('inf'))",
+    "javascript": "function solve(t) {\n  function valid(n, l, r) {\n    return (\n      !n ||\n      (l < n.val &&\n        n.val < r &&\n        valid(n.left, l, n.val) &&\n        valid(n.right, n.val, r))\n    );\n  }\n  return valid(t, -Infinity, Infinity);\n}\n",
+    "input": [
+      [
+        2,
+        3,
+        1
+      ]
+    ],
+    "output": false
+  },
+  "Search in a Binary Search Tree": {
+    "python": "def solve(t, x):\n    while t and t.val!=x: t=t.left if x<t.val else t.right\n    return t",
+    "javascript": "function solve(t, x) {\n  while (t && t.val !== x) t = x < t.val ? t.left : t.right;\n  return t;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ],
+      1
+    ],
+    "output": [
+      1
+    ]
+  },
+  "Kth Smallest Element in a BST": {
+    "python": "def solve(t, k):\n    s=[]\n    while s or t:\n        while t: s.append(t);t=t.left\n        t=s.pop();k-=1\n        if not k: return t.val\n        t=t.right",
+    "javascript": "function solve(t, k) {\n  const s = [];\n  while (t || s.length) {\n    while (t) {\n      s.push(t);\n      t = t.left;\n    }\n    t = s.pop();\n    if (!--k) return t.val;\n    t = t.right;\n  }\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ],
+      2
+    ],
+    "output": 2
+  },
+  "Lowest Common Ancestor of a BST": {
+    "python": "def solve(t, a, b):\n    while t:\n        if t.val>max(a,b): t=t.left\n        elif t.val<min(a,b): t=t.right\n        else: return t",
+    "javascript": "function solve(t, a, b) {\n  while (t) {\n    if (t.val > Math.max(a, b)) t = t.left;\n    else if (t.val < Math.min(a, b)) t = t.right;\n    else return t;\n  }\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        3
+      ],
+      1,
+      3
+    ],
+    "output": [
+      2,
+      1,
+      3
+    ]
+  },
+  "Kth Largest Element in an Array": {
+    "python": "def solve(a, k):\n    from heapq import nlargest\n    return nlargest(k,a)[-1]",
+    "javascript": "function solve(a, k) {\n  const h = [];\n  for (const x of a) {\n    if (h.length < k) {\n      let i = h.length;\n      h.push(x);\n      while (i > 0) {\n        let p = (i - 1) >> 1;\n        if (h[p] <= x) break;\n        h[i] = h[p];\n        i = p;\n      }\n      h[i] = x;\n    } else if (x > h[0]) {\n      let i = 0;\n      while (2 * i + 1 < k) {\n        let j = 2 * i + 1;\n        if (j + 1 < k && h[j + 1] < h[j]) j++;\n        if (h[j] >= x) break;\n        h[i] = h[j];\n        i = j;\n      }\n      h[i] = x;\n    }\n  }\n  return h[0];\n}\n",
+    "input": [
+      [
+        2,
+        3,
+        3
+      ],
+      2
+    ],
+    "output": 3
+  },
+  "Top K Frequent Elements": {
+    "python": "def solve(a, k):\n    from collections import Counter\n    b=[[] for _ in range(len(a)+1)]\n    for x,n in Counter(a).items(): b[n].append(x)\n    return [x for group in reversed(b) for x in group][:k]",
+    "javascript": "function solve(a, k) {\n  const m = new Map(),\n    b = Array.from({ length: a.length + 1 }, () => []);\n  for (const x of a) m.set(x, (m.get(x) || 0) + 1);\n  for (const [x, n] of m) b[n].push(x);\n  return b.reverse().flat().slice(0, k);\n}\n",
+    "input": [
+      [
+        1,
+        1,
+        2
+      ],
+      1
+    ],
+    "output": [
+      1
+    ]
+  },
+  "Number of Islands": {
+    "python": "def solve(a):\n    out=0\n    for i,row in enumerate(a):\n        for j,x in enumerate(row):\n            if int(x)!=1: continue\n            stack=[(i,j)];count=0\n            while stack:\n                r,c=stack.pop()\n                if 0<=r<len(a) and 0<=c<len(row) and int(a[r][c])==1:\n                    a[r][c]=0;count+=1\n                    stack.extend([(r-1,c),(r+1,c),(r,c-1),(r,c+1)])\n            out=out+1\n    return out",
+    "javascript": "function solve(a) {\n  let out = 0;\n  for (let i = 0; i < a.length; i++)\n    for (let j = 0; j < a[i].length; j++) {\n      if (+a[i][j] !== 1) continue;\n      let s = [[i, j]],\n        count = 0;\n      while (s.length) {\n        let [r, c] = s.pop();\n        if (+a[r]?.[c] === 1) {\n          a[r][c] = 0;\n          count++;\n          s.push([r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]);\n        }\n      }\n      out = out + 1;\n    }\n  return out;\n}\n",
+    "input": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "output": 1
+  },
+  "Max Area of Island": {
+    "python": "def solve(a):\n    out=0\n    for i,row in enumerate(a):\n        for j,x in enumerate(row):\n            if int(x)!=1: continue\n            stack=[(i,j)];count=0\n            while stack:\n                r,c=stack.pop()\n                if 0<=r<len(a) and 0<=c<len(row) and int(a[r][c])==1:\n                    a[r][c]=0;count+=1\n                    stack.extend([(r-1,c),(r+1,c),(r,c-1),(r,c+1)])\n            out=max(out,count)\n    return out",
+    "javascript": "function solve(a) {\n  let out = 0;\n  for (let i = 0; i < a.length; i++)\n    for (let j = 0; j < a[i].length; j++) {\n      if (+a[i][j] !== 1) continue;\n      let s = [[i, j]],\n        count = 0;\n      while (s.length) {\n        let [r, c] = s.pop();\n        if (+a[r]?.[c] === 1) {\n          a[r][c] = 0;\n          count++;\n          s.push([r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]);\n        }\n      }\n      out = Math.max(out, count);\n    }\n  return out;\n}\n",
+    "input": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "output": 3
+  },
+  "Find if Path Exists in Graph": {
+    "python": "def solve(n, edges, s, t):\n    g=[[] for _ in range(n)]\n    for a,b in edges: g[a].append(b);g[b].append(a)\n    q=[s];seen={s}\n    for x in q:\n        if x==t: return True\n        for y in g[x]:\n            if y not in seen: seen.add(y);q.append(y)\n    return False",
+    "javascript": "function solve(n, edges, s, t) {\n  const g = Array.from({ length: n }, () => []);\n  for (const [a, b] of edges) {\n    g[a].push(b);\n    g[b].push(a);\n  }\n  const q = [s],\n    seen = new Set(q);\n  for (const x of q) {\n    if (x === t) return true;\n    for (const y of g[x])\n      if (!seen.has(y)) {\n        seen.add(y);\n        q.push(y);\n      }\n  }\n  return false;\n}\n",
+    "input": [
+      3,
+      [
+        [
+          0,
+          1
+        ]
+      ],
+      0,
+      2
+    ],
+    "output": false
+  },
+  "Rotting Oranges": {
+    "python": "def solve(a):\n    q=[];fresh=minutes=0\n    for i,row in enumerate(a):\n        for j,x in enumerate(row):\n            if x==2: q.append((i,j,0))\n            if x==1: fresh+=1\n    for i,j,minutes in q:\n        for r,c in [(i-1,j),(i+1,j),(i,j-1),(i,j+1)]:\n            if 0<=r<len(a) and 0<=c<len(a[0]) and a[r][c]==1:\n                fresh-=1;a[r][c]=2;q.append((r,c,minutes+1))\n    return -1 if fresh else minutes",
+    "javascript": "function solve(a) {\n  let q = [],\n    fresh = 0,\n    time = 0;\n  a.forEach((row, i) =>\n    row.forEach((x, j) => {\n      if (x === 1) fresh++;\n      if (x === 2) q.push([i, j, 0]);\n    }),\n  );\n  for (const [i, j, t] of q) {\n    time = t;\n    for (const [r, c] of [\n      [i - 1, j],\n      [i + 1, j],\n      [i, j - 1],\n      [i, j + 1],\n    ])\n      if (a[r]?.[c] === 1) {\n        a[r][c] = 2;\n        fresh--;\n        q.push([r, c, t + 1]);\n      }\n  }\n  return fresh ? -1 : time;\n}\n",
+    "input": [
+      [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "output": 2
+  },
+  "Course Schedule": {
+    "python": "def solve(n, pairs):\n    g=[[] for _ in range(n)];deg=[0]*n\n    for a,b in pairs: g[b].append(a);deg[a]+=1\n    q=[i for i in range(n) if not deg[i]]\n    for x in q:\n        for y in g[x]:\n            deg[y]-=1\n            if not deg[y]: q.append(y)\n    return len(q)==n",
+    "javascript": "function solve(n, pairs) {\n  let g = Array.from({ length: n }, () => []),\n    deg = Array(n).fill(0),\n    q = [];\n  for (const [a, b] of pairs) {\n    g[b].push(a);\n    deg[a]++;\n  }\n  deg.forEach((x, i) => {\n    if (!x) q.push(i);\n  });\n  for (const x of q) for (const y of g[x]) if (!--deg[y]) q.push(y);\n  return q.length === n;\n}\n",
+    "input": [
+      2,
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "output": false
+  },
+  "Subsets": {
+    "python": "def solve(a):\n    out=[]\n    def dfs(i,path):\n        out.append(path.copy())\n        for j in range(i,len(a)):\n            path.append(a[j]);dfs(j+1,path);path.pop()\n    dfs(0,[])\n    return out",
+    "javascript": "function solve(a) {\n  let out = [],\n    path = [];\n  function dfs(i) {\n    out.push([...path]);\n    for (let j = i; j < a.length; j++) {\n      path.push(a[j]);\n      dfs(j + 1);\n      path.pop();\n    }\n  }\n  dfs(0);\n  return out;\n}\n",
+    "input": [
+      [
+        1
+      ]
+    ],
+    "output": [
+      [],
+      [
+        1
+      ]
+    ]
+  },
+  "Subsets II": {
+    "python": "def solve(a):\n    a.sort()\n    out=[]\n    def dfs(i,path):\n        out.append(path.copy())\n        for j in range(i,len(a)):\n            if j>i and a[j]==a[j-1]: continue\n            path.append(a[j]);dfs(j+1,path);path.pop()\n    dfs(0,[])\n    return out",
+    "javascript": "function solve(a) {\n  a.sort((x, y) => x - y);\n  let out = [],\n    path = [];\n  function dfs(i) {\n    out.push([...path]);\n    for (let j = i; j < a.length; j++) {\n      if (j > i && a[j] === a[j - 1]) continue;\n      path.push(a[j]);\n      dfs(j + 1);\n      path.pop();\n    }\n  }\n  dfs(0);\n  return out;\n}\n",
+    "input": [
+      [
+        1,
+        1
+      ]
+    ],
+    "output": [
+      [],
+      [
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "Permutations": {
+    "python": "def solve(a):\n    out=[]\n    def dfs(i):\n        if i==len(a): out.append(a.copy())\n        for j in range(i,len(a)):\n            a[i],a[j]=a[j],a[i];dfs(i+1);a[i],a[j]=a[j],a[i]\n    dfs(0)\n    return out",
+    "javascript": "function solve(a) {\n  let out = [];\n  function dfs(i) {\n    if (i === a.length) out.push([...a]);\n    for (let j = i; j < a.length; j++) {\n      [a[i], a[j]] = [a[j], a[i]];\n      dfs(i + 1);\n      [a[i], a[j]] = [a[j], a[i]];\n    }\n  }\n  dfs(0);\n  return out;\n}\n",
+    "input": [
+      [
+        1,
+        2
+      ]
+    ],
+    "output": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "Combination Sum": {
+    "python": "def solve(a, t):\n    out=[];path=[]\n    def dfs(i,r):\n        if r==0: out.append(path.copy());return\n        for j in range(i,len(a)):\n            if a[j]<=r: path.append(a[j]);dfs(j,r-a[j]);path.pop()\n    dfs(0,t)\n    return out",
+    "javascript": "function solve(a, t) {\n  let path = [],\n    out = [];\n  function dfs(i, r) {\n    if (!r) {\n      out.push([...path]);\n      return;\n    }\n    for (let j = i; j < a.length; j++)\n      if (a[j] <= r) {\n        path.push(a[j]);\n        dfs(j, r - a[j]);\n        path.pop();\n      }\n  }\n  dfs(0, t);\n  return out;\n}\n",
+    "input": [
+      [
+        2,
+        3
+      ],
+      6
+    ],
+    "output": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "Letter Combinations of a Phone Number": {
+    "python": "def solve(s):\n    keys=['','','abc','def','ghi','jkl','mno','pqrs','tuv','wxyz']\n    out=[''] if s else []\n    for c in s: out=[p+x for p in out for x in keys[int(c)]]\n    return out",
+    "javascript": "function solve(s) {\n  const keys = [\n    \"\",\n    \"\",\n    \"abc\",\n    \"def\",\n    \"ghi\",\n    \"jkl\",\n    \"mno\",\n    \"pqrs\",\n    \"tuv\",\n    \"wxyz\",\n  ];\n  let out = s ? [\"\"] : [];\n  for (const c of s) out = out.flatMap((p) => [...keys[c]].map((x) => p + x));\n  return out;\n}\n",
+    "input": [
+      "2"
+    ],
+    "output": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "Climbing Stairs": {
+    "python": "def solve(n):\n    a=b=1\n    for _ in range(1,n): a,b=b,a+b\n    return b",
+    "javascript": "function solve(n) {\n  let a = 1,\n    b = 1;\n  for (let i = 1; i < n; i++) [a, b] = [b, a + b];\n  return b;\n}\n",
+    "input": [
+      3
+    ],
+    "output": 3
+  },
+  "Min Cost Climbing Stairs": {
+    "python": "def solve(a):\n    x=y=0\n    for i in range(2,len(a)+1): x,y=y,min(x+a[i-2],y+a[i-1])\n    return y",
+    "javascript": "function solve(a) {\n  let x = 0,\n    y = 0;\n  for (let i = 2; i <= a.length; i++)\n    [x, y] = [y, Math.min(x + a[i - 2], y + a[i - 1])];\n  return y;\n}\n",
+    "input": [
+      [
+        10,
+        15,
+        20
+      ]
+    ],
+    "output": 15
+  },
+  "House Robber": {
+    "python": "def solve(a):\n    x=y=0\n    for v in a: x,y=y,max(y,x+v)\n    return y",
+    "javascript": "function solve(a) {\n  let x = 0,\n    y = 0;\n  for (const v of a) [x, y] = [y, Math.max(y, x + v)];\n  return y;\n}\n",
+    "input": [
+      [
+        2,
+        1,
+        4
+      ]
+    ],
+    "output": 6
+  },
+  "House Robber II": {
+    "python": "def solve(a):\n    def run(l,r):\n        x=y=0\n        for i in range(l,r): x,y=y,max(y,x+a[i])\n        return y\n    n=len(a)\n    return a[0] if n==1 else max(run(0,n-1),run(1,n))",
+    "javascript": "function solve(a) {\n  function run(l, r) {\n    let x = 0,\n      y = 0;\n    for (let i = l; i < r; i++) [x, y] = [y, Math.max(y, x + a[i])];\n    return y;\n  }\n  let n = a.length;\n  return n === 1 ? a[0] : Math.max(run(0, n - 1), run(1, n));\n}\n",
+    "input": [
+      [
+        2,
+        3,
+        2
+      ]
+    ],
+    "output": 3
+  },
+  "Coin Change": {
+    "python": "def solve(coins, n):\n    d=[0]+[n+1]*n\n    for i in range(1,n+1):\n        for c in coins:\n            if c<=i: d[i]=min(d[i],1+d[i-c])\n    return d[n] if d[n]<=n else -1",
+    "javascript": "function solve(coins, n) {\n  const d = Array(n + 1).fill(n + 1);\n  d[0] = 0;\n  for (let i = 1; i <= n; i++)\n    for (const c of coins) if (c <= i) d[i] = Math.min(d[i], 1 + d[i - c]);\n  return d[n] <= n ? d[n] : -1;\n}\n",
+    "input": [
+      [
+        2
+      ],
+      3
+    ],
+    "output": -1
+  },
+  "Merge Intervals": {
+    "python": "def solve(a):\n    out=[]\n    for l,r in sorted(a):\n        if out and l<=out[-1][1]: out[-1][1]=max(out[-1][1],r)\n        else: out.append([l,r])\n    return out",
+    "javascript": "function solve(a) {\n  let out = [];\n  for (const [l, r] of a.sort((a, b) => a[0] - b[0])) {\n    const t = out.at(-1);\n    if (t && l <= t[1]) t[1] = Math.max(t[1], r);\n    else out.push([l, r]);\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    ],
+    "output": [
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "Insert Interval": {
+    "python": "def solve(a, x):\n    before=[];after=[]\n    l,r=x\n    for i,j in a:\n        if j<l: before.append([i,j])\n        elif i>r: after.append([i,j])\n        else: l=min(l,i);r=max(r,j)\n    return before+[[l,r]]+after",
+    "javascript": "function solve(a, x) {\n  let b = [],\n    c = [],\n    [l, r] = x;\n  for (const [i, j] of a) {\n    if (j < l) b.push([i, j]);\n    else if (i > r) c.push([i, j]);\n    else {\n      l = Math.min(l, i);\n      r = Math.max(r, j);\n    }\n  }\n  return [...b, [l, r], ...c];\n}\n",
+    "input": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "output": [
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "Non-overlapping Intervals": {
+    "python": "def solve(a):\n    end=float('-inf');removed=0\n    for l,r in sorted(a,key=lambda x:x[1]):\n        if l>=end: end=r\n        else: removed+=1\n    return removed",
+    "javascript": "function solve(a) {\n  let end = -Infinity,\n    n = 0;\n  for (const [l, r] of a.sort((x, y) => x[1] - y[1])) {\n    if (l >= end) end = r;\n    else n++;\n  }\n  return n;\n}\n",
+    "input": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ],
+    "output": 1
+  },
+  "Jump Game": {
+    "python": "def solve(a):\n    reach=0\n    for i,x in enumerate(a):\n        if i>reach: return False\n        reach=max(reach,i+x)\n    return True",
+    "javascript": "function solve(a) {\n  let r = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (i > r) return false;\n    r = Math.max(r, i + a[i]);\n  }\n  return true;\n}\n",
+    "input": [
+      [
+        1,
+        0,
+        2
+      ]
+    ],
+    "output": false
+  },
+  "Gas Station": {
+    "python": "def solve(gas, cost):\n    total=s=start=0\n    for i,x in enumerate(gas):\n        total+=x-cost[i];s+=x-cost[i]\n        if s<0: start=i+1;s=0\n    return start if total>=0 else -1",
+    "javascript": "function solve(gas, cost) {\n  let total = 0,\n    s = 0,\n    start = 0;\n  for (let i = 0; i < gas.length; i++) {\n    total += gas[i] - cost[i];\n    s += gas[i] - cost[i];\n    if (s < 0) {\n      s = 0;\n      start = i + 1;\n    }\n  }\n  return total < 0 ? -1 : start;\n}\n",
+    "input": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "output": 1
+  },
+  "Two Sum II": {
+    "python": "def solve(a, t):\n    i,j=0,len(a)-1\n    while i<j:\n        s=a[i]+a[j]\n        if s==t: return [i+1,j+1]\n        if s<t: i+=1\n        else: j-=1",
+    "javascript": "function solve(a, t) {\n  let i = 0,\n    j = a.length - 1;\n  while (i < j) {\n    let s = a[i] + a[j];\n    if (s === t) return [i + 1, j + 1];\n    if (s < t) i++;\n    else j--;\n  }\n}\n",
+    "input": [
+      [
+        2,
+        7
+      ],
+      9
+    ],
+    "output": [
+      1,
+      2
+    ]
+  },
+  "3Sum": {
+    "python": "def solve(a):\n    a.sort();out=[]\n    for i,x in enumerate(a):\n        if i and a[i-1]==x: continue\n        l,r=i+1,len(a)-1\n        while l<r:\n            s=x+a[l]+a[r]\n            if s<0: l+=1\n            elif s>0: r-=1\n            else:\n                out.append([x,a[l],a[r]]);l+=1;r-=1\n                while l<r and a[l]==a[l-1]: l+=1\n    return out",
+    "javascript": "function solve(a) {\n  a.sort((x, y) => x - y);\n  let out = [];\n  for (let i = 0; i < a.length; i++) {\n    if (i && a[i] === a[i - 1]) continue;\n    let l = i + 1,\n      r = a.length - 1;\n    while (l < r) {\n      let s = a[i] + a[l] + a[r];\n      if (s < 0) l++;\n      else if (s > 0) r--;\n      else {\n        out.push([a[i], a[l++], a[r--]]);\n        while (l < r && a[l] === a[l - 1]) l++;\n      }\n    }\n  }\n  return out;\n}\n",
+    "input": [
+      [
+        -1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "output": [
+      [
+        -1,
+        0,
+        1
+      ]
+    ]
+  },
+  "Container With Most Water": {
+    "python": "def solve(a):\n    l,r=0,len(a)-1;best=0\n    while l<r:\n        best=max(best,(r-l)*min(a[l],a[r]))\n        if a[l]<a[r]: l+=1\n        else: r-=1\n    return best",
+    "javascript": "function solve(a) {\n  let l = 0,\n    r = a.length - 1,\n    best = 0;\n  while (l < r) {\n    best = Math.max(best, (r - l) * Math.min(a[l], a[r]));\n    if (a[l] < a[r]) l++;\n    else r--;\n  }\n  return best;\n}\n",
+    "input": [
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "output": 2
+  },
+  "Find Minimum in Rotated Sorted Array": {
+    "python": "def solve(a):\n    l,r=0,len(a)-1\n    while l<r:\n        m=(l+r)//2\n        if a[m]>a[r]: l=m+1\n        else: r=m\n    return a[l]",
+    "javascript": "function solve(a) {\n  let l = 0,\n    r = a.length - 1;\n  while (l < r) {\n    let m = Math.floor((l + r) / 2);\n    if (a[m] > a[r]) l = m + 1;\n    else r = m;\n  }\n  return a[l];\n}\n",
+    "input": [
+      [
+        3,
+        1,
+        2
+      ]
+    ],
+    "output": 1
+  },
+  "Search in Rotated Sorted Array": {
+    "python": "def solve(a, t):\n    l,r=0,len(a)-1\n    while l<=r:\n        m=(l+r)//2\n        if a[m]==t: return m\n        if a[l]<=a[m]:\n            if a[l]<=t<a[m]: r=m-1\n            else: l=m+1\n        elif a[m]<t<=a[r]: l=m+1\n        else: r=m-1\n    return -1",
+    "javascript": "function solve(a, t) {\n  let l = 0,\n    r = a.length - 1;\n  while (l <= r) {\n    let m = Math.floor((l + r) / 2);\n    if (a[m] === t) return m;\n    if (a[l] <= a[m]) {\n      if (a[l] <= t && t < a[m]) r = m - 1;\n      else l = m + 1;\n    } else if (a[m] < t && t <= a[r]) l = m + 1;\n    else r = m - 1;\n  }\n  return -1;\n}\n",
+    "input": [
+      [
+        4,
+        5,
+        1,
+        2
+      ],
+      1
+    ],
+    "output": 2
+  },
+  "LRU Cache": {
+    "python": "def solve(capacity, ops):\n    from collections import OrderedDict\n    m=OrderedDict();out=[]\n    for op in ops:\n        k=op[0]\n        if len(op)==2: m[k]=op[1]\n        else: out.append(m.get(k,-1))\n        if k in m: m.move_to_end(k)\n        if len(m)>capacity: m.popitem(last=False)\n    return out",
+    "javascript": "function solve(capacity, ops) {\n  let m = new Map(),\n    out = [];\n  for (const op of ops) {\n    let k = op[0],\n      v = op.length === 2 ? op[1] : m.get(k);\n    if (op.length === 1) out.push(v ?? -1);\n    if (v !== undefined) {\n      m.delete(k);\n      m.set(k, v);\n    }\n    if (m.size > capacity) m.delete(m.keys().next().value);\n  }\n  return out;\n}\n",
+    "input": [
+      2,
+      [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "A"
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "B"
+        ]
+      ]
+    ],
+    "output": [
+      1,
+      -1
+    ]
+  }
+}

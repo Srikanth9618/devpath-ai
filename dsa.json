@@ -1,0 +1,332 @@
+{
+  "Two Sum": [
+    "E Hash map",
+    "Find two distinct indices adding to target. [2,7,11], 9 → [0,1].",
+    "Store prior indices by value. Probe for target minus current before insertion to avoid self-use. Expected O(n) time, O(n) space."
+  ],
+  "Contains Duplicate": [
+    "E Set",
+    "Detect any repeated integer. [1,2,1] → true.",
+    "Stop on the first previously seen value. Without repeats the set grows to n. Expected O(n) time and space."
+  ],
+  "Valid Anagram": [
+    "E Counting",
+    "Compare letter multisets. rat and tar → true.",
+    "Increment for one word and decrement for the other. All counts must vanish. O(n+m) time, O(alphabet) space."
+  ],
+  "Best Time to Buy and Sell Stock": [
+    "E Running minimum",
+    "Buy once then sell later for maximum nonnegative gain. [7,1,5,3] → 4.",
+    "Track the cheapest earlier price and best gain. A falling series gives zero. O(n) time, O(1) space."
+  ],
+  "Valid Palindrome": [
+    "E Two pointers",
+    "Ignore punctuation and case when checking mirror symmetry. A,b,a → true.",
+    "Skip nonalphanumeric characters on both sides before comparing. Stop when pointers cross. O(n) time, O(1) extra space for ASCII."
+  ],
+  "Majority Element": [
+    "E Voting",
+    "Find the guaranteed strict majority. [2,1,2] → 2.",
+    "Cancel mismatched pairs. A strict majority survives cancellation. Verify with a second pass if existence is uncertain. O(n) time, O(1) space."
+  ],
+  "Move Zeroes": [
+    "E Stable compaction",
+    "Move zeros to the end without changing nonzero order. [0,2,0,1] → [2,1,0,0].",
+    "Write each nonzero at the next free position then fill remaining positions with zeros. O(n) time, O(1) space."
+  ],
+  "Merge Sorted Array": [
+    "E Reverse merge",
+    "Merge sorted B into padded A. [1,3,0], 2 valid, [2] → [1,2,3].",
+    "Write larger tails from right to left to preserve unread values. Copy leftover B. O(m+n) time, O(1) space."
+  ],
+  "Remove Duplicates from Sorted Array": [
+    "E Two pointers",
+    "Return unique prefix length in sorted input. [1,1,2] → 2.",
+    "Write only when the value differs from the last written value. Handle an empty array first. O(n) time, O(1) space."
+  ],
+  "Intersection of Two Arrays": [
+    "E Set",
+    "Return distinct values shared by two arrays. [1,2,2] and [2,2] → [2].",
+    "Build a set from the smaller side. Delete a matching key after output. Expected O(n+m) time, O(min(n,m)) auxiliary space."
+  ],
+  "Group Anagrams": [
+    "M Grouping",
+    "Group words by letter counts. eat,tea,bat → [eat,tea] and [bat].",
+    "Use sorted letters as a canonical key. With n words of max length k, O(nk log k) time and O(nk) storage."
+  ],
+  "Product of Array Except Self": [
+    "M Prefix products",
+    "Compute the product excluding each index without division. [2,0,3] → [0,6,0].",
+    "Store left products in the answer and multiply by a rolling right product in reverse. O(n) time, O(1) extra beyond output."
+  ],
+  "Binary Search": [
+    "E Binary search",
+    "Find the index of a target in distinct sorted values or return -1. [1,3],3 → 1.",
+    "Maintain an inclusive candidate interval. Exclude the midpoint after mismatch. O(log n) time and O(1) iterative space."
+  ],
+  "Search Insert Position": [
+    "E Lower bound",
+    "Return the first sorted position at least target. [1,3],2 → 1.",
+    "Search [lo,hi) with hi initially n. Keep mid on the right boundary when it qualifies. O(log n) time, O(1) space."
+  ],
+  "First Bad Version": [
+    "E Monotone search",
+    "Find the first failing release among 1 to n. good,good,bad,bad → 3.",
+    "On failure keep mid as a possible answer. On success discard through mid. O(log n) calls and O(1) space."
+  ],
+  "Valid Parentheses": [
+    "E Stack",
+    "Check nested brackets. ([)] → false.",
+    "Push expected closers. A closer must match the stack top and the stack must end empty. O(n) time and space."
+  ],
+  "Min Stack": [
+    "M Augmented stack",
+    "Support push, pop, top and minimum. Push 2,1 then pop → minimum 2.",
+    "Store each value with the minimum through that depth. Repeated minima remain valid. O(1) per operation, O(n) storage."
+  ],
+  "Daily Temperatures": [
+    "M Monotone stack",
+    "Count days to a strictly warmer reading. [70,70,72] → [2,1,0].",
+    "Keep unresolved indices in nonincreasing temperature order. Pop only colder readings. Each index enters and exits at most once. O(n) time and space."
+  ],
+  "Reverse Linked List": [
+    "E Linked list",
+    "Reverse node links. 1→2→3 becomes 3→2→1.",
+    "Save next before redirecting current to previous. Advance both pointers. O(n) time, O(1) space."
+  ],
+  "Merge Two Sorted Lists": [
+    "E Merge",
+    "Relink two ordered lists. 1→4 and 2→3 become 1→2→3→4.",
+    "Use a dummy head and append the smaller current node. Attach the remaining list. O(n+m) time, O(1) auxiliary space."
+  ],
+  "Linked List Cycle": [
+    "E Fast and slow",
+    "Determine whether following next links eventually repeats a node.",
+    "Move one pointer twice as fast. If a cycle exists the relative distance closes. Compare identity. O(n) time, O(1) space."
+  ],
+  "Middle of the Linked List": [
+    "E Fast and slow",
+    "Return the second middle on even lengths. 1→2→3→4 → node 3.",
+    "Start both at head. Advance one by two while it and its next exist. Slow reaches the middle. O(n) time, O(1) space."
+  ],
+  "Remove Nth Node From End of List": [
+    "M Fixed gap",
+    "Remove the nth node from the tail. 1→2→3, n=3 → 2→3.",
+    "Start at a dummy node, put fast n steps ahead and advance until fast reaches the tail. Bypass slow.next. O(n) time, O(1) space."
+  ],
+  "Maximum Subarray": [
+    "M Dynamic programming",
+    "Find the largest nonempty contiguous sum. [-3,-1] → -1.",
+    "Best ending here is max(x,previous+x). Initialize with the first element to handle negative arrays. O(n) time, O(1) space."
+  ],
+  "Maximum Average Subarray I": [
+    "E Fixed window",
+    "Find maximum mean over k consecutive values. [1,3,2],2 → 2.5.",
+    "Slide the sum by adding incoming and subtracting outgoing. Divide the largest sum once. O(n) time, O(1) space."
+  ],
+  "Longest Substring Without Repeating Characters": [
+    "M Sliding window",
+    "Find longest substring without repeated characters. abba → 2.",
+    "Advance left to max(left,lastSeen+1). Never move it backward. Expected O(n) time and O(alphabet) storage."
+  ],
+  "Minimum Size Subarray Sum": [
+    "M Positive window",
+    "Find shortest subarray reaching target or return 0. [2,3,1,2],5 → 2.",
+    "Expand then shrink while valid. Positive values ensure dropping the left item reduces the sum. O(n) time, O(1) space."
+  ],
+  "Permutation in String": [
+    "M Frequency window",
+    "Does text contain any permutation of a lowercase pattern? ab in eidba → true.",
+    "Compare 26 counters for each window of pattern length. Update two entries per step. O(n+m) time, O(1) auxiliary space."
+  ],
+  "Flood Fill": [
+    "E Grid traversal",
+    "Recolor the connected four-neighbor region containing a pixel.",
+    "Remember original color and mark on discovery. Return immediately for the same replacement. O(rows × cols) time and worst-case space."
+  ],
+  "Maximum Depth of Binary Tree": [
+    "E Tree DFS",
+    "Return the longest root-to-leaf node count. Empty → 0, singleton → 1.",
+    "Return one plus the larger subtree depth. O(n) time, O(height) recursion stack."
+  ],
+  "Invert Binary Tree": [
+    "E Tree DFS",
+    "Mirror a tree. Root 1 with children 2,3 becomes 1 with 3,2.",
+    "Swap children once per node and recurse into each child. O(n) time and O(height) stack."
+  ],
+  "Same Tree": [
+    "E Pair traversal",
+    "Compare structure and values of two binary trees.",
+    "Both null is success, one null fails. Compare corresponding children after comparing roots. O(n) worst-case time and O(height) stack for equal trees."
+  ],
+  "Diameter of Binary Tree": [
+    "E Postorder",
+    "Find the maximum edge distance between two nodes. Three-node chain → 2.",
+    "Return node height and update the global best with left height plus right height. O(n) time, O(height) space."
+  ],
+  "Binary Tree Level Order Traversal": [
+    "M Breadth first",
+    "Group tree values by depth. Root 1 with leaves 2,3 → [[1],[2,3]].",
+    "Freeze queue size before each level and append children at the back. O(n) time and O(max width) queue."
+  ],
+  "Validate Binary Search Tree": [
+    "M BST bounds",
+    "Check strict binary search order for every descendant.",
+    "Propagate open lower and upper bounds. Parent-only checks miss ancestor violations. O(n) time, O(height) stack."
+  ],
+  "Search in a Binary Search Tree": [
+    "E BST lookup",
+    "Return subtree rooted at target or null.",
+    "Descend left when smaller and right when larger. O(height) time, O(1) iterative space. A chain can take linear time."
+  ],
+  "Kth Smallest Element in a BST": [
+    "M Inorder",
+    "Find the kth smallest key. BST keys 1,2,3 and k=2 → 2.",
+    "Iterative inorder visits sorted keys. Stop at visit k. O(height+k) time and O(height) stack."
+  ],
+  "Lowest Common Ancestor of a BST": [
+    "M BST split",
+    "Find deepest common ancestor of two existing keys.",
+    "Descend while both are strictly on the same side. Stop at a split or equality. O(height) time, O(1) space."
+  ],
+  "Kth Largest Element in an Array": [
+    "M Heap",
+    "Find kth largest including duplicates. [2,3,3],2 → 3.",
+    "Keep the largest k elements in a min heap. Root is the threshold. O(n log(k+1)) time and O(k) space."
+  ],
+  "Top K Frequent Elements": [
+    "M Buckets",
+    "Return k most frequent values. [1,1,2],1 → [1].",
+    "Count keys then bucket by frequency from 1 through n. Scan descending. Expected O(n) time and space."
+  ],
+  "Number of Islands": [
+    "M Connected components",
+    "Count four-connected groups of land. Diagonal singletons → 2.",
+    "Launch a traversal at each unvisited land cell and mark its component. O(rows × cols) time and worst-case space."
+  ],
+  "Max Area of Island": [
+    "M Grid traversal",
+    "Find the largest connected land area. All water → 0.",
+    "Count each newly visited land cell in a traversal and retain the largest count. O(rows × cols) time and worst-case space."
+  ],
+  "Find if Path Exists in Graph": [
+    "E Graph search",
+    "Is there an undirected path from source to destination? Identical endpoints → true.",
+    "Build both adjacency directions. Mark vertices when queued. O(V+E) time and space including adjacency."
+  ],
+  "Rotting Oranges": [
+    "M Multi-source BFS",
+    "Find minutes for all fresh oranges to rot or return -1.",
+    "Queue every rotten cell at minute zero. Count remaining fresh cells after each wave. O(rows × cols) time and space."
+  ],
+  "Course Schedule": [
+    "M Topological order",
+    "Can all courses finish given directed prerequisites? A two-course cycle → false.",
+    "Queue zero-indegree courses and decrement successors. All must be processed. O(V+E) time and space."
+  ],
+  "Subsets": [
+    "M Backtracking",
+    "Enumerate all subsets of distinct items. [1] → [[],[1]].",
+    "Choose include or skip at each index. Copy the current selection at leaves. O(n × 2^n) output time, O(n) working stack."
+  ],
+  "Subsets II": [
+    "M Duplicate pruning",
+    "Return distinct subsets with repeated items. [1,1] → [[],[1],[1,1]].",
+    "Sort and skip equal choices only at the same recursion depth. Worst-case O(n × 2^n) time, O(n) working space with linear-space sort."
+  ],
+  "Permutations": [
+    "M Backtracking",
+    "List all orderings of distinct items. [1,2] → [[1,2],[2,1]].",
+    "Swap each remaining choice into the current position and undo it afterward. O(n × n!) time, O(n) auxiliary space."
+  ],
+  "Combination Sum": [
+    "M Backtracking",
+    "Find combinations of reusable positive candidates summing to target. [2,3],6 → [[2,2,2],[3,3]].",
+    "Recurse without decreasing the candidate index. Stop beyond target. Depth is bounded by target divided by the smallest value. Exponential search in the worst case."
+  ],
+  "Letter Combinations of a Phone Number": [
+    "M Cartesian product",
+    "List keypad strings for digits 2–9. 2 → a,b,c.",
+    "Choose one mapped letter per digit. Empty input gives no combinations. O(n × 4^n) worst-case time and O(n) recursion space."
+  ],
+  "Climbing Stairs": [
+    "E Dynamic programming",
+    "Count ways to climb n steps with jumps of 1 or 2. n=3 → 3.",
+    "Group paths by last jump. Add the two previous counts using rolling variables. O(n) time, O(1) words."
+  ],
+  "Min Cost Climbing Stairs": [
+    "E Dynamic programming",
+    "Pay step costs and reach beyond the last step. [10,15,20] → 15.",
+    "Minimum cost to reach i comes from either prior step plus its fee. Starting at 0 or 1 is free. O(n) time, O(1) space."
+  ],
+  "House Robber": [
+    "M Dynamic programming",
+    "Maximize nonadjacent loot. [2,1,4] → 6.",
+    "Compare skipping this item with adding it to the best two positions back. O(n) time and O(1) space."
+  ],
+  "House Robber II": [
+    "M Circular DP",
+    "Maximize nonadjacent values on a ring. [2,3,2] → 3.",
+    "Handle one house separately. Compare two linear runs excluding first or last without copying. O(n) time, O(1) space."
+  ],
+  "Coin Change": [
+    "M Unbounded DP",
+    "Fewest coins for an exact amount. [2],3 → -1.",
+    "Initialize dp[0]=0, others unreachable. For each sum try each affordable last coin. O(amount × kinds) time, O(amount) space."
+  ],
+  "Merge Intervals": [
+    "M Intervals",
+    "Merge overlapping closed intervals. [1,3],[3,5] → [1,5].",
+    "Sort by start and extend the last end with max. O(n log n) time and up to O(n) space."
+  ],
+  "Insert Interval": [
+    "M Intervals",
+    "Insert into sorted disjoint intervals and merge overlaps.",
+    "Append earlier intervals, expand the new interval through overlaps, then append the rest. O(n) time and output space."
+  ],
+  "Non-overlapping Intervals": [
+    "M Greedy",
+    "Remove the fewest intervals to avoid overlap. Touching is allowed.",
+    "Keep intervals by earliest finish to leave maximum room. Subtract kept count from total. O(n log n) time and sort-dependent space."
+  ],
+  "Jump Game": [
+    "M Greedy",
+    "Can jump lengths reach the last index? [1,0,2] → false.",
+    "Track furthest reachable index. If the next index exceeds it, the gap cannot be crossed. O(n) time and O(1) space."
+  ],
+  "Gas Station": [
+    "M Greedy",
+    "Find a circular fuel route start or return -1.",
+    "Negative total surplus makes a tour impossible. Reset start after a negative running sum because earlier starts in that segment fail. O(n) time, O(1) space."
+  ],
+  "Two Sum II": [
+    "M Two pointers",
+    "Find one-based indices of two sorted values adding to target. [2,7],9 → [1,2].",
+    "If sum is small discard left, otherwise discard right when large. Sorted order proves elimination. O(n) time, O(1) space."
+  ],
+  "3Sum": [
+    "M Sorted scan",
+    "List distinct zero-sum triples. [-1,0,1,1] → [[-1,0,1]].",
+    "Sort, fix one value and use inward pointers. Skip duplicates for the anchor and after matches. O(n²) time plus output storage and sorting workspace."
+  ],
+  "Container With Most Water": [
+    "M Two pointers",
+    "Maximize width times shorter height. [1,2,1] → 2.",
+    "Move a shorter wall because reducing width without increasing limiting height cannot improve area. O(n) time and O(1) space."
+  ],
+  "Find Minimum in Rotated Sorted Array": [
+    "M Binary search",
+    "Find the minimum of a rotated distinct sorted array. [3,1,2] → 1.",
+    "If mid exceeds right, minimum is strictly after mid. Otherwise retain mid as a candidate. O(log n) time, O(1) space."
+  ],
+  "Search in Rotated Sorted Array": [
+    "M Binary search",
+    "Find target index in a rotated distinct sorted array. [4,5,1,2],1 → 2.",
+    "Identify the sorted half and test its range before discarding either half. O(log n) time, O(1) space."
+  ],
+  "LRU Cache": [
+    "M Cache design",
+    "Evict least recently used keys at capacity. With capacity two, put A,B, get A, put C evicts B.",
+    "Map keys to nodes in a doubly linked list. Move hits to front and evict from tail. Expected O(1) per operation, O(capacity) space."
+  ]
+}

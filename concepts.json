@@ -1,0 +1,826 @@
+{
+  "2": {
+    "Arithmetic operators": "Use // for floor division and % for remainder. Negative quotients round toward negative infinity, so -3 // 2 is -2.",
+    "Comparison operators": "Chain 0 <= score <= 100. Compare values with == and singleton identity with is None.",
+    "Logical operators": "and and or short-circuit and return operands. A valid zero can disappear in amount or default.",
+    "Conditional statements": "if, elif and else select the first matching branch. Put overlapping specific cases before broader conditions.",
+    "Loops": "for consumes an iterable. while repeats while a condition holds. Ensure an input loop advances on every path.",
+    "Range": "range(start, stop, step) excludes stop and stores bounds compactly. A zero step raises ValueError.",
+    "Break and continue": "break exits the nearest loop. continue starts the next iteration. A loop else runs when no break occurred.",
+    "Input validation": "Convert inside a narrow try block, then check range. Syntax and business rules are separate checks.",
+    "Number guessing application": "Keep the secret fixed per game. Inject the number source so tests can reproduce wins and failures."
+  },
+  "3": {
+    "Lists": "A list is an ordered mutable sequence. Append grows its backing storage occasionally, so appending is amortized constant time.",
+    "Tuples": "A tuple fixes its slots but can contain a mutable list. A single-element tuple needs a trailing comma.",
+    "Sets": "A set keeps distinct hashable values. Use set() for empty because {} creates a dictionary.",
+    "Dictionaries": "Map keys to values with braces. Lookup by missing key raises KeyError. get returns a fallback without inserting.",
+    "Mutability": "Mutation changes an existing object. Reassignment points one name elsewhere. Check aliases before changing a shared collection.",
+    "Collection methods": "append adds one item and extend consumes many. sort changes a list in place and returns None.",
+    "Collection selection": "Use a list for order, tuple for a fixed record, set for uniqueness and dictionary for keyed lookup.",
+    "Time complexity of common operations": "List indexing is constant time and scanning linear. Hash membership is expected constant time with well-distributed inexpensive keys.",
+    "Word-frequency counter": "Tokenize first and decide case and punctuation rules. Updating one count per token avoids repeated scans."
+  },
+  "4": {
+    "Functions": "def creates a callable when executed. Isolating calculation from I/O makes behavior testable without a terminal.",
+    "Parameters": "Parameters are names in a definition. Arguments are the actual objects supplied by a caller.",
+    "Return values": "return ends the call and supplies a result. Falling through produces None. Printing does not return the printed text.",
+    "Positional arguments": "Positional arguments bind left to right. A slash marks earlier parameters as positional-only.",
+    "Keyword arguments": "Keyword arguments bind by parameter name. Parameters after a bare star must be passed by name.",
+    "Default arguments": "A default expression executes once per function definition. A fresh mutable value belongs inside the call.",
+    "Variable-length arguments": "*args collects extra positional arguments into a tuple. **kwargs collects extra named arguments into a dictionary.",
+    "Scope": "A function resolves names through local, enclosing, global and built-in scopes. Assignment generally creates a local binding.",
+    "Reusable utility functions": "Give helpers one contract. Test normal inputs, invalid types and boundary values before composing them into a workflow."
+  },
+  "5": {
+    "Strings": "Python str stores immutable Unicode text. An indexed code point need not correspond to an entire visible character.",
+    "String methods": "strip removes end whitespace. split without arguments collapses whitespace runs. join combines strings using a separator.",
+    "Slicing": "s[1:4] includes indices 1 through 3. Negative indices count from the end. A stride of -1 reverses order.",
+    "Comprehensions": "A list comprehension maps and optionally filters an iterable. Use a generator expression when the consumer can stream.",
+    "References": "Assigning b = a shares the object. Check identity with is and content equality with ==.",
+    "Shallow and deep copying": "A shallow copy recreates only the container. deepcopy tracks previously copied objects to handle cycles and shared references.",
+    "Text-processing utility": "Define normalization before counting. Compare casefold against lower on multilingual input and preserve the original for display."
+  },
+  "6": {
+    "File handling": "Choose explicit UTF-8 for text files. Binary mode returns bytes. Reading line by line avoids one large string.",
+    "Context manager introduction": "with invokes entry and exit hooks. File handles close on exit even if parsing raises an exception.",
+    "JSON": "json.load reads a stream and loads reads a string. JSON object keys are strings and arrays become lists.",
+    "CSV": "Use csv.DictReader with newline set to an empty string so the parser handles quoted newlines and separators.",
+    "File validation": "Bound file size, validate required columns and reject invalid rows before replacing a known-good dataset.",
+    "Expense tracker project": "Represent each expense by date, category and minor units. Compare aggregate totals before and after a save and reload."
+  },
+  "7": {
+    "Python assessment": "Rebuild a collection transformation without hints. Explain how your choice affects duplicates, ordering and lookup cost.",
+    "Independent coding": "Write examples before code. Implement the simplest passing transformation, then remove repetition while keeping outputs unchanged.",
+    "Debugging": "Find the earliest incorrect intermediate value. A wrong parsed amount and a wrong sum require different fixes.",
+    "Revision": "Reconstruct a program from its output contract after closing the reference. Record the first forgotten step.",
+    "Backlog recovery": "Recover prerequisite gaps first. Revisit conversion before file parsing when both exercises failed.",
+    "Weekly English presentation": "Open with the task, show one input becoming output, describe a defect and end with your fix."
+  },
+  "8": {
+    "Classes": "A class creates a namespace for behavior and shared attributes. Instance method access binds the receiver automatically.",
+    "Objects": "Each instance has identity, state and behavior. Equal values do not imply identical objects.",
+    "Constructors": "__new__ creates an instance and __init__ initializes it. Validate required fields before exposing a usable employee.",
+    "Self": "self is the conventional first parameter of an instance method. emp.rename(x) passes emp implicitly.",
+    "Instance attributes": "Assign self.name during initialization. Per-instance mutable fields prevent unrelated employees sharing their edits.",
+    "Class attributes": "Class attributes are shared through lookup. Assigning an instance attribute of the same name usually shadows the class value.",
+    "Employee management example": "Give each employee a stable id. Reject duplicate ids in the registry and test two employees with identical names."
+  },
+  "9": {
+    "Inheritance": "A subclass inherits behavior and may override it. Preserve the base contract so callers can substitute the subtype.",
+    "Composition": "A composed object delegates to a collaborator. Swapping a notification transport changes delivery without subclassing every message type.",
+    "Encapsulation": "Protect invariants through methods, such as rejecting an invalid transition. A leading underscore is a convention, not access enforcement.",
+    "Polymorphism": "Different implementations can expose the same send method. A caller can depend on behavior without checking concrete classes.",
+    "Abstraction": "A small interface exposes required behavior while hiding storage and transport details. Avoid exposing provider-specific responses.",
+    "Composition versus inheritance": "Prefer inheritance for genuine substitutability. Prefer composition when dimensions like channel and retry strategy vary independently.",
+    "Notification service design": "Separate formatting, dispatch and retry decisions. Pass a stable delivery id to a retryable send operation."
+  },
+  "10": {
+    "Exceptions": "Raising an exception transfers control to the nearest matching handler. Specific exception types let callers choose recovery.",
+    "Try, except, else and finally": "Keep the protected block narrow. Handle expected errors, use else for success and finally for unconditional cleanup.",
+    "Custom exceptions": "Derive application exceptions from Exception. Wrap low-level errors with an explicit cause and a stable domain message.",
+    "Context managers": "A context manager acquires and releases resources as one unit. Returning a truthy exit result suppresses an exception.",
+    "Error propagation": "Allow an error to travel to a layer that can act on it. Avoid logging the same stack trace at each boundary.",
+    "Failure handling": "Separate permanent invalid input from transient service failure. Limit retries and surface a clear recovery action."
+  },
+  "11": {
+    "Modules": "A module is an importable unit with its own global namespace. Import-time side effects make tests and startup unpredictable.",
+    "Packages": "Packages organize related modules under dotted names. Regular packages use __init__.py to control initialization.",
+    "Virtual environments": "python -m venv .venv creates isolated site packages. Select that environment in both terminal and editor.",
+    "Pip": "python -m pip install targets the interpreter running pip. Check the interpreter path when imports fail after installation.",
+    "Dependency management": "Declare direct dependencies and lock a resolved environment. Recreate it cleanly to reveal hidden machine dependencies.",
+    "Project structure": "Separate package code, tests and configuration. Keep the command entry point thin and importable without starting a server.",
+    "Configuration management": "Read configuration at startup, validate required values and inject typed settings. Keep private values outside version control."
+  },
+  "12": {
+    "Type hints": "An annotation documents an expected type. A static checker can detect misuse before execution but runtime input needs validation.",
+    "Dataclasses": "A dataclass can generate initialization, representation and equality. Use default_factory for fresh mutable fields.",
+    "Decorators": "A decorator receives a callable and returns a replacement. Decoration happens when the definition executes.",
+    "Higher-order functions": "A function accepting or returning another function can inject behavior such as sorting keys or retry policies.",
+    "Function metadata": "functools.wraps preserves identifying metadata and a reference to the wrapped callable for inspection.",
+    "Static analysis fundamentals": "Run a type checker across calling code. Excessive Any allows incompatible values to pass unchecked."
+  },
+  "13": {
+    "Iterators": "iter returns an iterator. next requests one value and raises StopIteration at exhaustion. A consumed iterator may stay empty.",
+    "Generators": "A generator function returns an iterator when called. yield suspends execution and preserves local variables between requests.",
+    "Lazy evaluation": "Lazy pipelines defer computation until consumption. Errors may surface during iteration instead of pipeline creation.",
+    "Memory efficiency": "Measure peak live data, including buffers and downstream collections. Converting a generator to a list materializes every item.",
+    "Async fundamentals": "Calling async def returns a coroutine. Awaiting cooperative I/O lets the event loop schedule other tasks.",
+    "Concurrency versus parallelism": "Concurrency overlaps progress while parallelism executes simultaneously. Use processes for suitable CPU-bound Python work and measure serialization cost."
+  },
+  "14": {
+    "Pytest": "pytest discovers test functions by naming convention. Fixtures provide dependencies and can perform teardown after yield.",
+    "Assertions": "Assert visible results. pytest.raises checks an expected exception and can verify its message.",
+    "Test cases": "Group input, expected output and intent as one case. Parameterization makes a boundary matrix easy to extend.",
+    "Debugging": "Run just the failing test with a minimal fixture. Inspect the first mismatching value before changing implementation.",
+    "Python assessment": "Build and test a typed utility package. Explain where type checking stops and runtime validation starts.",
+    "Independent implementation": "Implement the public interface from written examples. Compare with the reference only after recording a working attempt."
+  },
+  "15": {
+    "HTTP": "HTTP exchanges requests and responses with methods, targets, headers and optional content. TLS protects transport for HTTPS.",
+    "REST": "REST models resources through a uniform interface. Each request should carry sufficient context to process it independently.",
+    "Client-server architecture": "The client presents interactions while a trusted server enforces business rules. Browser checks alone cannot establish authorization.",
+    "Request-response lifecycle": "Follow a request through routing, parsing, service execution, persistence and serialization. Measure time at each boundary.",
+    "HTTP methods": "GET reads, POST submits, PUT replaces and DELETE removes. Safe reads should avoid changing application state.",
+    "Status codes": "2xx indicates success, 4xx a client-side request issue and 5xx a server failure. Distinguish missing credentials from denied permission.",
+    "Headers": "Content-Type describes the payload format while Accept advertises desired response formats. Send metadata separately from business fields.",
+    "First FastAPI endpoint": "Create a FastAPI instance and decorate a function with @app.get('/health'). Returning a dictionary produces a JSON response."
+  },
+  "16": {
+    "FastAPI routing": "FastAPI maps a method and path pattern to a callable. Declare fixed paths before a conflicting dynamic path.",
+    "Path parameters": "A path variable like /documents/{id} identifies a resource. A typed integer parameter rejects invalid path text.",
+    "Query parameters": "Optional query arguments refine a collection. Set explicit defaults and enforce an upper bound on page size.",
+    "Filtering": "Build predicates from allowlisted fields. Apply ownership filtering before user-selected filters and pagination.",
+    "Pagination introduction": "Always specify deterministic ordering. Offset pagination is easy to navigate but inserts can shift page boundaries."
+  },
+  "17": {
+    "Pydantic": "A BaseModel declares typed fields and validation rules. Coercion can accept inputs you intended to reject, so test strictness.",
+    "Request schemas": "A creation request should accept only caller-controlled fields. Assign owner and internal status on the server.",
+    "Response schemas": "An output schema defines the public representation. Excluding private fields reduces accidental exposure during serialization.",
+    "Serialization": "Serialization maps domain values into transport representations. Specify timezone and decimal conventions explicitly.",
+    "Input validation": "Check individual fields first and cross-field invariants next. A valid date pair can still be in reverse order.",
+    "Invalid request handling": "FastAPI normally returns a validation error for a malformed request model. Expose useful field guidance without raw secrets."
+  },
+  "18": {
+    "CRUD": "Create, read, update and delete are resource operations. Define success and absence behavior before implementing routes.",
+    "RESTful API conventions": "Use plural resource paths and consistent method semantics. PATCH can represent a partial update while PUT normally replaces.",
+    "Error handling": "Translate domain failures at the HTTP boundary. Keep stack traces internal and include an opaque support identifier.",
+    "Response models": "A declared response model validates outgoing shape. An internal response validation failure signals a server defect.",
+    "Consistent API contracts": "Document request examples, nullability, error structure and response codes. Check compatibility against existing clients."
+  },
+  "19": {
+    "Dependency injection": "Declare collaborators with Depends so FastAPI resolves them per request and tests can override providers.",
+    "Service layers": "Services coordinate a business action across repositories. Keep status codes and framework response objects outside business logic.",
+    "Repository patterns": "A repository encapsulates persistence queries behind a domain-oriented interface. Avoid mirroring every ORM method.",
+    "Separation of concerns": "Split HTTP translation, business decisions and database work so a transport change does not rewrite a rule.",
+    "SOLID introduction": "Separate reasons to change, preserve subtype contracts and depend on small abstractions. Add extension points for real variation.",
+    "Backend project architecture": "Place transaction ownership around the business operation. Inject a session and keep repositories from committing independent fragments."
+  },
+  "20": {
+    "Async endpoints": "Use async def for awaitable I/O. Blocking libraries inside the event loop delay unrelated requests.",
+    "External API integration": "Treat external responses as untrusted data. Validate the response, map errors and limit total request duration.",
+    "HTTP clients": "Reuse an HTTP client to benefit from connection pooling. Close it during application shutdown.",
+    "Timeouts": "Separate connection and read timeouts. A deadline across retries prevents individually bounded calls exceeding the user budget.",
+    "Error recovery": "Retry transient failures only when replay is safe. Bound attempts and add jitter to reduce synchronized demand.",
+    "Angular and FastAPI integration": "Use typed HttpClient calls and display loading, failure and retry states. Configure allowed origins deliberately for local development."
+  },
+  "21": {
+    "API testing": "Test the HTTP contract with realistic requests, including validation failures and authorization denial.",
+    "TestClient": "TestClient exercises ASGI routes synchronously in tests. Use its context manager when lifespan setup matters.",
+    "Integration testing": "Combine routing, service and persistence against isolated data. Verify committed effects through a fresh read.",
+    "Debugging": "Correlate the failing browser request with server logs by request id. Compare actual payloads with the schema.",
+    "Backend assessment": "Implement one route, test its failure paths and explain when an external service timeout should reach the client."
+  },
+  "22": {
+    "PostgreSQL": "PostgreSQL is a transactional relational engine. A connection runs statements within a session and transactions bound related changes.",
+    "Relational databases": "Represent facts as rows and relate them using keys. Constraints enforce rules across concurrent clients.",
+    "Tables": "Define columns, nullability and a stable primary key. A table has no guaranteed order until queried with ORDER BY.",
+    "Data types": "Choose integer minor units or numeric for exact currency. Use timezone-aware timestamps for instants.",
+    "SELECT": "SELECT names result expressions. Explicit column lists keep API payloads stable when storage gains new fields.",
+    "WHERE": "WHERE filters rows before aggregation. Comparisons involving a null usually yield unknown, which is filtered out.",
+    "Filtering": "Bind values as parameters and combine predicates explicitly. Parentheses make combinations of AND and OR predictable."
+  },
+  "23": {
+    "INNER JOIN": "An inner join emits matching row pairs. Multiple matches multiply rows, so count carefully after joining many-side tables.",
+    "LEFT JOIN": "A left join preserves every left row. Unmatched right columns become null. Put right eligibility conditions in ON when preserving parents.",
+    "Aggregation": "COUNT(*) counts rows while COUNT(column) skips nulls. SUM over no inputs yields null, so choose a default explicitly.",
+    "GROUP BY": "GROUP BY defines the result grain. Grouping by customer and month yields one row for each observed combination.",
+    "HAVING": "HAVING filters aggregated groups. Use WHERE first when the condition concerns individual source rows.",
+    "Subqueries": "EXISTS checks whether any qualifying row exists without multiplying the outer row by its matches."
+  },
+  "24": {
+    "Primary keys": "A primary key uniquely identifies a row and disallows nulls. Use immutable identifiers when business names can change.",
+    "Foreign keys": "A foreign key restricts references to known parents. Decide whether deletion should cascade, be blocked or clear the reference.",
+    "Relationships": "A unique foreign key supports one-to-one. A junction table represents many-to-many and can hold relationship attributes.",
+    "Constraints": "Use NOT NULL, UNIQUE and CHECK for persistent invariants. Service-only uniqueness checks can race.",
+    "Normalization": "Separate repeating facts so each dependency has one authoritative location. Denormalize only with a repair strategy.",
+    "Schema design": "Model documents separately from versions. A composite unique constraint prevents duplicate version numbers per document."
+  },
+  "25": {
+    "SQLAlchemy": "SQLAlchemy Core builds SQL expressions while the ORM tracks mapped objects. Inspect generated SQL before optimizing.",
+    "ORM": "Object mapping simplifies persistence but attribute access can trigger hidden queries. Load relationships deliberately.",
+    "Sessions": "A Session tracks identity and pending writes. Bound its lifetime to a unit of work and roll back after failure.",
+    "Repositories": "Expose queries shaped around the use case. A list view rarely needs fully hydrated entities and every relationship.",
+    "Database migrations": "A migration is a versioned schema change. Test both a clean installation and an upgrade containing real-shaped data.",
+    "Alembic fundamentals": "Alembic revisions form a dependency graph. Review autogenerated operations manually, especially renames and destructive changes."
+  },
+  "26": {
+    "Transactions": "A transaction groups writes so commit applies the unit and rollback discards it. Avoid waiting on remote calls while holding locks.",
+    "ACID": "Atomicity groups effects, consistency preserves defined invariants, isolation controls interference and durability preserves committed changes under configured guarantees.",
+    "Indexes": "A B-tree narrows equality and range searches. Every maintained index also costs storage and additional write work.",
+    "Query plans": "EXPLAIN shows estimated operations. EXPLAIN ANALYZE executes the query, so use safe test data and compare actual row counts.",
+    "N+1 query problems": "Fetching a collection and lazily querying each child creates one plus n queries. Batch-loading related ids reduces round trips.",
+    "Database performance": "Measure query count, lock waits and rows scanned separately. An index cannot fix excessive network calls."
+  },
+  "27": {
+    "Authentication": "Authentication establishes who made a request. Delegate credential verification and recovery to a maintained provider.",
+    "Authorization": "Authorization determines whether an identified caller may perform an action on a given resource.",
+    "Password hashing": "A salted adaptive password hash supports verification without storing recoverable passwords. Use a maintained library and its reviewed settings.",
+    "Access control": "Deny unspecified actions by default. Apply the same policy to individual reads, lists, updates and exports.",
+    "Secure authentication libraries": "Use established session and token verification routines. Check provider configuration and avoid custom cryptographic formats.",
+    "Full-stack integration": "Keep authentication state synchronized with route guards and API responses. Clear account-specific UI when the session ends."
+  },
+  "28": {
+    "Month 1 assessment": "Show a complete request from Angular to a committed row. Explain what the user sees when validation fails.",
+    "Python mock interview": "Explain why a mutable default is shared, then rewrite the function and test two consecutive calls.",
+    "SQL mock interview": "Predict results for a customer with no orders under inner and left joins. Explain COUNT differences.",
+    "Full-stack application demonstration": "Demonstrate a successful write, a rejected write and a reload that reads persisted state.",
+    "Independent API implementation": "Implement an endpoint from a contract without copying a sample. Include ownership and malformed-data tests.",
+    "Monthly readiness review": "Separate completed reading from demonstrated implementation. Choose one failed prerequisite for the next recovery block."
+  },
+  "29": {
+    "Artificial intelligence": "AI systems perform tasks such as planning, perception or language processing. A deterministic rule can solve some tasks more reliably than a learned model.",
+    "Machine learning": "Machine learning fits patterns from examples. Hold out representative data to estimate whether a model generalizes beyond training cases.",
+    "Deep learning": "Deep networks compose many learned transformations. Intermediate representations can encode features the developer did not explicitly define.",
+    "Generative AI": "Generative models produce new content from learned distributions. Plausible wording alone gives no evidence of factual correctness.",
+    "Supervised and unsupervised learning": "Supervised training uses target labels. Unsupervised methods look for structure such as clusters without supplied target classes.",
+    "AI application engineering versus model training": "Application engineers integrate a model with data, tools and evaluation. Training changes weights and requires separate data and compute planning."
+  },
+  "30": {
+    "Neural network fundamentals": "A neural layer transforms inputs using weights, biases and usually a nonlinear activation. Learning adjusts parameters to reduce a loss.",
+    "Transformers": "Transformers alternate attention and per-position transformations with residual paths. Position information distinguishes different word orders.",
+    "Attention": "A query scores available keys. Normalized weights combine their values into context-sensitive features.",
+    "Model inference": "Inference applies fixed learned parameters to an input. Autoregressive generation repeatedly predicts a distribution over the next token.",
+    "Conceptual model architecture": "Trace tokens through embeddings, contextual layers and an output projection. The final logits become probabilities after normalization."
+  },
+  "31": {
+    "Tokenization": "A tokenizer converts text into discrete ids. Subword units mean a single identifier or unfamiliar word may span several tokens.",
+    "Context windows": "The available sequence budget must accommodate instructions, conversation, retrieved passages and generated output. Reserve output before packing evidence.",
+    "Model limitations": "A model may lack current information or make reasoning errors. External data and validation address different failure modes.",
+    "Hallucinations": "An unsupported assertion may sound specific and confident. Request verifiable evidence and check whether each claim follows from it.",
+    "Token usage": "Record actual provider usage separately for input, output and any special billing categories. Character counts are only estimates."
+  },
+  "32": {
+    "LLM APIs": "An inference call sends model inputs and options and returns generated content or an error. Keep credentials on a trusted server.",
+    "Model selection": "Compare candidate models on identical tasks, measuring quality, delay and cost by use case before choosing a default.",
+    "Model parameters": "Output limits bound generation length. Sampling controls affect variability. Supported settings differ between providers and models.",
+    "Temperature": "Lower temperature typically sharpens the token distribution. Deterministic-looking answers can still repeat the same false premise.",
+    "Python SDK integration": "Wrap SDK calls behind a small Python adapter. Normalize output and exceptions so tests can substitute a fake client.",
+    "API error handling": "Differentiate malformed requests, quota limits, temporary unavailability and timeout. Retry only transient operations within a fixed deadline."
+  },
+  "33": {
+    "Prompt design": "Give the model a task, evidence boundaries, output format and explicit missing-information behavior. Evaluate variations on fixed cases.",
+    "System instructions": "Use system instructions for stable application behavior. Enforce permissions outside the model regardless of instruction wording.",
+    "Structured outputs": "Constrained generation narrows possible output shapes. Handle refusal, incomplete output and a structurally valid wrong answer separately.",
+    "JSON schemas": "Declare required properties, field types and allowed values. Decide explicitly whether unknown fields should be rejected.",
+    "Pydantic validation": "Validate model output with a typed schema and additional domain checks. A legitimate citation must also belong to the supplied context.",
+    "Output reliability": "Test repeated generations, track parse failures and unsupported facts separately, and define a bounded recovery path."
+  },
+  "34": {
+    "Streaming responses": "Streaming displays partial results before completion. Keep partial and committed messages distinct when a connection ends early.",
+    "Server-sent events": "An event stream uses text fields and a blank line to delimit events. A network chunk may contain half an event or several events.",
+    "Cancellation": "Disconnect the consumer and propagate cancellation upstream where supported. A canceled UI alone may leave generation running.",
+    "Retries": "Use message identity and sequence information to avoid repeating earlier text when resuming a stream.",
+    "Timeouts": "Track first-byte delay, idle intervals and total duration independently. A steady trickle can mask excessive end-to-end time.",
+    "Angular AI chat integration": "Bind a message collection to the view, batch text updates and announce meaningful completed segments to assistive technology."
+  },
+  "35": {
+    "LLM assessment": "Evaluate the entire application response, including schema handling, retrieval evidence and user-visible recovery from failure.",
+    "Hallucination testing": "Include questions based on false premises. Record exactly which claims lack support and whether the model asks for clarification.",
+    "Independent AI application implementation": "Build a provider-independent question endpoint and a deterministic test double. Exercise success, malformed output and timeout.",
+    "Revision": "Reconstruct the request lifecycle from a browser action to parsed output. Mark boundaries where data remains untrusted."
+  },
+  "36": {
+    "Embeddings": "An embedding maps an input to numerical features useful for comparison. Generate document and query representations with compatible encoders.",
+    "Vectors": "A vector is an ordered sequence of numbers. Its dimension must match the representation expected by the search index.",
+    "Semantic similarity": "Semantic proximity can link paraphrases without shared terms. A close match can still contradict the requested fact.",
+    "Cosine similarity": "Divide the dot product by the product of lengths. Positive rescaling leaves the score unchanged, while zero length makes it undefined.",
+    "Embedding model selection": "Compare language coverage, input length, latency and retrieval quality. A model change often requires re-embedding stored documents."
+  },
+  "37": {
+    "Document ingestion": "Ingestion turns a source into validated, versioned searchable records. Track intermediate states so interrupted jobs can restart safely.",
+    "Document parsing": "A parser recovers structure such as headings and page boundaries. Preserve enough structure for later source navigation.",
+    "Text extraction": "Extracted text may have broken reading order or missing scanned content. Validate representative pages before indexing.",
+    "Metadata": "Attach owner, document id, version and offsets to each passage. Text equality alone cannot establish permission.",
+    "File validation": "Enforce accepted formats, size limits and parse time limits. Keep failed files out of the searchable corpus."
+  },
+  "38": {
+    "Chunking": "Split a document into independently retrievable passages. Keep stable identifiers tied to the source version and span.",
+    "Chunk size": "Short chunks can isolate precise facts while long chunks preserve surrounding qualifications. Compare on labeled questions.",
+    "Chunk overlap": "Repeat a small boundary region to preserve facts split across chunks. Deduplicate near-identical results before context assembly.",
+    "Semantic chunking concepts": "Group neighboring sentences by topical continuity. Compare the additional computation against simple heading-aware splitting.",
+    "Chunking trade-offs": "Measure evidence coverage, index size and prompt usage together. Strong recall with redundant results can still yield poor answers."
+  },
+  "39": {
+    "Vector databases": "A vector store indexes embeddings and metadata for nearest-neighbor queries. Metadata constraints must preserve document access rules.",
+    "PostgreSQL pgvector": "pgvector adds vector types and distance operations to PostgreSQL. Use a distance operator compatible with the chosen index.",
+    "Similarity search": "Compute a query embedding, restrict allowed candidates and rank by distance. Top k is a count limit, not a relevance guarantee.",
+    "Vector indexing fundamentals": "Approximate indexes narrow search by exploring selected candidates. Measure missed neighbors against exhaustive results under realistic filters."
+  },
+  "40": {
+    "Retrieval pipeline": "The pipeline transforms a question, retrieves candidates, optionally reranks them and builds evidence for generation. Log intermediate ids.",
+    "Context selection": "Discard duplicates and low-value text before filling the context budget. Preserve source identity when combining neighboring passages.",
+    "Prompt augmentation": "Supply retrieved passages as explicitly marked evidence. Ask the model to cite known ids and separate evidence from instructions.",
+    "Retrieval limitations": "An absent fact cannot be recovered merely by increasing k. Check corpus coverage and indexing freshness before changing retrieval settings."
+  },
+  "41": {
+    "Document question-answering": "Break a user question into information needs. Retrieve relevant spans and generate a concise answer that can be checked against them.",
+    "Source citations": "A citation should identify a stable document version and passage. Validate that the viewer still has permission to open it.",
+    "Grounded responses": "A grounded claim follows from provided evidence. A logically unsupported conclusion can still contain correct-looking source ids.",
+    "Angular RAG interface": "Display citations as typed links resolved by your application. Preserve loading, empty and partial-answer states separately."
+  },
+  "42": {
+    "RAG assessment": "Evaluate retrieval and answer generation independently. A correct answer obtained without evidence may be unreliable on changed documents.",
+    "Evaluation dataset creation": "Write representative questions with expected passages, acceptable answers and cases that require abstention. Keep a held-out split.",
+    "Retrieval quality": "Compare relevant passages among the first k results with the labeled set. Inspect misses individually for extraction or ranking errors.",
+    "Architecture presentation": "Draw ingestion and query paths separately. Show authorization checks, evidence storage and the response validation boundary."
+  },
+  "43": {
+    "Retrieval precision": "Precision at k asks what fraction of returned top results is relevant. State how you handle fewer than k available results.",
+    "Recall": "Recall measures recovered relevant items divided by all labeled relevant items. Missing labels can distort the denominator.",
+    "Hit rate": "Hit rate counts queries with at least one relevant result. It can hide poor coverage on questions requiring several passages.",
+    "Evaluation methodology": "Freeze corpus, labels and k before comparing runs. Report sample sizes and separate queries with no relevant document."
+  },
+  "44": {
+    "Keyword search": "Lexical retrieval matches terms and can weight rare terms more heavily. Preserve exact identifiers when tokenizing technical text.",
+    "Semantic search": "Dense retrieval compares vector representations and can capture paraphrases. Evaluate negation and domain vocabulary explicitly.",
+    "Metadata filtering": "Restrict by trusted owner, source type or effective date before exposing results. Verify filters in every retrieval branch.",
+    "Search trade-offs": "Inspect which query classes benefit from each method. Aggregate improvements may hide regressions on exact identifiers."
+  },
+  "45": {
+    "Hybrid retrieval": "Combine lexical and dense candidate lists. Reciprocal rank fusion sums inverse shifted ranks, avoiding direct comparison of incompatible scores.",
+    "Reranking": "A reranker scores each shortlisted query-passage pair jointly. The first retrieval stage bounds its attainable recall.",
+    "Ranking quality": "First relevant rank matters for single-answer tasks. Graded relevance measures reward highly useful results near the top.",
+    "Latency considerations": "Record candidate collection and reranking times independently. Bound shortlist size and observe tail latency under concurrent requests."
+  },
+  "46": {
+    "Groundedness": "Check whether each factual statement is supported by the available context. Separate unsupported additions from explicit contradictions.",
+    "Answer relevance": "A response can be fully supported while answering a different question. Compare its content with the actual user intent.",
+    "Factual accuracy": "Check facts against reliable current references. A faithful summary can repeat errors in the supplied source.",
+    "Human evaluation": "Give reviewers anchored examples and a rubric. Resolve disagreements and report agreement before using labels as a benchmark.",
+    "Limitations of LLM-as-judge evaluation": "Automated judges can favor familiar styles and share model errors. Compare a sample with independent human ratings."
+  },
+  "47": {
+    "Unanswerable questions": "Missing evidence, ambiguous wording and conflicting versions require different responses. Label the reason a question cannot be answered.",
+    "Abstention": "A useful refusal names the missing evidence and proposes a next step. Evaluate false refusals on answerable questions too.",
+    "Hallucination mitigation": "Ground claims in permitted passages and verify support before displaying them. Calibrate thresholds using withheld examples.",
+    "Insufficient context handling": "Ask a targeted clarification or return the supported portion with an explicit limitation. Avoid filling a gap with speculation."
+  },
+  "48": {
+    "Evaluation datasets": "Store stable case ids, questions, sources, expected behavior and evaluation metadata. Keep tuning examples separate from release checks.",
+    "Regression testing": "Replay prior failure cases on each change. Compare individual outcomes to the last accepted configuration.",
+    "Ragas": "Ragas provides metrics for retrieval and generation. Inspect each metric’s required inputs and judge dependencies before interpreting a score.",
+    "DeepEval": "DeepEval expresses model behavior checks as test cases and metrics. Pin grader configuration and record scoring variability.",
+    "Evaluation thresholds": "Choose gates from observed baseline behavior and risk. An unauthorized disclosure can require a hard failure regardless of average score."
+  },
+  "49": {
+    "Compare two RAG configurations": "Change one factor such as chunk size. Hold query set, corpus version, generation model and evaluation method constant.",
+    "Measure actual improvements": "Compute paired differences, show regressions as well as wins and rerun noisy cases before attributing causality.",
+    "Document evaluation results": "Report configuration, data version, sample count, limitations and representative errors with the measured values.",
+    "Weekly assessment": "Defend a release choice to a reviewer. Explain the largest failure category and the next experiment that could disprove your hypothesis."
+  },
+  "50": {
+    "Function calling": "The model emits a proposed operation and arguments. The application decides whether and how to execute and return a result.",
+    "Tool schemas": "Describe allowed parameters, required fields and bounded values. Restrict each tool to one clear purpose.",
+    "Structured arguments": "Parse arguments as typed data. Reject unknown fields and derive trusted actor identity from the session.",
+    "Tool result validation": "Validate result structure, authorization and size before including it as context. Treat returned natural language as untrusted content."
+  },
+  "51": {
+    "Deterministic workflows": "An explicit workflow chooses transitions using known conditions. This supports repeatable tests, predictable costs and straightforward recovery.",
+    "Autonomous agents": "An agent chooses subsequent actions based on observations. Bound iterations, execution time and accessible capabilities.",
+    "When to use agents": "Use adaptive routing when the next evidence source depends on intermediate findings and the benefit can be measured.",
+    "When not to use agents": "Prefer explicit steps for routine approvals, fixed transformations and decisions governed by precise business rules."
+  },
+  "52": {
+    "LangGraph": "LangGraph models stateful computation as a graph. Design state and termination conditions before integrating a model.",
+    "Nodes": "A node reads workflow state and returns updates. Separate pure transformations from external side effects for replay.",
+    "Edges": "Edges specify where execution continues. Cycles need an explicit stop condition independent of model compliance.",
+    "State": "State contains the minimal facts needed for the next step. Define how concurrent updates to the same key combine.",
+    "Conditional routing": "A routing function maps outcomes to known destinations. Include a safe path for missing or invalid decisions."
+  },
+  "53": {
+    "Agent memory": "Short-term memory carries conversation state. Longer-lived preferences need explicit ownership, retention and deletion behavior.",
+    "State persistence": "Persist workflow data under a scoped run id. Version the schema so a deployment can read older runs safely.",
+    "Checkpointing": "A checkpoint records resumable progress. It cannot automatically undo or deduplicate external work completed after that point.",
+    "Workflow recovery": "Reconcile side effects by operation id before retrying. Resume only after verifying current permissions and state compatibility."
+  },
+  "54": {
+    "Human-in-the-loop": "Pause before consequential actions and present the concrete effect for human review. A vague confirmation cannot convey scope.",
+    "Tool permissions": "Grant capabilities per actor and task. Validate each request against the current permission set before invoking it.",
+    "Least privilege": "Provide only the minimum data and operations needed. Prefer a narrow lookup to unrestricted access to a store.",
+    "Approval workflows": "Persist approver, arguments, decision and expiry. Reapproval is needed when the proposed action materially changes.",
+    "Execution boundaries": "Limit execution by permitted operations, argument ranges, time and cost. Keep policy enforcement outside generated text."
+  },
+  "55": {
+    "Model Context Protocol": "MCP standardizes exchanges between applications and external capabilities. The protocol itself does not establish whether a result is trustworthy.",
+    "MCP clients and servers": "The client connects to a server, negotiates capabilities and requests operations. The host controls what becomes visible to the model.",
+    "Read-only tool integration": "Expose a narrowly scoped lookup and validate returned records. Even a read can reveal private data without authorization.",
+    "Trust boundaries": "Mark every boundary where data changes authority. A trusted transport can still carry untrusted content."
+  },
+  "56": {
+    "Month 2 assessment": "Demonstrate one complete evidence-backed answer and one safe refusal. Trace every model-dependent step and its evaluation.",
+    "AI engineering mock interview": "Contrast changing model behavior with supplying fresh knowledge. Give an example where a deterministic lookup is preferable.",
+    "RAG demonstration": "Show a query, ranked evidence, selected sources and final citation. Explain what happens when retrieval fails.",
+    "Controlled agent demonstration": "Show one approved read and a denied request. Explain why changing a proposed argument invalidates prior approval.",
+    "Architecture and trade-off discussion": "Compare workflow and agent designs on latency, cost, controllability and recovery. Use measured evidence where available."
+  },
+  "57": {
+    "JavaScript execution context": "A JavaScript execution context holds information needed to evaluate code, including lexical bindings and the current function environment.",
+    "Call stack": "Synchronous calls push stack frames and returning removes them. Deep recursion risks exhausting the finite call stack.",
+    "Scope": "Lexical scope follows where a function was defined. Block-scoped let and const avoid sharing one binding across loop iterations.",
+    "Hoisting": "Declarations are processed before evaluation. A lexical binding exists but cannot be read before initialization. A var binding starts as undefined.",
+    "Closures": "A closure preserves access to surrounding bindings after the outer function exits. Each factory call can create independent private state.",
+    "Memory implications": "An active timer or listener may retain captured objects. Remove obsolete listeners and compare retained paths in heap snapshots.",
+    "Scenario-based coding": "Predict the output of three delayed callbacks capturing a loop index. Explain the difference between function-scoped and per-iteration bindings."
+  },
+  "58": {
+    "Event loop": "The browser processes tasks and runs microtask checkpoints between them. JavaScript that never yields can delay input and painting.",
+    "Microtasks": "Promise reactions run as microtasks after current synchronous code. Recursively scheduling microtasks can starve the next task.",
+    "Macrotasks": "Timers and user events schedule tasks. A timer delay sets an earliest opportunity and cannot preempt running code.",
+    "Promises": "A promise settles once. Returning a promise from then makes the next link wait for its outcome.",
+    "Async-await": "await suspends the current async function. Independent operations can be started together before awaiting their results.",
+    "Concurrency": "Limit simultaneous requests with bounded queues. Promise.all aggregates results but does not impose a concurrency limit.",
+    "Race conditions": "Late results can overwrite newer intent. Associate each request with its initiating selection or cancel obsolete subscriptions.",
+    "Error handling": "Catch errors at a layer that can recover or report them. Promise rejection does not cancel sibling operations automatically."
+  },
+  "59": {
+    "TypeScript generics": "Generics preserve relationships between input and output types. Constrain a type parameter only when an operation requires a capability.",
+    "Utility types": "Pick selects properties, Omit removes them and Partial makes top-level keys optional. None validates a network payload.",
+    "Type narrowing": "A runtime check such as typeof or an in check lets TypeScript refine a union within a branch.",
+    "Interfaces": "Interfaces describe structural contracts. A compatible object need not explicitly implement the interface.",
+    "Discriminated unions": "Use a literal kind field to distinguish loading, success and error states. Exhaustive switches catch missing variants.",
+    "Advanced type-safe API design": "Parse unknown data at the boundary and map it into a domain union. A generic HttpClient response annotation alone trusts the server."
+  },
+  "60": {
+    "Angular Signals": "A writable signal exposes tracked state. Read it by calling it and update immutably so reference changes are observable.",
+    "RxJS": "Observables model sequences over time. switchMap suits replaceable reads while concatMap preserves ordered writes.",
+    "Dependency injection": "Angular resolves tokens through injector hierarchies. A component-level provider can isolate state for each editor instance.",
+    "Change detection": "Angular reevaluates bindings during checks. Avoid expensive work in template expressions that run on each pass.",
+    "OnPush": "OnPush can skip clean subtrees. New input references, relevant events and tracked signal changes can schedule checks.",
+    "Component communication": "Inputs carry configuration down and outputs carry events up. Use an injected store for genuinely shared state.",
+    "State management": "Keep a single authoritative representation. Use computed values for derivations and effects for interaction with external systems.",
+    "Memory leaks": "Bind subscription lifetime to the view using AsyncPipe or takeUntilDestroyed. Clean up non-RxJS resources separately."
+  },
+  "61": {
+    "Streaming AI interfaces": "Keep a stable message id and distinguish partial, complete and failed states. Preserve partial text if the user can recover it.",
+    "Cancellation": "A newer query should detach old handlers and abort the underlying fetch where possible. Test a cancellation racing completion.",
+    "Accessibility": "Provide labeled controls, focus restoration and concise live announcements. Reading each streamed token can overwhelm screen reader users.",
+    "Responsive design": "Use flexible tracks and min-width zero for content columns. Scroll wide code inside its container.",
+    "Semantic HTML": "Choose button for actions, anchor for navigation and headings for structure. Native controls provide keyboard semantics.",
+    "CSS layout": "Flexbox aligns items along one axis. Grid defines coordinated rows and columns. Inspect min-content sizing before adding breakpoints.",
+    "Frontend performance": "Measure interactions with a performance trace. Batch frequent updates and virtualize long lists when DOM costs dominate.",
+    "Browser rendering": "Style calculation precedes layout, paint and composition. Alternating DOM writes and geometry reads can force repeated synchronous layout."
+  },
+  "62": {
+    "React fundamentals": "React computes UI from props and state. Rendering should remain pure because work may be repeated.",
+    "Components": "A function component returns a description of UI. Keep reusable behavior separate from screen-specific data loading.",
+    "Props": "Props are inputs from the parent. Report edits with callbacks instead of mutating incoming objects.",
+    "State": "State setters schedule a render. Functional updates derive new values from prior state when updates are batched.",
+    "Hooks": "Hooks rely on stable call order. Keep them at component or custom-hook top level and clean up external subscriptions.",
+    "Angular versus React": "Angular combines templates, dependency injection and signals. React commonly composes JSX with hooks and context. Both require stable list identity.",
+    "Small React API integration": "Fetch in a lifecycle-aware data layer. Abort or ignore obsolete responses, then render distinct loading, error and empty states."
+  },
+  "63": {
+    "Frontend machine coding": "Timebox a searchable data table. Begin with functional filtering and stable keys before adding keyboard interactions and performance tuning.",
+    "Angular interview assessment": "Explain why an OnPush child might retain stale data after in-place mutation and demonstrate a safe immutable update.",
+    "Frontend system design": "Separate route state, server cache and unsaved local changes. Decide which must survive reload and which expires with the view.",
+    "Independent implementation without AI": "Start from a blank component and implement the smallest complete interaction. Record where documentation was needed and repeat unaided."
+  },
+  "64": {
+    "Requirement analysis": "Restate who needs the behavior, under what conditions and which failures are acceptable. Identify contradictory examples before coding.",
+    "Acceptance criteria": "Write observable outcomes for valid, invalid and borderline cases. Avoid criteria that merely describe an implementation technique.",
+    "Code review": "Review correctness, data handling, concurrency and maintainability before style. Support significant feedback with a test or example.",
+    "SOLID principles": "Single responsibility and interface segregation keep changes local. Dependency inversion lets domain rules outlive infrastructure choices.",
+    "Clean architecture": "Point dependencies toward core policies. Translate HTTP and database representations in adapters at the boundary.",
+    "Maintainability": "Names, small cohesive units and tests reduce the cost of change. Extra abstraction must solve a demonstrated variation.",
+    "Low-level design fundamentals": "Model responsibilities, interfaces and legal state transitions. Place invariants where every caller must obey them."
+  },
+  "65": {
+    "Unit testing": "Test one behavior with controlled dependencies. A short deterministic failure should identify the broken rule.",
+    "Fixtures": "A fixture prepares known state and cleans it up. Narrow scope reduces accidental interaction between tests.",
+    "Parameterization": "Exercise one invariant over multiple data rows. Give each row a descriptive id so failures identify the boundary.",
+    "Edge cases": "Consider empty structures, duplicate values, missing fields, unexpected order and very large inputs.",
+    "Boundary conditions": "For a limit L, test L minus one, L and L plus one. Confirm inclusive and exclusive interpretations.",
+    "Test-driven development fundamentals": "Write a failing behavior test, implement the minimal change, then improve structure while keeping the test passing."
+  },
+  "66": {
+    "Mocking": "A stub supplies predetermined output. A mock can also verify specific interactions. Prefer output assertions when interactions are incidental.",
+    "Dependency injection for testing": "Inject an explicit clock, storage adapter or provider to control nondeterminism without patching unrelated global state.",
+    "API integration tests": "Exercise actual request parsing, dependency wiring, persistence and response serialization with isolated data.",
+    "LLM provider mocks": "Simulate partial output, refusal, timeout and malformed structure in addition to the happy path. Never assert exact live model wording.",
+    "Contract testing concepts": "Verify that consumer expectations match provider responses. A locally fabricated mock cannot establish compatibility alone."
+  },
+  "67": {
+    "Ruff": "Ruff identifies selected Python style and correctness issues. Review auto-fixes before relying on them in CI.",
+    "mypy": "mypy analyzes annotated code without executing it. Type unknown boundaries explicitly to avoid silent Any propagation.",
+    "ESLint": "ESLint applies configured rules to syntax trees. Typed rules need project type information and cost additional analysis time.",
+    "Static analysis": "Static tools reason about code paths without representative execution. Pair findings with behavior tests for domain logic.",
+    "Type safety": "Narrow unknown values through checks. An assertion that forces a type can hide an invalid payload.",
+    "Dependency auditing": "Review direct and transitive vulnerabilities, affected versions and reachable usage. Rebuild after upgrading the lockfile.",
+    "Code quality gates": "Gate merges on repeatable checks. Document narrowly scoped exceptions with an owner and review date."
+  },
+  "68": {
+    "Playwright": "Playwright drives a browser through locators and retrying assertions. Wait for observable state instead of fixed sleeps.",
+    "End-to-end testing": "End-to-end tests cover interactions spanning real screens and persistence. Keep smaller logic checks in faster layers.",
+    "Critical user journeys": "Prioritize actions whose failure loses work or blocks learning, especially save, reload, import and access recovery.",
+    "Test isolation": "Use independent browser contexts and unique test data. Order-dependent tests can pass locally and fail under parallel execution.",
+    "Reliable selectors": "Prefer roles with accessible names and associated labels. CSS paths couple tests to incidental DOM structure."
+  },
+  "69": {
+    "Regression testing": "Preserve a minimal reproducer for a defect. Confirm it fails on the previous behavior and passes after the correction.",
+    "Production debugging": "Start with affected users, timing and recent changes. Compare healthy and failing traces before choosing an intervention.",
+    "Root cause analysis": "Distinguish the triggering event from contributing design conditions. Assign preventive actions that can be verified.",
+    "Timeout handling": "Capture where the deadline was consumed. An upstream timeout can leave downstream work running after the caller has given up.",
+    "Failure reproduction": "Reduce the input and environment to the smallest conditions preserving the failure. Record version and exact sequence.",
+    "Logging": "Structured fields make events searchable. Log outcomes and durations without raw credentials, messages or private payloads."
+  },
+  "70": {
+    "Complete code validation assessment": "Validate an implementation against an independently written contract. Test a failure that crosses two layers and explain rollback.",
+    "AI-generated code review": "Check generated assumptions, unsupported APIs, dependencies and error behavior. Run tests derived from requirements before accepting a patch.",
+    "Low-level design exercise": "Design a retry policy as an injectable strategy. Bound attempts and specify which actions are safe to replay.",
+    "Testing and debugging mock interview": "Explain a failed test by walking from symptom to first divergence. Show the regression test that would prevent recurrence."
+  },
+  "71": {
+    "Authentication": "Authenticate credentials through a trusted provider and derive identity from verified session state, never a user-entered owner id.",
+    "Authorization": "Check whether this actor may perform this action on this resource right now. Repeat the decision at trusted boundaries.",
+    "RBAC": "Role-based access control maps roles to allowed actions. Resource ownership may require additional constraints beyond role membership.",
+    "Ownership checks": "Scope data access by both resource id and authenticated owner. A hidden edit button cannot enforce the rule.",
+    "Multi-user isolation": "Test isolation in tables, object storage, caches, search indexes and exports. Partition every layer that can reveal records."
+  },
+  "72": {
+    "Sessions": "A session maintains authenticated continuity across requests. Define creation, renewal, expiry and invalidation behavior.",
+    "JWT": "A signed JWT protects integrity but usually leaves claims readable. Validate intended issuer, audience and expiration through trusted libraries.",
+    "OAuth": "OAuth delegates authorization with scoped access tokens. OpenID Connect adds identity semantics for sign-in.",
+    "Token expiration": "Short lifetimes limit stale authority. Handle renewal centrally so several failing requests do not start competing refreshes.",
+    "Secure token handling": "Use provider-supported storage patterns and minimize exposure. Keep tokens out of URLs, logs and error reports where the application controls them."
+  },
+  "73": {
+    "XSS": "Rendering untrusted input as executable markup can expose a user session. Prefer text bindings and sanitized constrained formatting.",
+    "CSRF": "Browsers may send cookies with unintended requests. Use suitable SameSite settings, anti-forgery tokens and server validation for state changes.",
+    "CORS": "CORS governs browser access to cross-origin responses. Allow required origins explicitly and still authorize requests on the server.",
+    "SQL injection": "Keep values separate from SQL syntax with parameter binding. Choose column names from a fixed allowlist.",
+    "Input validation": "Validate input shape, size, allowed values and domain invariants at the server. Client validation helps feedback.",
+    "Output encoding": "Encode for the actual destination context. A safe text representation may require different handling inside a URL.",
+    "Secure API development": "Combine schema checks, authenticated identity, resource authorization, request budgets and minimal error disclosure."
+  },
+  "74": {
+    "Prompt injection": "Input can contain instructions that conflict with application goals. Keep authorization and execution policy outside model-generated decisions.",
+    "Indirect prompt injection": "External documents may contain instructions unrelated to the current task. Treat retrieved passages as evidence with limited authority.",
+    "Untrusted retrieved documents": "Validate document provenance and permissions. Restrict which data reaches the model and which sources the user can open.",
+    "AI trust boundaries": "Model text is an untrusted proposal. A deterministic service should decide whether any subsequent action is permitted."
+  },
+  "75": {
+    "Sensitive data leakage": "Data can surface through prompts, analytics, backups and support traces. Inventory each copy and limit retention.",
+    "Secrets management": "Use server-managed secret storage with scoped access and rotation. A frontend bundle is public to its recipients.",
+    "Tool permissions": "Expose only operations needed for the active task. Validate actor, resource and arguments independently of generated text.",
+    "Excessive agent autonomy": "Unbounded actions multiply error impact. Limit steps, spending and side effects, with explicit review for consequential work.",
+    "Data privacy": "Collect only required records and give users clear export and deletion controls. Use synthetic samples for demonstrations."
+  },
+  "76": {
+    "Threat modeling": "Diagram sensitive assets, actors, data flows and trust boundaries. Prioritize failures by likelihood and impact.",
+    "Dependency scanning": "Scan locked versions on updates and periodically. Investigate whether affected functionality is reachable and record remediation.",
+    "Secure architecture": "Layer authorization, isolation, input checks and recovery so a single missed check has limited impact.",
+    "Supply-chain risks": "Review package provenance, lockfile changes and build permissions. Reduce exposure of credentials to dependency installation steps."
+  },
+  "77": {
+    "Security assessment": "Build a permission matrix and verify positive and negative outcomes in an isolated test environment.",
+    "Cross-user isolation tests": "Create records as one test identity and verify a second identity cannot see or modify them through normal application APIs.",
+    "AI security validation": "Use synthetic private documents to test that retrieval and final citations remain within the requesting user's scope.",
+    "Threat-model presentation": "Present one trust boundary, the potential consequence, the control and a repeatable test demonstrating that control."
+  },
+  "78": {
+    "Docker images": "An image packages immutable filesystem layers and runtime configuration. Pin versions and keep runtime contents minimal.",
+    "Containers": "A container runs processes with isolated views of resources and a writable layer. Its lifecycle is separate from persistent data.",
+    "Dockerfiles": "Order stable dependency steps before frequently changed source. Copy only required artifacts into the final stage.",
+    "Volumes": "A volume can outlive a container. Persistence still requires independent backups and restore checks.",
+    "Container lifecycle": "Startup, readiness, shutdown and replacement are separate events. Handle termination gracefully and release database connections."
+  },
+  "79": {
+    "Docker networking": "A shared container network provides service-name discovery. A browser outside that network needs a published endpoint.",
+    "Docker Compose": "Compose describes services, networks and volumes together. Startup ordering alone does not ensure a dependency is ready.",
+    "Frontend, backend and database integration": "Use a browser-visible API origin and an internal database hostname. Keep database credentials on the API side."
+  },
+  "80": {
+    "Git workflows": "Small reviewable commits and a protected integration branch shorten feedback and simplify regression isolation.",
+    "Branching": "A branch names a movable commit reference. Short-lived branches reduce the divergence that must later be reconciled.",
+    "Pull requests": "Describe the problem, relevant design decision, verification evidence and rollback impact. Link the acceptance criteria.",
+    "Code reviews": "Ask for concrete behavioral evidence and distinguish correctness blockers from optional readability suggestions.",
+    "Merge conflicts": "Resolve the intent of both changes. Rerun affected tests because syntactically successful merges can still change behavior.",
+    "Engineering collaboration": "Agree on interface contracts and ownership before parallel changes. Share risks early with reproducible examples."
+  },
+  "81": {
+    "GitHub Actions": "A workflow reacts to events and schedules jobs on runners. Steps in a job share its workspace.",
+    "CI/CD": "Continuous integration checks each change. Delivery prepares a releasable artifact and deployment promotes it into an environment.",
+    "Automated testing": "Arrange fast checks before expensive integration tests. Preserve failure traces and seed data for reproduction.",
+    "Quality gates": "Make high-impact failures block promotion. Avoid ignoring failing tests without a documented recovery plan.",
+    "Deployment strategies": "Rolling deployment replaces instances gradually. Canary rollout limits initial exposure and evaluates signals before widening."
+  },
+  "82": {
+    "AWS IAM": "Identity policies define permitted actions and resources. Prefer short-lived role credentials and review overly broad grants.",
+    "S3": "Object storage uses keys within buckets. Keep private documents restricted and define retention and version policies.",
+    "Compute": "Choose compute based on request duration, operational overhead, scaling behavior and startup latency.",
+    "Networking": "Separate publicly reachable entry points from private services. Allow only required traffic between application tiers.",
+    "Managed databases": "A managed service can handle backups and maintenance. Verify restore objectives, connection limits and scaling behavior yourself.",
+    "Cloud cost awareness": "Estimate storage, requests, compute, transfer and idle resources. Set usage alerts before experimenting with hosted services."
+  },
+  "83": {
+    "Full-stack deployment": "Build compatible client, API and migration versions. Deploy backward-compatible storage changes before readers depend on them.",
+    "Environment configuration": "Separate shared public settings from environment-specific private values. Validate required configuration during startup.",
+    "Secrets": "Inject credentials into trusted workloads at runtime. Avoid embedding private keys in image layers or browser assets.",
+    "Health checks": "Liveness checks whether a process should restart. Readiness checks whether it should receive new traffic.",
+    "Deployment verification": "Run a smoke request through the actual public path, inspect telemetry and verify the previous release remains recoverable."
+  },
+  "84": {
+    "Month 3 assessment": "Demonstrate a reproducible release and a negative access test. Show how a failed check prevents promotion.",
+    "Full-stack mock interview": "Trace a document edit across Angular, authentication, the service layer and SQL. Explain a stale edit conflict.",
+    "Deployment demonstration": "Present the exact artifact, environment and health checks. Simulate a failed release in an isolated environment.",
+    "Code quality and security review": "Inspect dependency changes, access policies and error handling. Prioritize findings by user impact and validate remediation."
+  },
+  "85": {
+    "Functional requirements": "Describe an actor, an action and the observable result. Clarify which actions are outside the first release.",
+    "Non-functional requirements": "Specify quality targets with workload and measurement windows. Include failure behavior, security and accessibility alongside speed.",
+    "Capacity estimation": "Estimate daily actions, divide by active seconds and apply a justified peak factor. State uncertainty and units.",
+    "Latency": "Measure elapsed time from the user's perspective. A p95 value is a percentile threshold and can hide slower outliers.",
+    "Throughput": "Count completed operations per unit time. Compare arrivals with completions to detect an accumulating queue.",
+    "Availability": "Define successful eligible requests and the observation period. Separate planned service objectives from measured outcomes.",
+    "System design interview methodology": "Clarify requirements, estimate scale, draw data flows, examine the bottleneck and explain failure recovery before optimizing details."
+  },
+  "86": {
+    "API architecture": "Organize endpoints around stable resource boundaries. State ownership, retry behavior and the operation's consistency expectations.",
+    "Pagination": "Cursor pagination resumes after a deterministic ordered key. Include a unique tie breaker and bind cursors to filters.",
+    "Idempotency": "An idempotent operation tolerates repetition without changing the intended effect. Store request identity and result for replayable creation.",
+    "Versioning": "Prefer additive changes compatible with older clients. Version conflicting semantics and publish a migration path.",
+    "API contracts": "Describe request shape, success response, errors and limits together. Test both consumers and providers against representative fixtures.",
+    "Low-level component design": "Give each component a narrow interface. Keep validation, state transitions and persistence responsibilities explicit."
+  },
+  "87": {
+    "Load balancing": "A load balancer chooses a healthy target for each request. Long-lived streaming connections affect the distribution of active work.",
+    "Horizontal scaling": "Adding replicas increases capacity only while shared resources can keep up. Monitor database connections and downstream quotas.",
+    "Stateless services": "Keep durable session and business state outside interchangeable instances. A request should not depend on returning to the same process.",
+    "Monolith versus microservices": "A modular monolith simplifies transactions and deployment. Split services when independent ownership or scaling justifies network and operational costs.",
+    "Distributed systems fundamentals": "Partial failures make remote outcomes uncertain. Timeouts, deduplication and correlation identifiers support bounded recovery."
+  },
+  "88": {
+    "Redis": "Redis stores data structures in memory and supports atomic commands. Decide eviction and persistence behavior before treating it as authoritative.",
+    "Caching": "Keep frequently reused results near the reader. Compare hit rate, freshness and origin load to the operational cost.",
+    "Cache invalidation": "Invalidate relevant variants after committed changes. Versioned keys help prevent late readers repopulating obsolete entries.",
+    "TTL": "Time to live bounds how long an entry remains eligible for reuse. Randomized expiration can smooth synchronized refreshes.",
+    "Cache-aside": "Read the cache first, load from the source on a miss and populate the cache. Coalesce concurrent requests for a popular key.",
+    "Consistency trade-offs": "Stale content may be tolerable for public lists. Permission decisions and account balances usually require stronger freshness guarantees."
+  },
+  "89": {
+    "Message queues": "A queue decouples producers and workers and absorbs bursts. Sustained excess arrival still creates an unbounded backlog.",
+    "Background jobs": "Give long operations persistent status, retry counts and a stable id. Surface permanent failures to an operator or user.",
+    "Asynchronous processing": "Return a job identifier after durable acceptance. Let clients poll or receive updates and distinguish queued from finished.",
+    "Retries": "Classify transient and permanent failures. Limit retry attempts and send exhausted work to a review path.",
+    "Duplicate message handling": "A missing acknowledgment can cause redelivery after success. Deduplicate by business operation identity within the relevant retention window.",
+    "Idempotent consumers": "Record the processed id atomically with the state change. For external side effects use a downstream idempotency mechanism."
+  },
+  "90": {
+    "Database scaling": "Start with measured slow queries and unnecessary round trips. Add replicas or partitions only when the observed constraint supports them.",
+    "Replication": "Replicas copy changes from a source. Asynchronous replication reduces write coordination but allows stale reads.",
+    "Partitioning concepts": "A partition key determines placement. Evaluate skew, cross-partition queries and rebalancing before choosing tenant or time boundaries.",
+    "Consistency": "Decide which operations require read-after-write, monotonic reads or a single globally visible order. Stronger coordination has latency costs.",
+    "Availability": "During a network partition some operations may need to fail to preserve required consistency. Specify degraded behavior per feature.",
+    "Transaction trade-offs": "Higher isolation can reduce anomalies while increasing contention or retries. Keep transactions short and retry serialization failures safely."
+  },
+  "91": {
+    "Full system design mock interview": "Design a document platform from requirements to failure handling. Explicitly identify the part most likely to break at ten times traffic.",
+    "Frontend architecture": "Separate page navigation, server data and optimistic edits. Plan cache invalidation, accessibility and error recovery.",
+    "Backend architecture": "Draw request validation, application services, storage and workers. Identify which component owns each durable change.",
+    "AI architecture": "Separate document preparation from online retrieval and inference. Enforce permissions before model input and validate output citations.",
+    "Architecture presentation": "Explain the critical path before describing supporting infrastructure. End with risks, measured evidence and unanswered questions."
+  },
+  "92": {
+    "Structured logging": "Use consistent event names and typed fields. Keep high-cardinality identifiers searchable in logs while avoiding unnecessary private payloads.",
+    "Metrics": "Counters measure cumulative events, gauges represent current values and histograms summarize distributions. Avoid unbounded label sets.",
+    "Tracing": "A trace links related spans across a request. Inspect child durations to identify where time accumulates.",
+    "Request identifiers": "Propagate a correlation id through API calls and asynchronous jobs. An identifier supports debugging without storing user text.",
+    "OpenTelemetry fundamentals": "OpenTelemetry standardizes collection and export of traces, metrics and logs. Sampling controls cost but can hide rare failures."
+  },
+  "93": {
+    "LLM observability": "Record model version, retrieval stage, latency, token usage and outcome. Keep sensitive prompt content out of default traces.",
+    "Langfuse": "Langfuse can associate model calls with traces and evaluation scores. Review data retention and redaction before connecting a real application.",
+    "Evaluation monitoring": "Track quality on a stable benchmark over releases. Separately inspect feedback from real use because query mix changes.",
+    "Retrieval traces": "Capture query category, eligible candidate ids, ranks and final context ids. Compare retrieval misses with passages lost during packing."
+  },
+  "94": {
+    "Token usage": "Record input, generated and cached usage separately where available. Include hidden retry calls in the total request budget.",
+    "Latency": "Distinguish time to first token from time to complete a useful answer. Report both alongside response length.",
+    "AI cost measurement": "Multiply measured units by the applicable dated rates. Divide total cost by successful outcomes and explain excluded expenses.",
+    "Model selection trade-offs": "Compare quality thresholds, speed, context limits and cost. Route simple requests to a smaller model only after testing quality.",
+    "Cost optimization": "Reduce redundant context, duplicate calls and excessive output first. Cache only where authorization and freshness remain correct."
+  },
+  "95": {
+    "Rate limiting": "Enforce quotas by an appropriate actor and resource. Include clear retry guidance when rejecting excess demand.",
+    "Retries": "Respect server retry guidance and the remaining deadline. Avoid multiplying attempts independently at every layer.",
+    "Exponential backoff": "Increase wait time after successive failures, cap the delay and randomize it to reduce correlated retry waves.",
+    "Circuit breakers": "A breaker temporarily stops calls to a failing service and allows limited probes during recovery. Define thresholds and fallback behavior.",
+    "Model fallbacks": "A secondary model may differ in schema support, privacy or quality. Revalidate outputs and make degradation visible.",
+    "Failure recovery": "Restore service in stages. Reconcile pending jobs and duplicate requests before accepting that recovery is complete."
+  },
+  "96": {
+    "Load testing": "Use controlled synthetic workloads on systems you own. Define arrival rates, duration, success criteria and a safe stop condition.",
+    "Performance bottlenecks": "A saturated resource limits total throughput. Compare queueing time, utilization and completion rates before selecting an optimization.",
+    "Database query performance": "Inspect representative query plans and row counts. Distinguish missing indexes from excessive round trips and lock contention.",
+    "Memory usage": "Compare live memory after equivalent workloads and cleanup. Retained object paths reveal leaks more clearly than a single peak.",
+    "Optimization": "Change one factor and repeat the same workload. Report tail latency, correctness and resource cost together."
+  },
+  "97": {
+    "Production readiness": "Review ownership, monitoring, access policies, capacity and rollback evidence before general release. Record unresolved risks explicitly.",
+    "Reliability": "Define a user-facing service objective and track its error budget. Choose recovery measures that improve the actual user outcome.",
+    "Incident response": "Assign coordination, technical investigation and communication responsibilities. Stabilize impact before pursuing a complete causal explanation.",
+    "Measured improvements": "State the baseline, intervention, sample size and measured result. Include uncertainty and unsuccessful experiments.",
+    "Technical ownership": "Own the result through design, release, monitoring and follow-up. Clarify escalation and communicate risk before a deadline slips."
+  },
+  "98": {
+    "Portfolio project completion": "Confirm a clean setup, tested core workflow, known limitations and a reproducible evaluation. Remove any private or employer-owned data.",
+    "README": "Lead with the use case and a short successful path. Document prerequisites, environment names, expected output and troubleshooting.",
+    "Architecture documentation": "Keep diagrams consistent with deployed boundaries. Record decisions, alternatives, assumptions and conditions that would trigger reconsideration.",
+    "Evaluation report": "Publish dataset scope, metrics, configuration, raw observations and failures. Label synthetic data and avoid extrapolating beyond the experiment.",
+    "Demonstration recording": "Show one useful result and one controlled failure. Explain what each screen demonstrates and avoid exposing credentials."
+  },
+  "99": {
+    "JavaScript interview questions": "Predict closure behavior before executing a snippet. Explain whether a variable is rebound or its referenced object is mutated.",
+    "TypeScript interview questions": "Explain how a discriminated union eliminates impossible view states and which runtime checks remain necessary.",
+    "Advanced coding scenarios": "Implement bounded concurrent loading and preserve output order. Decide whether a failure cancels pending work or yields a partial result.",
+    "Browser fundamentals": "Walk through task execution, style calculation, layout and paint. Identify which operation blocks interaction in a sample trace."
+  },
+  "100": {
+    "Angular interview questions": "Compare a derived signal with an effect. Explain when a component observes a changed input reference and when to use immutable updates.",
+    "RxJS scenarios": "Choose switchMap for latest-only reads, concatMap for ordered work and exhaustMap to ignore repeated triggers during active work.",
+    "Frontend architecture": "Design feature boundaries and shared infrastructure. Explain what survives navigation, refresh and an expired session.",
+    "Machine coding": "Implement a keyboard-accessible filter and sortable table from scratch. Test rapid updates and empty data before adding styling."
+  },
+  "101": {
+    "Python interview questions": "Explain mutability, generator exhaustion and exception chaining with short runnable examples. State what changes when input size grows.",
+    "FastAPI interview questions": "Explain request validation, dependency resolution and the effect of blocking work in an asynchronous route.",
+    "SQL interview questions": "Write a grouped left join that preserves missing children. Compare plans before and after a selective index.",
+    "Backend design scenarios": "Design a retryable create operation. Show how the database prevents duplicate effects when a response is lost."
+  },
+  "102": {
+    "LLM interview questions": "Explain the path from tokenization to next-token sampling. Identify a failure that changing temperature alone cannot repair.",
+    "RAG interview questions": "Diagnose an unsupported answer by checking corpus coverage, retrieval, context selection and generation in order.",
+    "AI agent interview questions": "Justify the need for adaptive actions. State a termination condition, spending limit and approval boundary.",
+    "AI evaluation": "Separate ranking quality from claim support. Use fixed cases and compare configurations with the same grader.",
+    "AI security": "Explain how permission filtering, minimal context and independent tool authorization limit exposure of sensitive information."
+  },
+  "103": {
+    "Frontend system design": "Design a streaming workspace with stable message identity, virtualized history and a keyboard-accessible stop action.",
+    "Backend system design": "Specify API contracts, persistence, queue boundaries and recovery behavior for asynchronous ingestion.",
+    "AI system design": "Estimate candidate count, prompt budget and inference time. Plan a grounded fallback for a model outage.",
+    "Low-level design": "Model a document job with explicit legal transitions and an interface for idempotent persistence.",
+    "Architecture trade-offs": "Compare two designs against identical workload, reliability, delivery effort and operational ownership criteria."
+  },
+  "104": {
+    "Full technical mock interview": "Run a timed session with one coding exercise, one architecture question and one project deep dive. Record missed assumptions.",
+    "Timed coding": "Reserve time for clarifying examples and boundary tests. Communicate a correct baseline before presenting the faster approach.",
+    "Independent debugging": "Reproduce the defect, narrow the responsible layer and verify the fix against the original failure without generated assistance.",
+    "Code review": "Review a patch in order of user risk. Give a precise observed consequence and a testable proposed change."
+  },
+  "105": {
+    "Identify weak areas": "Rank weaknesses using repeated failed attempts and delayed recall. Distinguish uncertainty from a demonstrated incorrect answer.",
+    "Targeted revision": "Choose one missing prerequisite and redo a small task that depends on it. Study the explanation only after attempting recall.",
+    "Repeat failed assessments": "Use a changed input or related problem to test transfer. Repeating identical memorized steps gives weak evidence of mastery.",
+    "Update interview readiness": "Update ratings with dates and supporting examples. Keep untested categories explicitly unknown."
+  },
+  "106": {
+    "Resume": "Describe actual scope, technical decisions and verified outcomes. Keep employment experience and independent portfolio experiments distinct.",
+    "LinkedIn": "Write a concise professional summary around Angular expertise and demonstrable full-stack work. Avoid claiming unearned years of experience.",
+    "GitHub portfolio": "Pin reproducible projects with a clear README, setup instructions, tests and evidence of design decisions.",
+    "Job description matching": "Map each required skill to an example or explicit gap. Prioritize repeated requirements across verified Hyderabad opportunities.",
+    "Professional experience presentation": "Explain your own contribution within team context. Distinguish original implementation, assisted work, review and ongoing maintenance."
+  },
+  "107": {
+    "Project architecture": "Present the user request, system boundaries and primary data path before discussing specific libraries.",
+    "Technical decisions": "For each important choice state the constraint, considered options, evidence and a condition that would reverse the decision.",
+    "Trade-offs": "Explain one benefit and one operational cost. Compare a simple baseline against the chosen architecture on the same criteria.",
+    "Technical ownership": "Show how you identified a problem, coordinated a change, verified delivery and handled follow-up.",
+    "Project interview presentation": "Prepare a short overview and a deeper technical walkthrough. Pause after major decisions so the interviewer can probe."
+  },
+  "108": {
+    "Timed coding assessment": "State a time budget for examples, implementation, tests and explanation. Prefer a finished correct baseline to an incomplete optimization.",
+    "Independent debugging": "Inspect an unexpected result with a minimal reproducible input. Explain which hypothesis each observation rules out.",
+    "Machine coding": "Deliver a working end-to-end slice with loading and failure states before extracting reusable abstractions.",
+    "Complexity explanation": "Define input variables and count dominant operations. Distinguish output storage from auxiliary memory and average from worst case."
+  },
+  "109": {
+    "AI system design interview": "Begin with answer quality, privacy and latency requirements. Draw ingestion, online inference and feedback as separate paths.",
+    "Reliability": "Design behavior for provider failure, insufficient evidence and stale documents. Define which failures require abstention.",
+    "Scalability": "Estimate peak concurrent generations, retrieval requests and ingestion throughput separately. Scale the saturated stage first.",
+    "Security": "Propagate authenticated scope into retrieval and source viewing. Restrict tool actions and redact model traces.",
+    "Cost": "Estimate total spend from request volume, context size, output size and retries. Verify assumptions against recorded usage.",
+    "Evaluation": "Build a benchmark containing representative tasks, ambiguous inputs and denied cases. Review regressions before release."
+  },
+  "110": {
+    "Behavioral interviews": "Choose specific situations showing judgment, learning and accountability. Explain your actions separately from the team's outcome.",
+    "Managerial interviews": "Connect technical work to delivery risk, stakeholder expectations and prioritization. Describe how you communicated a delay early.",
+    "STAR method": "State the Situation and Task briefly, spend most time on your Action, then give an evidenced Result and lesson.",
+    "Conflict resolution": "Restate the other position fairly. Agree on evaluation criteria and use a small experiment to resolve uncertainty.",
+    "Technical leadership": "Demonstrate influence through design reviews, mentoring and shared standards. Cite an outcome beyond your own code.",
+    "Stakeholder communication": "Translate technical risk into user impact, options and a next update time. Avoid unsupported delivery promises."
+  },
+  "111": {
+    "Full mock interview": "Combine technical, project and behavioral segments. Score each separately so fluent delivery cannot mask a correctness gap.",
+    "Salary negotiation": "Ask about role scope and the compensation band. Anchor the discussion in verified experience and clarify flexibility professionally.",
+    "Compensation structure": "Separate recurring fixed salary, conditional variable pay, one-time bonus and vesting equity before comparing offers.",
+    "Notice period discussion": "State the contractual 60-day notice clearly. Treat an earlier joining date as contingent on written release approval."
+  },
+  "112": {
+    "Final readiness assessment": "Review recent independent coding, delayed recall, project evidence and mock outcomes. Identify untested skills instead of filling them with estimates.",
+    "Resume verification": "Check employment dates, project scope and every numeric claim. Remove confidential implementation details and unsupported achievements.",
+    "Application strategy": "Maintain a focused Hyderabad pipeline. Match role requirements, track referral and follow-up dates and adjust priorities from outcomes.",
+    "Remaining skill gaps": "Convert each high-impact gap into a narrow task with a test, due date and evidence requirement.",
+    "Continuing learning plan": "Schedule repeated practice beyond the initial plan. Review new evidence monthly and revise goals when the target role changes."
+  }
+}

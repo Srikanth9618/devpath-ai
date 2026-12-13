@@ -1,0 +1,602 @@
+[
+  {
+    "day": 1,
+    "url": "https://docs.python.org/3/tutorial/interpreter.html",
+    "status": 200
+  },
+  {
+    "day": 2,
+    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "status": 200
+  },
+  {
+    "day": 3,
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "status": 200
+  },
+  {
+    "day": 4,
+    "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+    "status": 200
+  },
+  {
+    "day": 5,
+    "url": "https://docs.python.org/3/library/copy.html",
+    "status": 200
+  },
+  {
+    "day": 6,
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "status": 200
+  },
+  {
+    "day": 7,
+    "url": "https://docs.python.org/3/library/csv.html",
+    "status": 200
+  },
+  {
+    "day": 8,
+    "url": "https://docs.python.org/3/tutorial/classes.html",
+    "status": 200
+  },
+  {
+    "day": 9,
+    "url": "https://docs.python.org/3/tutorial/classes.html#inheritance",
+    "status": 200
+  },
+  {
+    "day": 10,
+    "url": "https://docs.python.org/3/tutorial/errors.html",
+    "status": 200
+  },
+  {
+    "day": 11,
+    "url": "https://docs.python.org/3/tutorial/modules.html",
+    "status": 200
+  },
+  {
+    "day": 12,
+    "url": "https://docs.python.org/3/library/dataclasses.html",
+    "status": 200
+  },
+  {
+    "day": 13,
+    "url": "https://docs.python.org/3/library/asyncio.html",
+    "status": 200
+  },
+  {
+    "day": 14,
+    "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+    "status": 200
+  },
+  {
+    "day": 15,
+    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "status": 200
+  },
+  {
+    "day": 16,
+    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "status": 200
+  },
+  {
+    "day": 17,
+    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+    "status": 200
+  },
+  {
+    "day": 18,
+    "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "status": 200
+  },
+  {
+    "day": 19,
+    "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "status": 200
+  },
+  {
+    "day": 20,
+    "url": "https://www.python-httpx.org/async/",
+    "status": 200
+  },
+  {
+    "day": 21,
+    "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "status": 200
+  },
+  {
+    "day": 22,
+    "url": "https://www.postgresql.org/docs/current/tutorial-select.html",
+    "status": 200
+  },
+  {
+    "day": 23,
+    "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "status": 200
+  },
+  {
+    "day": 24,
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "status": 200
+  },
+  {
+    "day": 25,
+    "url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html",
+    "status": 200
+  },
+  {
+    "day": 26,
+    "url": "https://www.postgresql.org/docs/current/using-explain.html",
+    "status": 200
+  },
+  {
+    "day": 27,
+    "url": "https://fastapi.tiangolo.com/tutorial/security/",
+    "status": 200
+  },
+  {
+    "day": 28,
+    "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+    "status": 200
+  },
+  {
+    "day": 29,
+    "url": "https://developers.google.com/machine-learning/intro-to-ml",
+    "status": 200
+  },
+  {
+    "day": 30,
+    "url": "https://arxiv.org/abs/1706.03762",
+    "status": 200
+  },
+  {
+    "day": 31,
+    "url": "https://github.com/openai/tiktoken",
+    "status": 200
+  },
+  {
+    "day": 32,
+    "url": "https://github.com/openai/openai-python",
+    "status": 200
+  },
+  {
+    "day": 33,
+    "url": "https://platform.openai.com/docs/guides/structured-outputs",
+    "status": 200
+  },
+  {
+    "day": 34,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "status": 200
+  },
+  {
+    "day": 35,
+    "url": "https://platform.openai.com/docs/guides/evals",
+    "status": 200
+  },
+  {
+    "day": 36,
+    "url": "https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html",
+    "status": 200
+  },
+  {
+    "day": 37,
+    "url": "https://pypdf.readthedocs.io/en/stable/user/extract-text.html",
+    "status": 200
+  },
+  {
+    "day": 38,
+    "url": "https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter",
+    "status": 200
+  },
+  {
+    "day": 39,
+    "url": "https://github.com/pgvector/pgvector",
+    "status": 200
+  },
+  {
+    "day": 40,
+    "url": "https://arxiv.org/abs/2005.11401",
+    "status": 200
+  },
+  {
+    "day": 41,
+    "url": "https://docs.langchain.com/oss/python/langchain/rag",
+    "status": 200
+  },
+  {
+    "day": 42,
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+    "status": 200
+  },
+  {
+    "day": 43,
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
+    "status": 200
+  },
+  {
+    "day": 44,
+    "url": "https://www.postgresql.org/docs/current/textsearch-intro.html",
+    "status": 200
+  },
+  {
+    "day": 45,
+    "url": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+    "status": 200
+  },
+  {
+    "day": 46,
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "status": 200
+  },
+  {
+    "day": 47,
+    "url": "https://arxiv.org/abs/1806.03822",
+    "status": 200
+  },
+  {
+    "day": 48,
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "status": 200
+  },
+  {
+    "day": 49,
+    "url": "https://platform.openai.com/docs/guides/evals",
+    "status": 200
+  },
+  {
+    "day": 50,
+    "url": "https://platform.openai.com/docs/guides/function-calling",
+    "status": 200
+  },
+  {
+    "day": 51,
+    "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "status": 200
+  },
+  {
+    "day": 52,
+    "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "status": 200
+  },
+  {
+    "day": 53,
+    "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "status": 200
+  },
+  {
+    "day": 54,
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "status": 200
+  },
+  {
+    "day": 55,
+    "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
+    "status": 200
+  },
+  {
+    "day": 56,
+    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "status": 200
+  },
+  {
+    "day": 57,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+    "status": 200
+  },
+  {
+    "day": 58,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+    "status": 200
+  },
+  {
+    "day": 59,
+    "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "status": 200
+  },
+  {
+    "day": 60,
+    "url": "https://angular.dev/guide/signals",
+    "status": 200
+  },
+  {
+    "day": 61,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+    "status": 200
+  },
+  {
+    "day": 62,
+    "url": "https://react.dev/learn/rendering-lists",
+    "status": 200
+  },
+  {
+    "day": 63,
+    "url": "https://rxjs.dev/api/operators/switchMap",
+    "status": 200
+  },
+  {
+    "day": 64,
+    "url": "https://playwright.dev/docs/best-practices",
+    "status": 200
+  },
+  {
+    "day": 65,
+    "url": "https://vitest.dev/guide/mocking/dates",
+    "status": 200
+  },
+  {
+    "day": 66,
+    "url": "https://docs.python.org/3/library/unittest.mock.html",
+    "status": 200
+  },
+  {
+    "day": 67,
+    "url": "https://docs.astral.sh/ruff/linter/",
+    "status": 200
+  },
+  {
+    "day": 68,
+    "url": "https://playwright.dev/docs/test-assertions",
+    "status": 200
+  },
+  {
+    "day": 69,
+    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+    "status": 200
+  },
+  {
+    "day": 70,
+    "url": "https://playwright.dev/docs/trace-viewer",
+    "status": 200
+  },
+  {
+    "day": 71,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 72,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 73,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 74,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 75,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 76,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 77,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "status": 200
+  },
+  {
+    "day": 78,
+    "url": "https://docs.docker.com/build/building/multi-stage/",
+    "status": 200
+  },
+  {
+    "day": 79,
+    "url": "https://docs.docker.com/engine/network/",
+    "status": 200
+  },
+  {
+    "day": 80,
+    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+    "status": 200
+  },
+  {
+    "day": 81,
+    "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows",
+    "status": 200
+  },
+  {
+    "day": 82,
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "status": 200
+  },
+  {
+    "day": 83,
+    "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html",
+    "status": 200
+  },
+  {
+    "day": 84,
+    "url": "https://docs.docker.com/build/building/best-practices/",
+    "status": 200
+  },
+  {
+    "day": 85,
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "status": 200
+  },
+  {
+    "day": 86,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202",
+    "status": 200
+  },
+  {
+    "day": 87,
+    "url": "https://nginx.org/en/docs/http/load_balancing.html",
+    "status": 200
+  },
+  {
+    "day": 88,
+    "url": "https://redis.io/docs/latest/develop/use/keyspace/",
+    "status": 200
+  },
+  {
+    "day": 89,
+    "url": "https://www.rabbitmq.com/tutorials/tutorial-two-python",
+    "status": 200
+  },
+  {
+    "day": 90,
+    "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+    "status": 200
+  },
+  {
+    "day": 91,
+    "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "status": 200
+  },
+  {
+    "day": 92,
+    "url": "https://opentelemetry.io/docs/concepts/signals/logs/",
+    "status": 200
+  },
+  {
+    "day": 93,
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "status": 200
+  },
+  {
+    "day": 94,
+    "url": "https://github.com/openai/tiktoken",
+    "status": 200
+  },
+  {
+    "day": 95,
+    "url": "https://redis.io/docs/latest/commands/incr/#pattern-rate-limiter",
+    "status": 200
+  },
+  {
+    "day": 96,
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+    "status": 200
+  },
+  {
+    "day": 97,
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "status": 200
+  },
+  {
+    "day": 98,
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "status": 200
+  },
+  {
+    "day": 99,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "status": 200
+  },
+  {
+    "day": 100,
+    "url": "https://angular.dev/guide/templates/control-flow",
+    "status": 200
+  },
+  {
+    "day": 101,
+    "url": "https://docs.python.org/3/library/copy.html",
+    "status": 200
+  },
+  {
+    "day": 102,
+    "url": "https://arxiv.org/abs/2005.11401",
+    "status": 200
+  },
+  {
+    "day": 103,
+    "url": "https://angular.dev/guide/forms/reactive-forms",
+    "status": 200
+  },
+  {
+    "day": 104,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 105,
+    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+    "status": 200
+  },
+  {
+    "day": 106,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 107,
+    "url": "https://c4model.com/diagrams/container",
+    "status": 200
+  },
+  {
+    "day": 108,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 109,
+    "url": "https://sre.google/sre-book/handling-overload/",
+    "status": 200
+  },
+  {
+    "day": 110,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 111,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 112,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 113,
+    "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "status": 200
+  },
+  {
+    "day": 114,
+    "url": "https://rxjs.dev/api/operators/switchMap",
+    "status": 200
+  },
+  {
+    "day": 115,
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "status": 200
+  },
+  {
+    "day": 116,
+    "url": "https://angular.dev/guide/signals",
+    "status": 200
+  },
+  {
+    "day": 117,
+    "url": "https://c4model.com/diagrams/container",
+    "status": 200
+  },
+  {
+    "day": 118,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 119,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  },
+  {
+    "day": 120,
+    "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+    "status": 200
+  }
+]
