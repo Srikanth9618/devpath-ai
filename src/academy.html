@@ -85,6 +85,31 @@
           <button (click)="reload()">Retry</button>
         </article>
       } @else {
+        @if (page === "Notes" || page === "Dashboard") {
+          @if (page === "Notes" || shared.days.length) {
+            <article>
+              <h2>Public quick notes</h2>
+              @for (
+                n of shared.days.slice(0, page === "Notes" ? 120 : 3);
+                track n
+              ) {
+                <a class="line" [href]="'#/Lesson/' + n"
+                  >Day {{ n }} · {{ shared.notes()[n].slice(0, 100) }}</a
+                >
+              } @empty {
+                <p>No published notes loaded.</p>
+              }
+              @if (page === "Dashboard") {
+                <a href="#/Notes">All public notes</a>
+              } @else {
+                <button (click)="shared.refresh(true)">
+                  Refresh public notes
+                </button>
+                <p>{{ shared.message() }}</p>
+              }
+            </article>
+          }
+        }
         @if (page === "Dashboard") {
           <div class="row">
             <div>
@@ -291,6 +316,44 @@
             </button>
           </div>
           <h1>{{ day.topics[sub] }}</h1>
+          <article>
+            <h2>Public quick note · Day {{ id }}</h2>
+            @if (shared.editor() && shared.loaded()) {
+              <label
+                >Public text · Anyone can read it. Auto-publishes after 8
+                seconds.
+                <textarea
+                  maxlength="4000"
+                  [value]="
+                    shared.drafts()[id]?.text ?? shared.notes()[id] ?? ''
+                  "
+                  (input)="shared.edit(id, $any($event.target).value)"
+                ></textarea>
+              </label>
+              <button
+                class="primary"
+                [disabled]="shared.working() || !shared.unsent"
+                (click)="shared.publish()"
+              >
+                Publish now
+              </button>
+            } @else {
+              <p style="white-space: pre-wrap; overflow-wrap: anywhere">
+                {{
+                  shared.notes()[id] ||
+                    (shared.loaded() ? "No public note yet." : "")
+                }}
+              </p>
+              <a href="#/Settings">Publisher settings</a>
+            }
+            <button
+              (click)="shared.refresh(true)"
+              [disabled]="shared.working()"
+            >
+              Refresh public notes
+            </button>
+            <p role="status">{{ shared.message() }}</p>
+          </article>
           <nav class="chips">
             @for (t of day.topics; track $index; let j = $index) {
               <a
@@ -400,6 +463,10 @@
           </article>
           <article>
             <h2>Personal notes</h2>
+            <p>
+              Private to this browser or your connected private account. Never
+              published as a quick note.
+            </p>
             @if (read("nextConcept" + id + "_" + sub)) {
               <p>
                 Next concept review · {{ read("nextConcept" + id + "_" + sub) }}
@@ -1123,11 +1190,59 @@
               >
             </article>
             <article>
+              <h2>Publish daily quick notes</h2>
+              <p>
+                Anyone can read these notes without logging in. Only the
+                separate Public quick note field is published. All earlier
+                versions remain public in Git history.
+              </p>
+              @if (!shared.editor()) {
+                <p>
+                  Owner only ·
+                  <a
+                    href="https://github.com/settings/personal-access-tokens/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Create a fine-grained token</a
+                  >
+                  for devpath-quick-notes only. Choose Contents → Read and
+                  write. Reconnect after reload.
+                </p>
+                <label
+                  >Public notes publisher token<input
+                    type="password"
+                    #publisher
+                    autocomplete="off"
+                    spellcheck="false"
+                /></label>
+                <button class="primary" (click)="shared.start(publisher)">
+                  Enable public editing
+                </button>
+              } @else {
+                <a href="#/Today">Write today's public note</a>
+                <button (click)="shared.stop()">Stop public editing</button>
+                @if (shared.unsent) {
+                  <button (click)="shared.publish()">
+                    Publish {{ shared.unsent }} drafts
+                  </button>
+                }
+                @if (shared.conflict(); as key) {
+                  <p>Published day {{ key }} · {{ shared.notes()[key] }}</p>
+                  <p>Your draft · {{ shared.drafts()[key]?.text }}</p>
+                  <button (click)="shared.resolve(true)">Keep draft</button
+                  ><button (click)="shared.resolve(false)">
+                    Use published
+                  </button>
+                }
+              }
+              <p role="status">{{ shared.message() }}</p>
+            </article>
+            <article>
               <h2>Backup & restore</h2>
               <p>
-                Clearing site storage removes local records. Export a full backup
-                now and once a month. Keep the dated JSON files privately on
-                another device for at least a year.
+                Clearing site storage removes local records. Export a full
+                backup now and once a month. Keep the dated JSON files privately
+                on another device for at least a year.
               </p>
               <button (click)="protectStorage()">
                 Request persistent storage

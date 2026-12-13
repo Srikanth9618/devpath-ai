@@ -1,3 +1,4 @@
+import { PublicNotes } from "./public-notes";
 import { StudyFlow, flowTitle } from "./flow";
 import { drills, checklist } from "./reviews";
 import { dimensions, mockPrompts } from "./evidence";
@@ -358,6 +359,7 @@ export class Academy extends Storage {
     ...Array.from({ length: 120 }, (_, i) => "Day " + (i + 1)),
   ];
   weeks = new Array(18).fill(0).map((_, i) => "Week " + (i + 1));
+  shared = new PublicNotes();
   constructor() {
     super();
     const tick = window.setInterval(() => {
@@ -368,10 +370,12 @@ export class Academy extends Storage {
         if (navigator.onLine) {
           this.sync();
           void this.github.sync();
+          void this.shared.refresh(true);
         }
       }
     }, 1000);
     inject(DestroyRef).onDestroy(() => {
+      this.shared.stop();
       clearInterval(tick);
       this.close();
     });
@@ -425,6 +429,12 @@ export class Academy extends Storage {
     }
   }
   async load() {
+    if (
+      ["Dashboard", "Notes", "Lesson", "Today", "Concept", "Settings"].includes(
+        this.page,
+      )
+    )
+      void this.shared.refresh();
     if (!this.day.topics[this.sub]) this.sub = 0;
     this.cd.markForCheck();
     try {
