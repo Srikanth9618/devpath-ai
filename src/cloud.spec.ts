@@ -14,7 +14,16 @@ function fixture(
     single: async () => ({ error: fail }),
   };
   store.owner = "test-id";
-  store.cloud = { from: () => table } as unknown as Storage["cloud"];
+  store.cloud = {
+    rpc: async (_: string, p?: { changes: Record<string, string> }) => {
+      if (!p) return { data: { version, payload } };
+      table.update();
+      return {
+        data: { version: version + 1, payload: { ...payload, ...p.changes } },
+        error: fail,
+      };
+    },
+  } as unknown as Storage["cloud"];
   store.save = vi.fn(async () => {});
   return { store, table };
 }
@@ -46,6 +55,7 @@ it("requires confirmation and preserves both diverging versions", async () => {
 it("retains pending writes when optimistic update loses the race", async () => {
   const { store } = fixture({ start: "2026-01-01" }, 1, true);
   store.version = 1;
+  store.data.set({ start: "2026-01-01", note1_0: "pending" });
   store.dirty = true;
   await store.sync();
   expect(store.version).toBe(1);

@@ -1,0 +1,362 @@
+[
+  {
+    "lang": "Python",
+    "code": "old,new=14,25;print(round(100*(new-old)/old,2))",
+    "output": "78.57",
+    "explain": "Divide the difference by the original amount. Changing the denominator to the target understates the increase."
+  },
+  {
+    "lang": "Python",
+    "code": "for attempt,guess in enumerate([17,55,42],1):\n    if guess==42:\n        print(attempt)\n        break",
+    "output": "3",
+    "explain": "enumerate starts at one and break stops at the first match. Move 42 to the first slot and predict the result."
+  },
+  {
+    "lang": "Python",
+    "code": "counts={}\nfor word in 'Red red, blue'.split():\n    key=word.strip(',').casefold()\n    counts[key]=counts.get(key,0)+1\nprint(counts)",
+    "output": "{'red': 2, 'blue': 1}",
+    "explain": "Lowercasing and removing commas happen before lookup. Calling get with zero initializes the first occurrence without a separate branch."
+  },
+  {
+    "lang": "Python",
+    "code": "def collect(x,items=None):\n    if items is None: items=[]\n    items.append(x)\n    return items\nprint(collect(1),collect(2))",
+    "output": "[1] [2]",
+    "explain": "Each omitted argument creates a fresh list. Move the empty list into the signature to reproduce shared state."
+  },
+  {
+    "lang": "Python",
+    "code": "a=[['old']]\nb=a[:]\nb[0].append('new')\nprint(a)",
+    "output": "[['old', 'new']]",
+    "explain": "The outer list was copied but the inner list was shared. Try copying each row before editing it."
+  },
+  {
+    "lang": "Python",
+    "code": "import csv,io\nwith io.StringIO('item,paise\\n\"Tea, hot\",1250\\n') as f:\n    row=next(csv.DictReader(f))\n    print(row['item'],int(row['paise']))",
+    "output": "Tea, hot 1250",
+    "explain": "The reader respects the quoted comma and yields strings. Conversion occurs before aggregation."
+  },
+  {
+    "lang": "Python",
+    "code": "rows=[('A',40),('B',20),('A',40)]\nunique=dict(rows)\nprint(sum(unique.values()))",
+    "output": "60",
+    "explain": "Stable ids collapse identical retries. A conflicting amount for the same id needs explicit rejection because a dictionary would keep the last value."
+  },
+  {
+    "lang": "Python",
+    "code": "class Employee:\n    def __init__(self): self.skills=[]\na,b=Employee(),Employee()\na.skills.append('Angular')\nprint(b.skills)",
+    "output": "[]",
+    "explain": "Each call to the initializer assigns its own list. Moving skills to the class makes both instances share it."
+  },
+  {
+    "lang": "Python",
+    "code": "class Sender:\n    def __init__(self,send): self.send=send\nlog=[]\nSender(log.append).send('ready')\nprint(log)",
+    "output": "['ready']",
+    "explain": "The caller injects a recording function. A real transport can satisfy the same callable contract without changing Sender."
+  },
+  {
+    "lang": "Python",
+    "code": "events=[]\ntry: int('bad')\nexcept ValueError: events.append('invalid')\nelse: events.append('ok')\nfinally: events.append('closed')\nprint(events)",
+    "output": "['invalid', 'closed']",
+    "explain": "Only the exception path and cleanup run. Replacing the text with a number takes the success path."
+  },
+  {
+    "lang": "Python",
+    "code": "from pathlib import Path\nroot=Path('academy')\nprint((root/'settings.json').name)",
+    "output": "settings.json",
+    "explain": "Build paths from explicit roots rather than accidental working directories. This expression constructs a path without opening a file."
+  },
+  {
+    "lang": "Python",
+    "code": "from dataclasses import dataclass,field\n@dataclass\nclass Draft:\n    tags:list=field(default_factory=list)\na,b=Draft(),Draft()\na.tags.append('api')\nprint(b.tags)",
+    "output": "[]",
+    "explain": "The factory is called during each initialization. A type hint alone does not allocate a fresh list."
+  },
+  {
+    "lang": "Python",
+    "code": "def totals():\n    for i in range(3): yield i*i\ng=totals()\nprint(next(g),list(g),list(g))",
+    "output": "0 [1, 4] []",
+    "explain": "The first next consumes zero. The first list drains the remainder and the second observes exhaustion."
+  },
+  {
+    "lang": "Python",
+    "code": "def total(rows): return sum(rows)\nfor rows,expected in [([],0),([3,3],6),([-1,1],0)]:\n    assert total(rows)==expected\nprint('3 passed')",
+    "output": "3 passed",
+    "explain": "Each input has a separately derived expectation. Port these rows into a pytest parameter table and check that a broken total fails."
+  },
+  {
+    "lang": "Python",
+    "code": "responses={200:'read',201:'created',202:'pending'}\nprint(responses[202])",
+    "output": "pending",
+    "explain": "A local contract fixture models a status mapping. The UI must follow the job id before displaying completion."
+  },
+  {
+    "lang": "Python",
+    "code": "rows=[(10,1),(10,2),(11,3)]\ncursor=(10,1)\nprint([r for r in rows if r>cursor][:1])",
+    "output": "[(10, 2)]",
+    "explain": "A tuple compares the timestamp and then the id. A timestamp-only predicate would lose the second item."
+  },
+  {
+    "lang": "Python",
+    "code": "record={'id':7,'title':'guide','private':'hidden'}\nprint({k:record[k] for k in ('id','title')})",
+    "output": "{'id': 7, 'title': 'guide'}",
+    "explain": "Project public fields before serialization. A new private column remains excluded. In FastAPI use an explicit response model."
+  },
+  {
+    "lang": "Python",
+    "code": "docs={1:'first'}\nfor _ in range(2): docs[1]='updated'\nprint(docs)",
+    "output": "{1: 'updated'}",
+    "explain": "Repeated replacement reaches the same intended state. This in-memory example does not cover competing writers."
+  },
+  {
+    "lang": "Python",
+    "code": "def visible(fetch,owner): return [d for d in fetch() if d[0]==owner]\nprint(visible(lambda:[('A',1),('B',2)],'B'))",
+    "output": "[('B', 2)]",
+    "explain": "A fake supplies records to a pure service. In production enforce scope in the trusted query itself to avoid fetching unauthorized rows."
+  },
+  {
+    "lang": "Python",
+    "code": "deadline=5000\nspent=[1800,1800,800]\nprint(max(0,deadline-sum(spent)))",
+    "output": "600",
+    "explain": "The two requests and delay leave only 600 milliseconds. Another full two-second attempt would exceed the original deadline."
+  },
+  {
+    "lang": "Python",
+    "code": "def get_doc(i): return (200,'Guide') if i==1 else (404,None)\nassert get_doc(1)==(200,'Guide')\nprint(get_doc(2))",
+    "output": "(404, None)",
+    "explain": "This models the response contract. Repeat the assertions through TestClient to cover routing and serialization."
+  },
+  {
+    "lang": "SQL",
+    "code": "SELECT 1 AS id WHERE NULL = NULL",
+    "output": "[]",
+    "explain": "An unknown predicate does not qualify a row. Replace the predicate with NULL IS NULL to see a row."
+  },
+  {
+    "lang": "SQL",
+    "code": "SELECT count(*)::int AS parents, count(b.id)::int AS matches FROM (SELECT 1 AS id) a LEFT JOIN (SELECT 2 AS id) b ON a.id=b.id",
+    "output": "[{\"parents\":1,\"matches\":0}]",
+    "explain": "The padded row exists but its child id is null. Counting a non-null child identifier distinguishes the two cases."
+  },
+  {
+    "lang": "Python",
+    "code": "ids=[(3,1),(3,2),(3,1)]\nprint(len(ids)-len(set(ids)))",
+    "output": "1",
+    "explain": "One composite key repeats. The local check detects a batch duplicate, while a database constraint also protects concurrent requests."
+  },
+  {
+    "lang": "Python",
+    "code": "committed=['v1']\npending=committed.copy()\npending.append('v2')\npending.clear()\nprint(committed)",
+    "output": "['v1']",
+    "explain": "Separate lists model uncommitted work and rollback. Real database transactions additionally isolate other sessions."
+  },
+  {
+    "lang": "Python",
+    "code": "parents=[1,2,3,4]\nprint(1+len(parents),1+int(bool(parents)))",
+    "output": "5 2",
+    "explain": "One query per parent after the initial read yields five. One additional batch query yields two if all ids fit one batch."
+  },
+  {
+    "lang": "Python",
+    "code": "grants={('A',7),('B',9)}\nprint(('B',7) in grants)",
+    "output": "False",
+    "explain": "The identity-resource pair must match. A successful sign-in as B gives no access to item 7."
+  },
+  {
+    "lang": "Python",
+    "code": "results={}\nfor key in ['create-1','create-1']:\n    if key not in results: results[key]=len(results)+1\nprint(list(results.values()))",
+    "output": "[1]",
+    "explain": "A replay returns the stored identity without another create. Real storage must check the key atomically and scope it to the actor."
+  },
+  {
+    "lang": "Python",
+    "code": "labels=['bug','billing','bug']\nprint(max(set(labels),key=labels.count))",
+    "output": "bug",
+    "explain": "A majority baseline predicts the most frequent class. A learned model should justify its complexity against a measured baseline."
+  },
+  {
+    "lang": "Python",
+    "code": "values=[2,6]\nweights=[.25,.75]\nprint(sum(v*w for v,w in zip(values,weights)))",
+    "output": "5.0",
+    "explain": "Normalized attention weights scale the values before summation. Real weights come from scores for each query and head."
+  },
+  {
+    "lang": "Python",
+    "code": "window=4096\ninstructions,history,reserved=800,300,512\nprint(window-instructions-history-reserved)",
+    "output": "2484",
+    "explain": "Subtract all known allocations before retrieving evidence. Provider framing reduces the remaining allowance further."
+  },
+  {
+    "lang": "Python",
+    "code": "from math import exp\nfor t in [1,.5]:\n    print(round(exp(2/t)/(exp(2/t)+exp(1/t)),3))",
+    "output": "0.731\n0.881",
+    "explain": "With fixed logits, halving the temperature favors the higher value more strongly. This calculation says nothing about factual correctness."
+  },
+  {
+    "lang": "Python",
+    "code": "import json\nanswer=json.loads('{\"source\":\"s9\"}')\nprint(answer['source'] in {'s1','s2'})",
+    "output": "False",
+    "explain": "Parsing succeeds but membership fails. The output cannot be cited against this evidence set."
+  },
+  {
+    "lang": "Python",
+    "code": "chunks=[(1,'Hi'),(2,'!'),(2,'!')]\nseen={}\nfor seq,text in chunks: seen.setdefault(seq,text)\nprint(''.join(seen[k] for k in sorted(seen)))",
+    "output": "Hi!",
+    "explain": "Sequence ids collapse replays and sorting restores order. A real stream needs message identity and missing-event handling as well."
+  },
+  {
+    "lang": "Python",
+    "code": "claims={'A','B','C'}\nsupported={'A','C'}\nprint(sorted(claims-supported))",
+    "output": "['B']",
+    "explain": "A claim-level evidence audit exposes the unsupported item. A correct title or citation count would miss it."
+  },
+  {
+    "lang": "Python",
+    "code": "from math import hypot\na,b=(3,4),(6,8)\nprint(sum(x*y for x,y in zip(a,b))/(hypot(*a)*hypot(*b)))",
+    "output": "1.0",
+    "explain": "Scale cancels in the ratio. Handle zero-length vectors before division."
+  },
+  {
+    "lang": "Python",
+    "code": "from hashlib import sha256\na=sha256(b'guide v1').digest()\nb=sha256(b'guide v2').digest()\nprint(a==b)",
+    "output": "False",
+    "explain": "Even a small content change creates a distinct digest. Ownership and authorization remain separate metadata."
+  },
+  {
+    "lang": "Python",
+    "code": "words='a b c d e f g'.split()\nprint([words[i:i+3] for i in range(0,len(words)-1,2)])",
+    "output": "[['a', 'b', 'c'], ['c', 'd', 'e'], ['e', 'f', 'g']]",
+    "explain": "A three-word window with stride two repeats one word. Production splitting must also handle short final segments and real token boundaries."
+  },
+  {
+    "lang": "Python",
+    "code": "exact={1,2,3,4,5}\napprox={1,2,3,7,8}\nprint(len(exact&approx)/len(exact))",
+    "output": "0.6",
+    "explain": "Only three of the exact top five were recovered. Keep the candidate scope and distance function fixed."
+  },
+  {
+    "lang": "Python",
+    "code": "ranked=['a','b','a','c']\nprint(list(dict.fromkeys(ranked))[:2])",
+    "output": "['a', 'b']",
+    "explain": "Order-preserving deduplication avoids repeating an identical passage. Near-duplicates need an additional overlap rule."
+  },
+  {
+    "lang": "Python",
+    "code": "text='Approved leave is 12 days.'\nstart=text.index('12')\nprint(text[start:start+7])",
+    "output": "12 days",
+    "explain": "A stored span can resolve the exact quote only against the same immutable text version."
+  },
+  {
+    "lang": "Python",
+    "code": "expected={'p1','p2'}\nretrieved={'p1','p3'}\nprint(sorted(expected-retrieved))",
+    "output": "['p2']",
+    "explain": "The missing passage identifies which evidence to trace through the indexing and retrieval pipeline."
+  },
+  {
+    "lang": "Python",
+    "code": "relevant={1,2,3,4}\nreturned={2,3,7,8,9}\nhits=len(relevant&returned)\nprint(hits/len(returned),hits/len(relevant),int(hits>0))",
+    "output": "0.4 0.5 1",
+    "explain": "The denominators differ for precision and recall. The hit indicator ignores how many relevant items remain missing."
+  },
+  {
+    "lang": "Python",
+    "code": "docs=[('A','API-14'),('B','API-14')]\nprint([row for row in docs if row[0]=='A' and row[1]=='API-14'])",
+    "output": "[('A', 'API-14')]",
+    "explain": "The exact identifier alone is insufficient. Intersect access scope with the retrieval criterion."
+  },
+  {
+    "lang": "Python",
+    "code": "lex=['a','b','c']\ndense=['b','c','a']\nscore={k:sum(1/(61+r.index(k)) for r in (lex,dense)) for k in lex}\nprint(max(score,key=score.get))",
+    "output": "b",
+    "explain": "The sum of reciprocal shifted ranks rewards b for being near the top in both lists. Raw scores need not share a scale."
+  },
+  {
+    "lang": "Python",
+    "code": "ratings=[(1,1),(1,0),(0,0),(1,1)]\nprint(sum(a==b for a,b in ratings)/len(ratings))",
+    "output": "0.75",
+    "explain": "Three of four reviewer pairs agree. Raw agreement ignores chance agreement and is not proof that the labels are correct."
+  },
+  {
+    "lang": "Python",
+    "code": "supported=[True,False,False]\n(print(['answer' if ok else 'abstain' for ok in supported]))",
+    "output": "['answer', 'abstain', 'abstain']",
+    "explain": "The policy acts on an evidence decision. Measure how that decision behaves on both answerable and unsupported questions."
+  },
+  {
+    "lang": "Python",
+    "code": "scores={'common':.95,'rare':.56}\nprint([name for name,s in scores.items() if s<.7])",
+    "output": "['rare']",
+    "explain": "A per-slice gate reveals the rare-task regression even if aggregate performance looks strong. The threshold here is illustrative."
+  },
+  {
+    "lang": "Python",
+    "code": "before=[1,1,0,1]\nafter=[1,0,1,1]\nprint([i for i,(a,b) in enumerate(zip(before,after)) if a>b])",
+    "output": "[1]",
+    "explain": "Both variants pass three cases, but index one regresses. Paired review reveals changes hidden by equal means."
+  },
+  {
+    "lang": "Python",
+    "code": "request={'id':8,'owner':'A'}\nallowed={'id'}\nprint(sorted(set(request)-allowed))",
+    "output": "['owner']",
+    "explain": "Reject the extra field and derive identity from the session. A schema check precedes resource authorization."
+  },
+  {
+    "lang": "Python",
+    "code": "states=['retrieve','check','answer']\nprint(' -> '.join(states))",
+    "output": "retrieve -> check -> answer",
+    "explain": "An explicit path is easy to replay. A separate failure edge is necessary when evidence is missing."
+  },
+  {
+    "lang": "Python",
+    "code": "def route(found,tries):\n    if found: return 'answer'\n    return 'retry' if tries<1 else 'abstain'\nprint(route(False,1))",
+    "output": "abstain",
+    "explain": "The second unsuccessful search reaches a terminal state. A counter enforces the bound independently of generated text."
+  },
+  {
+    "lang": "Python",
+    "code": "done={'task-1'}\nqueue=['task-1','task-2']\nprint([key for key in queue if key not in done])",
+    "output": "['task-2']",
+    "explain": "Reconcile committed operation ids first. A durable implementation also needs atomic state and effect handling."
+  },
+  {
+    "lang": "Python",
+    "code": "approved=('review',7,2)\ncurrent=('review',7,3)\nprint(approved==current)",
+    "output": "False",
+    "explain": "The document version changed. The prior approval no longer describes the proposed action."
+  },
+  {
+    "lang": "Python",
+    "code": "advertised={'lookup','edit'}\npermitted={'lookup'}\nprint(sorted(advertised&permitted))",
+    "output": "['lookup']",
+    "explain": "The host exposes only the intersection. The server still checks access at execution."
+  },
+  {
+    "lang": "Python",
+    "code": "runs=[('fixed',3,3),('agent',3,7)]\nprint(min(runs,key=lambda x:x[2])[0])",
+    "output": "fixed",
+    "explain": "Both synthetic workflows complete the same number of tasks. When other quality measures agree, fewer operations can justify a simpler design."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "function counter(){let n=0;return ()=>++n}\nconst a=counter(),b=counter()\nconsole.log(a(),a(),b())",
+    "output": "1 2 1",
+    "explain": "Each factory invocation creates a separate lexical binding. Only calls through a share its counter."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log('start')\nPromise.resolve().then(()=>console.log('microtask'))\nconsole.log('end')",
+    "output": "start\nend\nmicrotask",
+    "explain": "The synchronous stack finishes before the promise reaction runs. A timer would wait for a later task."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const response={kind:'ok',value:0}\nif(response.kind==='ok')console.log(response.value)",
+    "output": "0",
+    "explain": "A discriminant check preserves a valid zero. In TypeScript describe the object as a tagged union to narrow success fields."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const prev=[1,2],next=[...prev,3]\nconsole.log(prev===next,prev.length,next.length)",
+    "output": "false 2 3",
+    "explain": "Immutable updates replace the reference and leave the prior value available for comparison. This models the value supplied to an Angular signal."
+  }
+]

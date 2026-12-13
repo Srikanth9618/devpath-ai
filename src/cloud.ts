@@ -1,4 +1,5 @@
-import { get, set } from "idb-keyval";
+import { delta, reconcile } from "./reconcile";
+import { get, set, update } from "idb-keyval";
 import { signal } from "@angular/core";
 import { date, Data, valid, merge } from "./model";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -9,6 +10,24 @@ export class Storage {
   cloud?: SupabaseClient;
   owner = "guest";
   version = 0;
+  base: Data = {};
+  local: Data = {};
+  google = false;
+  saving = Promise.resolve();
+  channel?: BroadcastChannel;
+  closed = false;
+  close() {
+    this.channel?.close();
+    clearTimeout(this.timer);
+    this.closed = true;
+  }
+  async signInGoogle() {
+    const result = await this.cloud?.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.href.split("#")[0] },
+    });
+    if (result?.error) alert("Google sign-in unavailable");
+  }
   dirty = false;
   busy = false;
   serial = 0;
@@ -21,6 +40,7 @@ export class Storage {
       const cfg = await (await fetch("config.json")).json();
       if (cfg.url && cfg.key) {
         const { createClient } = await import("@supabase/supabase-js");
+        this.google = cfg.google === true;
         this.cloud = createClient(cfg.url, cfg.key);
         this.owner =
           (await this.cloud.auth.getSession()).data.session?.user.id || "guest";
@@ -40,7 +60,21 @@ export class Storage {
       const local = await get(this.owner);
       this.version = local?.version || 0;
       this.dirty = !!local?.dirty;
-      this.data.set(local?.data || {});
+      this.local = local?.data || {};
+      this.base = local?.base || (!local?.dirty ? this.local : {});
+      this.data.set(this.local);
+      if (typeof BroadcastChannel !== "undefined") {
+        this.channel = new BroadcastChannel("devpath-" + this.owner);
+        this.channel.onmessage = async () => {
+          await this.saving;
+          const latest = await get(this.owner);
+          if (!latest || this.closed || this.local !== this.data()) return;
+          this.data.set((this.local = latest.data));
+          this.version = latest.version;
+          this.base = latest.base || {};
+          this.dirty = latest.dirty;
+        };
+      }
       this.ready.set(true);
       this.status.set("Local storage ready");
       if (this.owner !== "guest") await this.sync();
@@ -62,20 +96,42 @@ export class Storage {
   toggle(k: string) {
     this.put(k, this.read(k) ? "" : "yes");
   }
-  async save(change = true) {
+  save(change = true) {
     if (change) {
       this.serial++;
       this.dirty = true;
     }
     const ticket = this.serial;
     this.status.set("Saving…");
-    try {
-      await set(this.owner, {
-        data: this.data(),
-        version: this.version,
-        dirty: this.dirty,
-      });
-      if (ticket === this.serial)
+    this.saving = this.saving
+      .then(async () => {
+        if (this.closed || ticket !== this.serial) return;
+        const snapshot = this.data();
+        let merged = snapshot;
+        await update(this.owner, (prior: any) => {
+          if (prior) {
+            merged = reconcile(this.local, snapshot, prior.data);
+            if (prior.version > this.version) {
+              this.version = prior.version;
+              this.base = prior.base || {};
+            }
+            if (
+              this.owner !== "guest" &&
+              Object.keys(delta(this.base, merged)).length
+            )
+              this.dirty = true;
+          }
+          return {
+            data: merged,
+            base: this.base,
+            version: this.version,
+            dirty: this.dirty,
+          };
+        });
+        this.local = merged;
+        if (ticket !== this.serial) return;
+        this.data.set(merged);
+        this.channel?.postMessage("updated");
         this.status.set(
           this.owner === "guest"
             ? "Saved locally"
@@ -83,61 +139,61 @@ export class Storage {
               ? "Sync pending"
               : "Synced",
         );
-      if (change && this.owner !== "guest") {
-        clearTimeout(this.timer);
-        this.timer = window.setTimeout(() => this.sync(), 1200);
-      }
-    } catch {
-      this.status.set("Save failed · export now");
-    }
+        if (this.dirty && this.owner !== "guest") {
+          clearTimeout(this.timer);
+          this.timer = window.setTimeout(() => this.sync(), 1200);
+        }
+      })
+      .catch(() => {
+        this.status.set("Save failed · export now");
+      });
+    return this.saving;
   }
   async sync() {
-    if (!this.cloud || this.owner === "guest" || this.busy) return;
+    if (!this.cloud || this.owner === "guest" || this.busy || this.closed)
+      return;
     this.busy = true;
     try {
-      const table = this.cloud.from("learning_progress");
-      const { data, error } = await table
-        .select("version,payload")
-        .eq("item", "academy")
-        .maybeSingle();
-      if (error) throw error;
-      if (data && data.version !== this.version) {
-        if (!valid(data.payload)) throw Error();
+      await this.saving;
+      const { data, error } = await this.cloud.rpc("academy_sync");
+      if (error || !valid(data?.payload) || !Number.isInteger(data.version))
+        throw Error();
+      if (data.version !== this.version) {
         if (
           this.dirty &&
           !confirm(
-            "Remote changes found. Merge both copies? Local progress takes priority. Remote notes stay active and different drafts are kept in Settings. Cancel to stay local.",
+            "Merge changes from the other device? Independent edits are combined. Conflicting notes are kept in Settings. Other simultaneous changes use local values.",
           )
         ) {
           this.status.set("Conflict pending");
           return;
         }
         this.data.set(
-          this.dirty ? merge(data.payload, this.data()) : data.payload,
+          this.dirty
+            ? reconcile(this.base, this.data(), data.payload)
+            : data.payload,
         );
         this.version = data.version;
       }
+      this.base = data.payload;
       if (!this.read("start")) {
         this.data.update((d) => ({ ...d, start: date() }));
         this.dirty = true;
       }
-      if (this.dirty) {
+      const snapshot = this.data();
+      const changes = delta(this.base, snapshot);
+      if (Object.keys(changes).length) {
+        if (!valid(snapshot)) throw Error();
         const ticket = this.serial;
-        const row = { payload: this.data(), version: this.version + 1 };
-        const result = await (
-          data
-            ? table
-                .update(row)
-                .eq("item", "academy")
-                .eq("version", this.version)
-            : table.insert({ ...row, item: "academy", user_id: this.owner })
-        )
-          .select()
-          .single();
-        if (result.error) throw result.error;
-        this.version = row.version;
+        const result = await this.cloud.rpc("academy_sync", {
+          expected: this.version,
+          changes,
+        });
+        if (result.error || !valid(result.data?.payload)) throw Error();
+        this.version = result.data.version;
+        this.base = result.data.payload;
         this.dirty = ticket !== this.serial;
-      }
+      } else this.dirty = false;
       await this.save(false);
     } catch {
       this.status.set("Cloud unavailable · retry sync");
@@ -188,7 +244,8 @@ export class Storage {
       if (!result) return;
       if (result.error) throw result.error;
       if (action === "Delete") {
-        clearTimeout(this.timer);
+        this.close();
+        await this.saving;
         await set(this.owner, undefined);
         await a.signOut({ scope: "local" });
       }

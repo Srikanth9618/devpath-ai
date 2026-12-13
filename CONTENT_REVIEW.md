@@ -12,6 +12,10 @@ The generator checks numbering, uniqueness of daily explanations, topic coverage
 - Day 60 distinguishes computed values and state updates. The RxJS note and delayed recall path were opened in a browser test.
 - Two Sum checks for an earlier complement before inserting. Its complexity assumes expected constant-time hashing. The graph and tree fixtures cover representative small inputs. The LRU JavaScript example relies on ordered Map operations and is an illustrative implementation without a strict worst-case time guarantee.
 
+## Additional coverage
+
+All 620 topic positions have a distinct scenario question with an answer. All 120 days include an executable worked example and expected result. Some examples simulate a service or model locally. There are 241 topic reference placements, with shared URLs. Link checks cover reachability and specified anchors. Each DSA problem includes a trace and a second fixture. The lab includes 14 review challenges, 15 machine assignments and six design briefs. Fifteen interactive diagrams illustrate selected topics.
+
 ## Pending
 
-Extend concise entries into full three-level treatments with independent examples, memory techniques, production debugging, failure and alternative design discussions and per-concept sources. The current daily question and exercise are shared across that day's topics. English follows seven rotating speaking formats. The six validation scenarios and six design briefs need a broader original bank. Add DSA dry runs, brute-force baselines, additional edge cases and graded attempts. Review coding signatures adapted to the local test harness before submitting to an external judge. Record independent review and reference freshness per topic. Review days and project evidence remain learner-driven.
+Independent technical and editorial review remains open. Add individual source links where missing and expand each concept with its own runnable example, debugging guidance, trade-offs, memory cues and graded assessment. The daily engineering question and worked example are shared by topics within a day. Speaking formats and lab challenges recur. External judge signatures may differ from the local harness. See CURRICULUM_STATUS.md for daily coverage.

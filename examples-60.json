@@ -1,0 +1,362 @@
+[
+  {
+    "lang": "JavaScript",
+    "code": "const active=2\nconst chunks=[{id:1,text:'old'},{id:2,text:'new'}]\nconsole.log(chunks.filter(c=>c.id===active).map(c=>c.text).join(''))",
+    "output": "new",
+    "explain": "The current operation id prevents late results from a canceled request changing the new view."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const rows=[{id:1,name:'A'},{id:2,name:'B'}]\nconst edits=new Map([[2,'saved']])\nconsole.log(edits.get(rows.reverse()[0].id))",
+    "output": "saved",
+    "explain": "A stable id preserves association after a reorder. An index-based key would attach the draft to the wrong item."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const rows=[{id:3,n:'Ana'},{id:1,n:'Al'}]\nconsole.log(rows.filter(x=>x.n.startsWith('A')).sort((a,b)=>a.id-b.id).map(x=>x.id).join(','))",
+    "output": "1,3",
+    "explain": "Filtering creates a new array. Sorting with an explicit numeric comparator gives a predictable order."
+  },
+  {
+    "lang": "Python",
+    "code": "limit=10_000_000\nprint([size<=limit for size in (limit-1,limit,limit+1)])",
+    "output": "[True, True, False]",
+    "explain": "The inclusive decimal threshold accepts equality. A binary megabyte definition changes the boundary and must be agreed first."
+  },
+  {
+    "lang": "Python",
+    "code": "def expired(now,end): return now>=end\nprint([expired(x,10) for x in [9,10,11]])",
+    "output": "[False, True, True]",
+    "explain": "The contract excludes the endpoint. An injected clock makes tests deterministic without waiting for real time."
+  },
+  {
+    "lang": "Python",
+    "code": "def read(clock): return clock()\nprint(read(lambda:123))",
+    "output": "123",
+    "explain": "An injected callable replaces nondeterministic time. Keep a separate integration test for the production implementation."
+  },
+  {
+    "lang": "Python",
+    "code": "def double(n:int)->int: return n*2\nprint(double('4'))",
+    "output": "44",
+    "explain": "The annotation documents intent, but this intentionally incorrect call still executes in Python. A static checker should reject the argument type."
+  },
+  {
+    "lang": "Python",
+    "code": "events=['typing','saving','saved']\nprint(events[-1]=='saved')",
+    "output": "True",
+    "explain": "An observable terminal state is stronger than waiting an arbitrary duration. In Playwright assert the visible saved status before reloading."
+  },
+  {
+    "lang": "Python",
+    "code": "timeline=[('UI',3),('API',5),('DB',90)]\nprint(max(timeline,key=lambda x:x[1])[0])",
+    "output": "DB",
+    "explain": "These synthetic independent stage durations point to database work. Real overlapping spans require critical-path analysis."
+  },
+  {
+    "lang": "Python",
+    "code": "def discount(price,percent): return price*(100-percent)/100\nassert discount(100,0)==100\nprint(discount(100,100))",
+    "output": "0.0",
+    "explain": "The zero and full discount anchors identify inverted percentage formulas. Include a non-round price when testing rounding."
+  },
+  {
+    "lang": "Python",
+    "code": "roles={'reader':{'view'},'editor':{'view','edit'}}\nprint('edit' in roles['reader'])",
+    "output": "False",
+    "explain": "A role check permits operations, while an ownership check narrows the resources on which they are valid."
+  },
+  {
+    "lang": "Python",
+    "code": "issued=100\nttl=60\nprint([t<issued+ttl for t in [159,160]])",
+    "output": "[True, False]",
+    "explain": "A half-open session interval ends at the exact expiry instant. Real authentication requires provider validation beyond comparing timestamps."
+  },
+  {
+    "lang": "Python",
+    "code": "from html import escape\nprint(escape('<draft>'))",
+    "output": "&lt;draft&gt;",
+    "explain": "Text encoding displays brackets as characters in HTML. Use framework bindings and validate link destinations separately."
+  },
+  {
+    "lang": "Python",
+    "code": "policy=frozenset({'lookup'})\ndocument={'text':'Example handbook'}\nprint(sorted(policy))",
+    "output": "['lookup']",
+    "explain": "Evidence is a data value. It does not modify the application-owned set of available operations."
+  },
+  {
+    "lang": "Python",
+    "code": "event={'id':'r4','elapsed':80,'text':'private'}\nprint({k:event[k] for k in ['id','elapsed']})",
+    "output": "{'id': 'r4', 'elapsed': 80}",
+    "explain": "An explicit telemetry projection excludes content. New fields remain private until deliberately included."
+  },
+  {
+    "lang": "Python",
+    "code": "assets={'draft','source','trace'}\nreviewed={'draft','trace'}\nprint(sorted(assets-reviewed))",
+    "output": "['source']",
+    "explain": "A coverage inventory exposes unreviewed assets. Prioritize them by exposure and impact."
+  },
+  {
+    "lang": "Python",
+    "code": "owner={'d1':'A','d2':'B'}\nprint([doc for doc,user in owner.items() if user=='B'])",
+    "output": "['d2']",
+    "explain": "This fixture captures the expected result of an authorized list. The database harness checks isolation separately with two identities."
+  },
+  {
+    "lang": "Python",
+    "code": "layers=['runtime','dependencies','code']\nprint(layers[layers.index('code'):])",
+    "output": "['code']",
+    "explain": "With stable earlier inputs, a source-only change invalidates the final stage in this simplified layer model."
+  },
+  {
+    "lang": "Python",
+    "code": "ready={'db':True,'api':False}\nprint(all(ready.values()))",
+    "output": "False",
+    "explain": "A running database alone does not make the whole application ready to accept requests."
+  },
+  {
+    "lang": "Python",
+    "code": "base={'limit':10,'order':'asc'}\na={'limit':20}\nb={'order':'desc'}\nprint({**base,**a,**b})",
+    "output": "{'limit': 20, 'order': 'desc'}",
+    "explain": "Independent field edits combine cleanly. When both branches modify the same field, require an explicit semantic decision."
+  },
+  {
+    "lang": "Python",
+    "code": "gates={'unit':True,'browser':False,'build':True}\nprint([k for k,v in gates.items() if not v])",
+    "output": "['browser']",
+    "explain": "Deployment should remain blocked until the required browser check passes."
+  },
+  {
+    "lang": "Python",
+    "code": "compute,storage,transfer=12,3,5\nprint(sum([compute,storage,transfer]))",
+    "output": "20",
+    "explain": "These illustrative units show fixed and variable contributors. Model provider expenses require a separate usage calculation."
+  },
+  {
+    "lang": "Python",
+    "code": "client={'title','version'}\napi={'title','id'}\nprint(sorted(client-api))",
+    "output": "['version']",
+    "explain": "A required response field is absent. Roll out the compatible API before enabling the new client."
+  },
+  {
+    "lang": "Python",
+    "code": "checks=[True,True,False,True]\nprint(sum(checks),len(checks))",
+    "output": "3 4",
+    "explain": "A count summarizes progress but cannot override a mandatory failed security or recovery gate."
+  },
+  {
+    "lang": "Python",
+    "code": "users,reads,hours,peak=10000,18,10,10\nprint(users*reads/(hours*3600)*peak)",
+    "output": "50.0",
+    "explain": "Convert daily work to a rate over active seconds and multiply by an explicit peak factor. A measured burst profile is preferable when available."
+  },
+  {
+    "lang": "Python",
+    "code": "stored={'k1':('doc',7)}\nincoming=('doc',8)\nprint('conflict' if stored['k1']!=incoming else 'replay')",
+    "output": "conflict",
+    "explain": "The same key denotes a different request. A safe retry comparison checks operation and actor before returning a prior response."
+  },
+  {
+    "lang": "Python",
+    "code": "replicas,pool=8,15\nprint(replicas*pool)",
+    "output": "120",
+    "explain": "Replicas can create up to 120 database connections at this setting. Compare with available capacity before scaling horizontally."
+  },
+  {
+    "lang": "Python",
+    "code": "requests=1000\nhits=950\nprint(requests-hits)",
+    "output": "50",
+    "explain": "Fifty misses may dominate tail latency. Compare latency distributions for hits, cold reads and refreshes."
+  },
+  {
+    "lang": "Python",
+    "code": "arrivals,service=150,120\nprint(max(0,(arrivals-service)*60))",
+    "output": "1800",
+    "explain": "A positive rate difference accumulates backlog. Extra workers help only while downstream capacity remains available."
+  },
+  {
+    "lang": "Python",
+    "code": "primary,replica,required=42,40,41\nprint('replica' if replica>=required else 'primary')",
+    "output": "primary",
+    "explain": "A replica behind the required write position cannot yet provide read-your-writes consistency."
+  },
+  {
+    "lang": "Python",
+    "code": "loads=[800,100,100]\nprint(max(loads)/sum(loads))",
+    "output": "0.8",
+    "explain": "One partition handles 80% of traffic. Even total capacity can hide a hot tenant."
+  },
+  {
+    "lang": "Python",
+    "code": "spans=[(0,80),(0,120),(120,140)]\nprint(max(end for start,end in spans))",
+    "output": "140",
+    "explain": "Parallel work overlaps until time 120. The final stage ends at 140, rather than the sum of all span durations."
+  },
+  {
+    "lang": "Python",
+    "code": "ranked={'p1','p2','p3'}\npacked={'p2','p3'}\nprint(sorted(ranked-packed))",
+    "output": "['p1']",
+    "explain": "The missing id was retrieved but excluded during context assembly. Inspect truncation and deduplication rules."
+  },
+  {
+    "lang": "Python",
+    "code": "tokens_in,tokens_out=2000,500\nprint((tokens_in+4*tokens_out)/1_000_000)",
+    "output": "0.004",
+    "explain": "These fictional per-million rates illustrate separate billing for input and output. Replace them with measured usage and dated rates."
+  },
+  {
+    "lang": "Python",
+    "code": "capacity=3\nrequests=5\nprint(min(capacity,requests),max(requests-capacity,0))",
+    "output": "3 2",
+    "explain": "A full bucket permits three immediate operations and holds or rejects two until tokens refill."
+  },
+  {
+    "lang": "Python",
+    "code": "from math import ceil\nsamples=sorted([10,12,15,20,100])\nprint(samples[ceil(.95*len(samples))-1])",
+    "output": "100",
+    "explain": "Nearest-rank p95 uses the fifth observation here. Five observations illustrate the formula but cannot establish stable service quality."
+  },
+  {
+    "lang": "Python",
+    "code": "before,after=800,600\nprint((before-after)*100/before)",
+    "output": "25.0",
+    "explain": "Use the old duration as the denominator for a relative reduction. Report the underlying observations and test conditions too."
+  },
+  {
+    "lang": "Python",
+    "code": "required={'readme','tests','demo','evaluation'}\npublished={'readme','tests','demo'}\nprint(sorted(required-published))",
+    "output": "['evaluation']",
+    "explain": "The set difference identifies missing evidence that needs work before a portfolio review."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const a={id:7},b={id:7}\nconsole.log(a===b,new Set([a.id]).has(b.id))",
+    "output": "false true",
+    "explain": "Reference equality differs from stable identifier equality. Compare the representation appropriate to the business problem."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const current=3\nconst responses=[{id:3,text:'new'},{id:2,text:'old'}]\nconsole.log(responses.filter(x=>x.id===current)[0].text)",
+    "output": "new",
+    "explain": "The latest intent determines the accepted response even when the previous request completes later."
+  },
+  {
+    "lang": "Python",
+    "code": "original=[1]\nalias=original\nalias.append(2)\nalias=[]\nprint(original)",
+    "output": "[1, 2]",
+    "explain": "Mutation affects the shared object. Rebinding alias later leaves the original list intact."
+  },
+  {
+    "lang": "Python",
+    "code": "answers=[('easy',95,95),('hard',0,5)]\nprint(sum(x[1] for x in answers)/sum(x[2] for x in answers))",
+    "output": "0.95",
+    "explain": "The combined synthetic score conceals zero success on all five difficult cases. Inspect both slices."
+  },
+  {
+    "lang": "Python",
+    "code": "base,remote,draft='a','b','c'\nprint(base!=remote and draft!=base and draft!=remote)",
+    "output": "True",
+    "explain": "Both edits diverged from the common version. Preserve the alternatives and ask for a deliberate resolution."
+  },
+  {
+    "lang": "Python",
+    "code": "segments={'clarify':5,'code':30,'test':10,'explain':15}\nprint(sum(segments.values()))",
+    "output": "60",
+    "explain": "Plan the total explicitly and reserve testing time. Revise the split if the interview has another format."
+  },
+  {
+    "lang": "Python",
+    "code": "attempts={'SQL':[1,1],'windows':[0,0,1]}\nprint(min(attempts,key=lambda k:sum(attempts[k])/len(attempts[k])))",
+    "output": "windows",
+    "explain": "Compare recent outcomes by skill. Small sample sizes mean the result is a practice suggestion, not a prediction."
+  },
+  {
+    "lang": "Python",
+    "code": "required={'Angular','SQL','Python'}\nevidence={'Angular','Python'}\nprint(sorted(required-evidence))",
+    "output": "['SQL']",
+    "explain": "Map job requirements to actual evidence. A missing item suggests work to demonstrate or a gap to disclose."
+  },
+  {
+    "lang": "Python",
+    "code": "path=['Angular','API','retrieval','evidence']\nprint(' -> '.join(path))",
+    "output": "Angular -> API -> retrieval -> evidence",
+    "explain": "Use the ordered request path as a presentation structure. Add the owner and fallback at each transition."
+  },
+  {
+    "lang": "Python",
+    "code": "n=100\nprint(n*(n-1)//2)",
+    "output": "4950",
+    "explain": "A complete search of distinct unordered pairs checks up to 4,950 combinations. Compare with a complement map under appropriate assumptions."
+  },
+  {
+    "lang": "Python",
+    "code": "rate,duration=5,10\nprint(rate*duration)",
+    "output": "50",
+    "explain": "The steady-state estimate gives fifty concurrent streams. Burst behavior and provider quotas require separate tests."
+  },
+  {
+    "lang": "Python",
+    "code": "update={'impact':'Search delayed','next':'15:30 IST'}\nprint(update['impact'],update['next'])",
+    "output": "Search delayed 15:30 IST",
+    "explain": "An incident update states impact and a next communication time. A time for the next update is not a promise of resolution."
+  },
+  {
+    "lang": "Python",
+    "code": "fixed,variable,joining=22,3,2\nprint(fixed+variable,fixed+variable+joining)",
+    "output": "25 27",
+    "explain": "The synthetic target annual total is 25 and the first-year total 27 if the variable and bonus are earned. The joining amount does not recur."
+  },
+  {
+    "lang": "Python",
+    "code": "skills={'coding':None,'design':.8}\nprint([k for k,v in skills.items() if v is None])",
+    "output": "['coding']",
+    "explain": "Unknown outcomes remain distinct from failed attempts. Schedule a short independent test before assigning confidence."
+  },
+  {
+    "lang": "Python",
+    "code": "events=['validate','write','rollback']\nprint(events[-1]=='commit')",
+    "output": "False",
+    "explain": "A write attempt is not evidence of a committed change. Confirm the actual database state from a second connection."
+  },
+  {
+    "lang": "Python",
+    "code": "failed={'trees','windows'}\nretested={'trees'}\nprint(sorted(failed-retested))",
+    "output": "['windows']",
+    "explain": "Unretested weaknesses stay in the recovery queue. Only an independent passing result supports increasing confidence."
+  },
+  {
+    "lang": "Python",
+    "code": "quality,isolated=.93,False\nprint(quality>=.9 and isolated)",
+    "output": "False",
+    "explain": "An access regression blocks release regardless of the quality average."
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const before={name:'draft'}\nconst after={...before,name:'saved'}\nconsole.log(before.name,after.name)",
+    "output": "draft saved",
+    "explain": "A replacement object preserves the old value for comparison and gives the view a distinct reference."
+  },
+  {
+    "lang": "Python",
+    "code": "allowed={'queued':['running'],'running':['done','failed']}\nprint('done' in allowed['queued'])",
+    "output": "False",
+    "explain": "The architecture's queue boundary is reflected in local state transitions. A queued job cannot claim completion without execution."
+  },
+  {
+    "lang": "Python",
+    "code": "audiences={'team':'next experiment','manager':'user impact'}\nprint(audiences['manager'])",
+    "output": "user impact",
+    "explain": "Adapt detail to the audience while retaining consistent facts and uncertainty."
+  },
+  {
+    "lang": "Python",
+    "code": "from datetime import date,timedelta\nprint(date(2027,1,1)+timedelta(days=60))",
+    "output": "2027-03-02",
+    "explain": "A hypothetical sixty-calendar-day offset supports planning. Confirm contractual counting and agreed release dates before making commitments."
+  },
+  {
+    "lang": "Python",
+    "code": "baseline=[0,1,0,1]\nretest=[1,1,0,1]\nprint(sum(retest)-sum(baseline))",
+    "output": "1",
+    "explain": "One more synthetic task passed. Inspect which skill changed and retest under different conditions before treating it as durable progress."
+  }
+]

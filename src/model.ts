@@ -1,4 +1,7 @@
 export interface Day {
+  references?: string[];
+  example?: { lang: string; code: string; explain: string; output: string };
+  cases?: string[][];
   notes?: string[];
   solution?: {
     python: string;
@@ -7,6 +10,7 @@ export interface Day {
     output: unknown;
   };
   problem?: string[];
+  walk?: [string, string, unknown, unknown];
   resource?: string;
   id: number;
   topics: string[];
@@ -64,7 +68,21 @@ export function valid(x: unknown): x is Data {
   return Object.entries(x).every(([k, v]) => {
     if (typeof v !== "string" || v.length > 200000 || k.length > 90)
       return false;
-    if (k === "start" || /^due\d+$/.test(k))
+    if (/^try_(DSA|English|Interviews|Lab|Assessments)_\d+_\d+$/.test(k))
+      return true;
+    if (
+      /^rated_(Concept|DSA|Interviews|Lesson)_\d+_\d+_\d+$/.test(k) ||
+      /^recall(Concept|DSA|Interviews)\d+_\d+$/.test(k)
+    )
+      return ["Forgot", "Difficult", "Good", "Easy"].includes(v);
+    if (/^step(Concept|DSA|Interviews)\d+_\d+$/.test(k))
+      return /^[0-4]$/.test(v);
+    if (
+      /^planned\d+$/.test(k) ||
+      /^next(Concept|DSA|Interviews)\d+_\d+$/.test(k) ||
+      k === "start" ||
+      /^due\d+$/.test(k)
+    )
       return (
         (!v && k !== "start") ||
         (/^\d{4}-\d\d-\d\d$/.test(v) &&
@@ -73,6 +91,15 @@ export function valid(x: unknown): x is Data {
           v >= "1900-01-01" &&
           v < "9999-01-01")
       );
+    if (/^evidence_\d+_\d+$/.test(k))
+      return [
+        "Not tried",
+        "Needs practice",
+        "With guidance",
+        "Independent",
+      ].includes(v);
+    if (/^proof_\d+_\d+$/.test(k)) return true;
+    if (/^ability_\d+_\d+$/.test(k)) return /^[1-5]$/.test(v);
     if (k === "mode")
       return ["Auto", "15", "30", "60", "120", "240"].includes(v);
     if (k === "theme") return ["Light", "Dark", "System"].includes(v);

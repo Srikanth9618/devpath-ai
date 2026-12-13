@@ -1,3 +1,45 @@
+const extraLabs = [
+  [
+    "FastAPI · ownership",
+    "return repo.find(doc_id)",
+    "A global lookup does not restrict a resource to the authenticated viewer. Resolve ownership in the trusted data access layer.",
+  ],
+  [
+    "TypeScript · zero and null",
+    "const amount = (x: any) => x || 100",
+    "Zero becomes 100 and arbitrary truthy values pass. Narrow an unknown value before use.",
+  ],
+  [
+    "JavaScript · upload failures",
+    "files.forEach(async file => await upload(file))\nshowSuccess()",
+    "forEach ignores returned promises. Completion is announced too early and rejection may be unhandled.",
+  ],
+  [
+    "SQLAlchemy · list performance",
+    "docs = session.scalars(select(Document)).all()\nreturn [d.chunks for d in docs]",
+    "Loading each relationship separately adds a query per document. The original query also lacks ownership and limits.",
+  ],
+  [
+    "Agents · execution scope",
+    "return tools[proposal.name](**proposal.args)",
+    "The proposal chooses the callable and arguments without an application decision. Restrict the registry and check the resource.",
+  ],
+  [
+    "AI · invalid output",
+    'return parsed.source_id or "source-1"',
+    "The fallback invents evidence. Treat missing or malformed output as an explicit failure.",
+  ],
+  [
+    "PostgreSQL · search contract",
+    'query = "SELECT * FROM documents WHERE title = " + title',
+    "Caller text becomes SQL syntax. The read is unbounded and omits authorization.",
+  ],
+  [
+    "Angular · listener lifetime",
+    'input.addEventListener("input", onInput)',
+    "The handler can outlive its owning view when the input is retained. Release it with the component lifecycle.",
+  ],
+];
 export const tracks: Record<string, number[]> = {
   Python: [1, 14],
   Backend: [15, 28],
@@ -124,4 +166,5 @@ export const labs = [
     "cache[documentId] = summary",
     "A shared entry may cross tenant boundaries or become stale. Authorize each read and scope keys by tenant and version. Test permission changes.",
   ],
+  ...extraLabs,
 ];

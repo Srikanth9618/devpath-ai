@@ -5,6 +5,8 @@ const refs = JSON.parse(fs.readFileSync("resources.json"));
 assert.equal(refs.length, 120);
 const bank = JSON.parse(fs.readFileSync("dsa.json"));
 assert.equal(Object.keys(bank).length, 66);
+const traces = JSON.parse(fs.readFileSync("dsa-walkthroughs.json"));
+assert.equal(Object.keys(traces).length, 66);
 const solutions = JSON.parse(fs.readFileSync("solutions.json"));
 assert.equal(Object.keys(solutions).length, 66);
 const cards = JSON.parse(fs.readFileSync("concepts.json"));
@@ -17,6 +19,35 @@ assert(
   milestones.length === project.length &&
     milestones.every((m) => m.length === 2 && m.every((x) => x.length > 35)),
 );
+const examples = [0, 60].flatMap((n) =>
+  JSON.parse(fs.readFileSync("examples-" + n + ".json")),
+);
+assert.equal(examples.length, 120);
+const topicLinks = JSON.parse(fs.readFileSync("topic-links.json"));
+for (const url of Object.values(topicLinks))
+  assert.equal(new URL(url).protocol, "https:");
+const scenarios = new Map();
+for (const f of fs
+  .readdirSync(".")
+  .filter((name) => /^cases-\d+\.txt$/.test(name))) {
+  let day = Number(f.match(/\d+/)[0]);
+  for (const line of fs.readFileSync(f, "utf8").trim().split(/\r?\n/)) {
+    const pairs = line.split("|").map((x) => x.split("~"));
+    assert(
+      !scenarios.has(day) &&
+        pairs.length === days[day - 1].topics.length &&
+        pairs.every(
+          (x) => x.length === 2 && x[0].length > 10 && x[1].length > 40,
+        ),
+      "Scenario coverage day " + day,
+    );
+    scenarios.set(day++, pairs);
+  }
+}
+assert.equal(scenarios.size, 120);
+const questions = [...scenarios.values()].flat().map((pair) => pair[0]);
+assert.equal(new Set(questions).size, 620);
+console.log("620 distinct scenario questions");
 const unique = new Set();
 let rows = fs.readFileSync("lessons.txt", "utf8").trim().split(/\r?\n/);
 assert.equal(days.length, 120);
@@ -46,7 +77,11 @@ for (const [i, d] of days.entries()) {
   assert(bank[d.dsa]?.length === 3);
   assert(solutions[d.dsa]);
   Object.assign(d, {
+    references: d.topics.map((_, j) => topicLinks[d.id + "_" + j] || ""),
+    example: examples[i],
+    cases: scenarios.get(d.id),
     solution: solutions[d.dsa],
+    walk: traces[d.dsa],
     problem: bank[d.dsa],
     resource: refs[i],
     question,
@@ -71,7 +106,19 @@ fs.writeFileSync(
   "public/index.json",
   JSON.stringify({
     days: days.map(
-      ({ answer, exercise, english, problem, solution, notes, ...d }) => d,
+      ({
+        answer,
+        exercise,
+        english,
+        problem,
+        solution,
+        references,
+        walk,
+        example,
+        cases,
+        notes,
+        ...d
+      }) => d,
     ),
     project,
     milestones,
@@ -90,16 +137,16 @@ fs.writeFileSync(
         [
           d.id,
           "Draft",
-          "Partial",
+          "Note and scenario",
           "Draft",
-          "Day link",
+          "Daily + " + d.references.filter(Boolean).length + " topic links",
           "Draft",
           "Fixture tested",
           "Draft",
           "Draft",
           "Pending",
-          "DSA fixture only",
-          "Needs concept depth and review",
+          "Daily and DSA fixtures",
+          "Independent technical review and topic-specific resources outstanding",
         ].join(" | "),
       )
       .join("\n"),

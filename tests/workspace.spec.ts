@@ -63,6 +63,12 @@ test("all weekly bundles and DSA references", async ({ page: p }) => {
     await p.goto("/#/DSA/" + i);
     await expect(p.locator("article h2")).toBeVisible();
     await p.getByText("Reference solutions").click();
-    await expect(p.locator("article pre").first()).toContainText("def solve");
+    await expect(
+      p
+        .locator("article details[open]")
+        .filter({ hasText: "Reference solutions" })
+        .locator("pre")
+        .first(),
+    ).toContainText("def solve");
   }
 });

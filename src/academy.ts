@@ -1,3 +1,17 @@
+import { StudyFlow, flowTitle } from "./flow";
+import { drills, checklist } from "./reviews";
+import { dimensions, mockPrompts } from "./evidence";
+import { Search as SearchPanel, category, level, difficulty } from "./search";
+import { Insights } from "./insights";
+import {
+  cards,
+  ratings,
+  nextReview,
+  recovery,
+  planned,
+  Card,
+  rubrics,
+} from "./learning";
 import { machines, designs } from "./practice";
 import { PythonPipe, MarkdownPipe } from "./format";
 import {
@@ -55,10 +69,54 @@ import {
 } from "lucide";
 @Component({
   selector: "academy-page",
-  imports: [ReactiveFormsModule, PythonPipe, MarkdownPipe],
+  imports: [
+    StudyFlow,
+    SearchPanel,
+    Insights,
+    ReactiveFormsModule,
+    PythonPipe,
+    MarkdownPipe,
+  ],
   templateUrl: "./academy.html",
 })
 export class Academy extends Storage {
+  category = category;
+  level = level;
+  difficulty = difficulty;
+  minutes(n: number) {
+    return Math.floor(60 / n);
+  }
+  dimensions = dimensions;
+  mockPrompts = mockPrompts;
+  drills = drills;
+  checklist = checklist;
+  get task() {
+    return this.drills[(this.id - 1) % this.drills.length];
+  }
+  get month() {
+    return Math.floor((this.id - 1) / 28);
+  }
+  get skillKey() {
+    return "ability_" + this.id + "_" + this.sub;
+  }
+  recordConfidence(v: string) {
+    this.write({ [this.skillKey]: v, ["confidence" + this.id]: v });
+  }
+  get upcoming() {
+    const items = this.days
+      .filter(
+        (d) =>
+          this.scheduled(d.id) >= this.today &&
+          !this.read("done" + d.id) &&
+          d.id % 7 === 0,
+      )
+      .slice(0, 2);
+    return items;
+  }
+  get nextMilestone() {
+    return this.projects.findIndex((_, i) => !this.read("projectDone" + i));
+  }
+  flowTitle = flowTitle;
   machines = machines;
   designs = designs;
   stringify = JSON.stringify;
@@ -112,6 +170,8 @@ export class Academy extends Storage {
   page = "Dashboard";
   id = 1;
   sub = 0;
+  linkIndex = -1;
+  linkGroup = 0;
   filter = "All";
   query = new FormControl("", { nonNullable: true });
   q = "";
@@ -145,7 +205,22 @@ export class Academy extends Storage {
   get start() {
     return this.read("start") || this.today;
   }
+  scheduled(id: number) {
+    return planned(this.data(), this.start, id);
+  }
   get current() {
+    const scheduled = this.days.find(
+      (d) => this.read("planned" + d.id) === this.today,
+    );
+    if (scheduled) return scheduled.id;
+    const pending = this.days.find(
+      (d) =>
+        this.read("planned" + d.id) &&
+        this.scheduled(d.id) > this.today &&
+        !this.read("done" + d.id),
+    );
+    if (pending && !this.days.some((d) => this.scheduled(d.id) === this.today))
+      return pending.id;
     return Math.min(
       120,
       Math.max(
@@ -178,7 +253,7 @@ export class Academy extends Storage {
   }
   get missed() {
     return this.days.filter(
-      (d) => d.id < this.current && !this.read("done" + d.id),
+      (d) => this.scheduled(d.id) < this.today && !this.read("done" + d.id),
     );
   }
   get sessions() {
@@ -287,12 +362,16 @@ export class Academy extends Storage {
     super();
     const tick = window.setInterval(() => {
       this.now.set(Date.now());
+      this.notify();
       if (navigator.onLine !== this.online()) {
         this.online.set(navigator.onLine);
         if (navigator.onLine) this.sync();
       }
     }, 1000);
-    inject(DestroyRef).onDestroy(() => clearInterval(tick));
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(tick);
+      this.close();
+    });
     this.query.valueChanges
       .pipe(debounceTime(180), takeUntilDestroyed())
       .subscribe((q) => {
@@ -303,6 +382,7 @@ export class Academy extends Storage {
     this.route.url.pipe(takeUntilDestroyed()).subscribe((parts) => {
       this.menu = false;
       this.filter = "All";
+      this.queue = "Lessons";
       document
         .querySelectorAll("details[open]")
         .forEach((e) => e.removeAttribute("open"));
@@ -310,7 +390,9 @@ export class Academy extends Storage {
       this.page = this.pages.includes(p) ? p : "Not found";
       this.id =
         Number.isInteger(+n) && +n >= 1 && +n <= 120 ? +n : this.current;
-      this.sub = +c || 0;
+      this.sub = p === "Concept" ? +c || 0 : 0;
+      this.linkIndex = n ? Number(n) - 1 : -1;
+      this.linkGroup = Number(c) || 0;
       if (p !== "Search") {
         this.query.setValue("", { emitEvent: false });
         this.q = "";
@@ -326,6 +408,11 @@ export class Academy extends Storage {
       const catalog: Catalog = await (await fetch("index.json")).json();
       this.milestones = catalog.milestones;
       this.days = catalog.days;
+      this.reminderState.set(
+        localStorage.getItem("devpath-notify")
+          ? "On while the academy is open"
+          : "Off",
+      );
       this.projects = catalog.project;
       if (!this.route.snapshot.url[1]) this.id = this.current;
       await this.load();
@@ -346,6 +433,7 @@ export class Academy extends Storage {
           if (this.days[7 * w].answer) return;
           const rows: Day[] = await (await fetch("week" + w + ".json")).json();
           for (const row of rows) this.days[row.id - 1] = row;
+          this.days = this.days.slice();
         }),
       );
       this.cd.markForCheck();
@@ -376,6 +464,28 @@ export class Academy extends Storage {
             FlaskConical,
           },
         });
+        if (
+          this.linkIndex >= 0 &&
+          (this.page === "Projects" || (this.page === "Lab" && this.linkGroup))
+        ) {
+          const items = document.querySelectorAll(
+            this.page === "Projects"
+              ? "main>details"
+              : this.linkGroup === 1
+                ? ".machine details"
+                : ".design details",
+          );
+          const el = items[this.linkIndex] as HTMLDetailsElement | undefined;
+          if (el) {
+            el.open = true;
+            el.closest("article")
+              ?.querySelector<HTMLDetailsElement>(
+                this.linkGroup === 1 ? ".machine" : ".design",
+              )
+              ?.setAttribute("open", "");
+            el.scrollIntoView({ block: "center" });
+          }
+        }
         if (this.page === "Analytics") this.chart();
       }, 30);
     } catch {
@@ -420,6 +530,7 @@ export class Academy extends Storage {
       ["level" + id]: String(level),
       ["due" + id]: plus(this.today, [1, 3, 7, 14, 30][level]),
       ["confidence" + id]: String(i + 1),
+      ["rated_Lesson_" + id + "_0_" + Date.now()]: ratings[i],
     });
   }
 
@@ -492,15 +603,145 @@ export class Academy extends Storage {
   addJob() {
     this.put("job_" + Date.now(), "Interested");
   }
+  get proposed() {
+    return recovery(this.days, this.data(), this.start, this.today);
+  }
   shift() {
+    const p = this.proposed;
     if (
       confirm(
-        "Shift the entire plan by " +
-          this.missed.length +
-          " days? Your progress stays intact.",
+        "Reschedule " +
+          Object.keys(p).length +
+          " unfinished lessons in order starting today? Completed dates and all work will be kept.",
       )
+    ) {
+      this.write(p);
+    }
+  }
+  changeStart(start: string) {
+    const overrides = Object.keys(this.data()).filter(
+      (k) => k.startsWith("planned") && this.read(k),
+    );
+    if (
+      overrides.length &&
+      !confirm(
+        "Reset adjusted lesson dates to the new calendar? Learning records will remain.",
+      )
+    ) {
+      this.cd.markForCheck();
+      return;
+    }
+    this.write({ start, ...Object.fromEntries(overrides.map((k) => [k, ""])) });
+  }
+  queue = "Lessons";
+  reviewFilter = "All";
+  ratings = ratings;
+  get flashcards() {
+    return cards(this.days, this.data(), this.one);
+  }
+  get visibleCards() {
+    return this.flashcards.filter(
+      (c) =>
+        c.kind === this.queue &&
+        (this.reviewFilter === "All" ||
+          (this.reviewFilter === "Due" && c.due <= this.today) ||
+          (this.reviewFilter === "Overdue" && c.due < this.today) ||
+          (this.reviewFilter === "Upcoming" && c.due > this.today) ||
+          c.rating === this.reviewFilter),
+    );
+  }
+  get pending() {
+    return (
+      this.due.length +
+      this.flashcards.filter((c) => c.due <= this.today).length
+    );
+  }
+  rateCard(c: Card, i: number) {
+    this.write({
+      ...nextReview(this.data(), c.key, this.today, i),
+      ["rated_" + c.kind + "_" + c.day + "_" + c.index + "_" + Date.now()]:
+        ratings[i],
+    });
+  }
+  conceptDone() {
+    const suffix = this.id + "_" + this.sub,
+      k = "concept" + suffix,
+      done = this.read(k);
+    this.write({
+      [k]: done ? "" : "yes",
+      ["nextConcept" + suffix]: done ? "" : plus(this.today, 1),
+      ["stepConcept" + suffix]: "0",
+    });
+  }
+  get rubric() {
+    return rubrics[Math.floor((this.id - 1) / 28)];
+  }
+  get attempts() {
+    return Object.keys(this.data())
+      .filter((k) => k.startsWith("try_" + this.page + "_" + this.id + "_"))
+      .reverse();
+  }
+  practice() {
+    const extra: Record<string, string> = {};
+    if (this.page === "DSA" || this.page === "Interviews") {
+      const key = "next" + this.page + this.id + "_0";
+      if (!this.read(key)) extra[key] = plus(this.today, 1);
+    }
+    const reflection = this.read(this.page.toLowerCase() + this.id);
+    this.write({
+      ...extra,
+      ["attempt" + this.page + this.id]: "yes",
+      ["try_" + this.page + "_" + this.id + "_" + Date.now()]:
+        (this.page === "Assessments" ? this.score() + "% · " : "") + reflection,
+    });
+  }
+  reminderState = signal("");
+  async remindersOn() {
+    if (!("Notification" in window)) {
+      this.reminderState.set("Browser notifications unavailable");
+      return;
+    }
+    if (localStorage.getItem("devpath-notify")) {
+      localStorage.removeItem("devpath-notify");
+      this.reminderState.set("Off");
+      return;
+    }
+    if ((await Notification.requestPermission()) === "granted") {
+      localStorage.setItem("devpath-notify", "yes");
+      this.reminderState.set("On while the academy is open");
+      this.notify();
+    } else this.reminderState.set("Permission denied");
+  }
+  notify() {
+    if (
+      !this.days.length ||
+      !("Notification" in window) ||
+      Notification.permission !== "granted" ||
+      !localStorage.getItem("devpath-notify")
     )
-      this.put("start", plus(this.start, this.missed.length));
+      return;
+    const time = new Date().toLocaleTimeString("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const index = ["07:00", "07:20", "20:30", "21:30"].findIndex(
+      (t, i) => this.read("schedule" + i, t) === time,
+    );
+    const tag = "devpath-" + this.today + time;
+    if (index < 0 || localStorage.getItem("devpath-last") === tag) return;
+    localStorage.setItem("devpath-last", tag);
+    const title =
+      "DevPath · " + ["English", "DSA", "Technical study", "Revision"][index];
+    const options = { tag, body: this.pending + " reviews due today" };
+    navigator.serviceWorker
+      ?.getRegistration()
+      .then((r) =>
+        r
+          ? r.showNotification(title, options)
+          : void new Notification(title, options),
+      )
+      .catch(() => this.reminderState.set("Notifications unavailable"));
   }
   backup(kind: string) {
     const d = this.data();
@@ -530,6 +771,38 @@ export class Academy extends Storage {
             "SUMMARY:Review day " + x.id,
             "END:VEVENT",
           ]),
+        ...this.days
+          .filter(
+            (d) =>
+              !this.read("done" + d.id) && this.scheduled(d.id) >= this.today,
+          )
+          .flatMap((d) => [
+            "BEGIN:VEVENT",
+            "UID:study" + d.id + "@devpath",
+            "DTSTAMP:" +
+              new Date().toISOString().replace(/[-:]/g, "").split(".")[0] +
+              "Z",
+            "DTSTART;VALUE=DATE:" + this.scheduled(d.id).replaceAll("-", ""),
+            "SUMMARY:DevPath " +
+              (d.id % 28 === 0
+                ? "mock interview"
+                : d.id % 7 === 0
+                  ? "assessment"
+                  : "study") +
+              " day " +
+              d.id,
+            "END:VEVENT",
+          ]),
+        ...this.flashcards.flatMap((c) => [
+          "BEGIN:VEVENT",
+          "UID:" + c.key + "@devpath",
+          "DTSTAMP:" +
+            new Date().toISOString().replace(/[-:]/g, "").split(".")[0] +
+            "Z",
+          "DTSTART;VALUE=DATE:" + c.due.replaceAll("-", ""),
+          "SUMMARY:" + c.kind + " review day " + c.day,
+          "END:VEVENT",
+        ]),
         "END:VCALENDAR",
       ].join("\r\n");
       ext = "ics";
@@ -539,7 +812,10 @@ export class Academy extends Storage {
       body =
         "key,value\r\n" +
         Object.entries(d)
-          .filter(([k]) => k.startsWith(kind))
+          .filter(
+            ([k]) =>
+              k.startsWith(kind) || k.toLowerCase().startsWith("try_" + kind),
+          )
           .map(
             ([k, v]) =>
               k +

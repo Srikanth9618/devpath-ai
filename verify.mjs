@@ -35,41 +35,47 @@ class Node {
 }
 let count = 0;
 for (const [i, name] of names.entries()) {
-  const { javascript, python, input, output } = solutions[name];
-  const tree = i >= 29 && i <= 37,
-    list = i >= 18 && i <= 22;
-  const args = structuredClone(input).map((a) => {
-    if (!(tree || list) || !Array.isArray(a)) return a;
-    let nodes = a.map((x) => new Node(x));
-    nodes.forEach((n, j) => {
-      if (tree) {
-        n.left = nodes[2 * j + 1] ?? null;
-        n.right = nodes[2 * j + 2] ?? null;
-      } else n.next = nodes[j + 1] ?? null;
+  const { javascript, python } = solutions[name];
+  const extra = read("dsa-walkthroughs.json")[name];
+  for (const [input, output] of [
+    [solutions[name].input, solutions[name].output],
+    extra.slice(2),
+  ]) {
+    const tree = i >= 29 && i <= 37,
+      list = i >= 18 && i <= 22;
+    const args = structuredClone(input).map((a) => {
+      if (!(tree || list) || !Array.isArray(a)) return a;
+      let nodes = a.map((x) => new Node(x));
+      nodes.forEach((n, j) => {
+        if (tree) {
+          n.left = nodes[2 * j + 1] ?? null;
+          n.right = nodes[2 * j + 2] ?? null;
+        } else n.next = nodes[j + 1] ?? null;
+      });
+      return nodes[0];
     });
-    return nodes[0];
-  });
-  let result = vm.runInNewContext(
-    javascript + ";solve(...args)",
-    { args, Node },
-    { timeout: 1000 },
-  );
-  if (result instanceof Node) {
-    let q = [result];
-    for (const x of q)
-      q.push(...(tree ? [x.left, x.right] : [x.next]).filter(Boolean));
-    result = q.map((x) => x.val);
+    let result = vm.runInNewContext(
+      javascript + ";solve(...args)",
+      { args, Node },
+      { timeout: 1000 },
+    );
+    if (result instanceof Node) {
+      let q = [result];
+      for (const x of q)
+        q.push(...(tree ? [x.left, x.right] : [x.next]).filter(Boolean));
+      result = q.map((x) => x.val);
+    }
+    assert.deepEqual(JSON.parse(JSON.stringify(result)), output, name + " JS");
+    py.globals.set("raw", JSON.stringify(input));
+    py.globals.set("tree", tree);
+    py.globals.set("wrap", tree || list);
+    let second = py.runPython(
+      python +
+        "\nargs=json.loads(raw)\nif wrap: args=[make(a,tree) for a in args]\njson.dumps(unpack(solve(*args),tree))",
+    );
+    assert.deepEqual(JSON.parse(second), output, name + " Python");
+    count += 2;
   }
-  assert.deepEqual(JSON.parse(JSON.stringify(result)), output, name + " JS");
-  py.globals.set("raw", JSON.stringify(input));
-  py.globals.set("tree", tree);
-  py.globals.set("wrap", tree || list);
-  let second = py.runPython(
-    python +
-      "\nargs=json.loads(raw)\nif wrap: args=[make(a,tree) for a in args]\njson.dumps(unpack(solve(*args),tree))",
-  );
-  assert.deepEqual(JSON.parse(second), output, name + " Python");
-  count += 2;
 }
 console.log(count, "DSA fixture checks passed");
 
@@ -92,3 +98,29 @@ for (let i = 1; i < dayOne.length; i++) {
   assert.equal(output, expected[i - 1]);
 }
 console.log("9 Day 1 Python snippets passed");
+
+const daily = [...read("examples-0.json"), ...read("examples-60.json")];
+const { PGlite } = await import("@electric-sql/pglite");
+const database = new PGlite();
+for (const [i, d] of daily.entries()) {
+  let got;
+  if (d.lang === "Python") {
+    py.globals.set("snippet", d.code);
+    got = py.runPython(
+      "import io,contextlib\nbuf=io.StringIO()\nwith contextlib.redirect_stdout(buf): exec(snippet,{})\nbuf.getvalue().strip()",
+    );
+  } else if (d.lang === "SQL") {
+    got = JSON.stringify((await database.query(d.code)).rows);
+  } else {
+    const logs = [];
+    await vm.runInNewContext(
+      d.code,
+      { console: { log: (...a) => logs.push(a.join(" ")) } },
+      { timeout: 1000 },
+    );
+    got = logs.join("\n");
+  }
+  assert.equal(got, d.output, "Day " + (i + 1));
+}
+await database.close();
+console.log(daily.length, "daily example outputs verified");

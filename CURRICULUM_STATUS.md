@@ -2,123 +2,123 @@
 
 Day | Content | Concepts | Quick notes | Resources | Interview | DSA | English | Exercise | Technical review | Code validated | Issues
 ---|---|---|---|---|---|---|---|---|---|---|---
-1 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-2 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-3 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-4 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-5 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-6 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-7 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-8 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-9 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-10 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-11 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-12 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-13 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-14 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-15 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-16 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-17 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-18 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-19 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-20 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-21 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-22 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-23 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-24 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-25 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-26 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-27 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-28 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-29 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-30 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-31 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-32 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-33 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-34 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-35 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-36 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-37 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-38 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-39 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-40 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-41 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-42 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-43 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-44 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-45 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-46 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-47 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-48 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-49 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-50 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-51 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-52 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-53 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-54 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-55 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-56 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-57 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-58 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-59 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-60 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-61 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-62 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-63 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-64 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-65 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-66 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-67 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-68 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-69 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-70 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-71 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-72 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-73 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-74 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-75 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-76 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-77 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-78 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-79 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-80 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-81 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-82 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-83 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-84 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-85 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-86 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-87 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-88 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-89 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-90 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-91 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-92 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-93 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-94 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-95 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-96 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-97 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-98 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-99 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-100 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-101 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-102 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-103 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-104 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-105 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-106 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-107 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-108 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-109 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-110 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-111 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-112 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-113 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-114 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-115 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-116 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-117 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-118 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-119 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
-120 | Draft | Partial | Draft | Day link | Draft | Fixture tested | Draft | Draft | Pending | DSA fixture only | Needs concept depth and review
+1 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+2 | Draft | Note and scenario | Draft | Daily + 9 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+3 | Draft | Note and scenario | Draft | Daily + 9 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+4 | Draft | Note and scenario | Draft | Daily + 9 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+5 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+6 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+7 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+8 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+9 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+10 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+11 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+12 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+13 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+14 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+15 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+16 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+17 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+18 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+19 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+20 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+21 | Draft | Note and scenario | Draft | Daily + 4 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+22 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+23 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+24 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+25 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+26 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+27 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+28 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+29 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+30 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+31 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+32 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+33 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+34 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+35 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+36 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+37 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+38 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+39 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+40 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+41 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+42 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+43 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+44 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+45 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+46 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+47 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+48 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+49 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+50 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+51 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+52 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+53 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+54 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+55 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+56 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+57 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+58 | Draft | Note and scenario | Draft | Daily + 8 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+59 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+60 | Draft | Note and scenario | Draft | Daily + 8 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+61 | Draft | Note and scenario | Draft | Daily + 8 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+62 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+63 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+64 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+65 | Draft | Note and scenario | Draft | Daily + 6 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+66 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+67 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+68 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+69 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+70 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+71 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+72 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+73 | Draft | Note and scenario | Draft | Daily + 7 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+74 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+75 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+76 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+77 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+78 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+79 | Draft | Note and scenario | Draft | Daily + 3 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+80 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+81 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+82 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+83 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+84 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+85 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+86 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+87 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+88 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+89 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+90 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+91 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+92 | Draft | Note and scenario | Draft | Daily + 5 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+93 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+94 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+95 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+96 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+97 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+98 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+99 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+100 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+101 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+102 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+103 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+104 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+105 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+106 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+107 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+108 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+109 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+110 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+111 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+112 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+113 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+114 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+115 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+116 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+117 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+118 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+119 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding
+120 | Draft | Note and scenario | Draft | Daily + 0 topic links | Draft | Fixture tested | Draft | Draft | Pending | Daily and DSA fixtures | Independent technical review and topic-specific resources outstanding

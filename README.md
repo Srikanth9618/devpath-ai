@@ -32,8 +32,10 @@ The development server normally uses http://localhost:4200/ and has a different 
 1. Open Today, choose a concept, study its note, then close the explanation and attempt the exercise independently.
 2. Save your understanding in Personal notes. Use Save version for a checkpoint. The Markdown preview removes raw HTML, external images and clickable links. Markdown formatting does not execute scripts.
 3. Use DSA and Interviews to practice before revealing answers. English uses a speaking prompt and written reflection. Use your device recorder for recording. Lab includes machine coding, validation and system design assignments. Code is for reading and independent practice. The client does not execute learner code.
-4. Mark a day complete to schedule recall. Revision ratings move through 1, 3, 7, 14 and 30 days. Completion and practice are self-reported. The study streak counts consecutive dates with logged sessions ending today.
+4. Mark a day complete to schedule recall. Concept, DSA and interview practice also have their own review cards. Revision ratings move through 1, 3, 7, 14 and 30 days. Completion and practice are self-reported. The study streak counts consecutive dates with logged sessions ending today.
 5. Projects tracks the separate CodeTrust AI portfolio. Use public or synthetic data and enter only measured results. Career tracks Hyderabad applications, follow-ups and annual versus one-time pay. Employer links do not indicate openings.
+
+Use Analytics to compare weekly and 28-day summaries and review evidence for each skill. Recovery previews a shifted plan before applying it. Browser reminders require permission and an open app. Export ICS for calendar reminders outside the app.
 
 ## Architecture and folders
 
@@ -48,7 +50,7 @@ See [architecture](ARCHITECTURE.md) for data flow and future service boundaries.
 
 Keep day and topic order stable because persisted note keys include both day and zero-based topic position. To revise an existing concept, preserve its title in outline.json and update its entry in concepts.json. To add a concept append the title, add its unique note and adjust the explicit concept count in generate.mjs after reviewing the change. For Day 1 also extend dayOne and expected outputs in verify.mjs. Never reorder existing topics without a key migration.
 
-Keep one line per day in lessons.txt with fields separated by a vertical bar. Match problem titles exactly across both DSA files. Run generation, the example verifier and the browser suite after changes. Update CONTENT_REVIEW.md separately for technical review. Generated fields alone cannot establish accuracy.
+In cases-*.txt keep each day number followed by one question~answer pair per topic, separated by vertical bars. Maintain daily examples in examples-*.json, topic URLs in topic-links.json and additional DSA fixtures in dsa-walkthroughs.json. Keep one line per day in lessons.txt with fields separated by a vertical bar. Match problem titles exactly across both DSA files. Run generation, the example verifier and the browser suite after changes. Update CONTENT_REVIEW.md separately for technical review. Generated fields alone cannot establish accuracy.
 
 ## Quality checks
 
@@ -63,7 +65,7 @@ npm.cmd run build -- --base-href ./
 npm.cmd run e2e
 ```
 
-On Windows the tests use installed Edge. On Linux run npx playwright install --with-deps chromium first. verify.mjs runs repository-owned examples with Node and Pyodide. It must never consume untrusted backups. links.mjs needs network access and records HTTP results in links.json. See TEST_REPORT.md for executed results.
+On Windows the tests use installed Edge. On Linux run npx playwright install --with-deps chromium first. verify.mjs runs repository-owned examples with Node, Pyodide and PGlite. It must never consume untrusted backups. links.mjs needs network access and records HTTP results in links.json. See TEST_REPORT.md for executed results.
 
 ## Accounts, deployment and configuration
 
@@ -73,6 +75,6 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for SQL, email redirects, Pages and manual ve
 
 Guest records are local to one origin and browser profile. Private browsing, storage eviction or clearing browser data can remove them. Export all data from Settings to a private location before changing origins, profiles or devices. JSON version 1 is the restorable format. Markdown, CSV and ICS are supplementary exports. Merge preserves divergent main notes. Replace downloads a safety copy and requests confirmation. Imports currently accept files up to 10 MB. Check that the browser allowed the download. Local data and exports are unencrypted.
 
-If data appears missing check the address, profile and account first. If an update is stale, close other tabs and reload after the service worker installs. Export before removing site storage. For sync errors check connectivity, project URL, redirects and migration, then use Sync now. Avoid simultaneous editing in multiple tabs. Keep a private offline copy before testing account deletion.
+If data appears missing check the address, profile and account first. If an update is stale, close other tabs and reload after the service worker installs. Export before removing site storage. For sync errors check connectivity, project URL, redirects and both migrations, then use Sync now. Avoid simultaneous editing in multiple tabs. Keep a private offline copy before testing account deletion.
 
 For a future FastAPI service place an authenticated adapter behind a separate interface for evaluation or tutoring. Keep provider keys server-side, make upload opt-in and retain the offline guest path.

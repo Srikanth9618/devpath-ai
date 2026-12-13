@@ -1,0 +1,830 @@
+{
+  "Two Sum": [
+    "Try all index pairs. Can a complement have appeared earlier?",
+    "At index 0 the map is empty. Store 3 at 0. The next 3 needs 3, so return indices 0 and 1. Looking up after insertion risks reusing one index.",
+    [
+      [
+        -1,
+        0,
+        4
+      ],
+      3
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "Contains Duplicate": [
+    "Compare each pair. What information about the prefix matters?",
+    "Insert 1 then 2. The final 1 already exists, so stop. Equal adjacent values are not the only duplicates.",
+    [
+      [
+        0
+      ]
+    ],
+    false
+  ],
+  "Valid Anagram": [
+    "Sort both words. Can counts avoid sorting?",
+    "Add one for a, b and c. Subtract for c, b and a. All balances reach zero. Test different lengths even with the same distinct letters.",
+    [
+      "ab",
+      "aa"
+    ],
+    false
+  ],
+  "Best Time to Buy and Sell Stock": [
+    "Try every buy and later sale. Which prior price matters most?",
+    "The running minimum falls from 7 to 1. Selling at 5 yields 4 and at 3 yields 2. Retain 4. On falling prices keep zero.",
+    [
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    0
+  ],
+  "Valid Palindrome": [
+    "Build a cleaned copy and reverse it. Can you compare in place?",
+    "Compare A with a after folding case. Skip both commas. The pointers meet at b. Guard against punctuation-only strings.",
+    [
+      "!?."
+    ],
+    true
+  ],
+  "Majority Element": [
+    "Count every distinct value. What survives canceling unlike pairs?",
+    "Set candidate 1 with count one. The first 2 cancels it. The last 2 becomes candidate. Without a guaranteed majority, verify its frequency.",
+    [
+      [
+        7
+      ]
+    ],
+    7
+  ],
+  "Move Zeroes": [
+    "Allocate a second array. Can a write pointer lag behind a read pointer?",
+    "Read 2 into slot zero and 1 into slot one. Fill slots two and three with zeros. Swapping from the back can reverse nonzero order.",
+    [
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "Merge Sorted Array": [
+    "Concatenate and sort. Which end has free space?",
+    "Compare 3 with 2 and write 3 into the spare last slot. Write 2 before it. The initial 1 stays. Ignore padded zeros when comparing.",
+    [
+      [
+        0
+      ],
+      0,
+      [
+        1
+      ]
+    ],
+    [
+      1
+    ]
+  ],
+  "Remove Duplicates from Sorted Array": [
+    "Build a separate unique array. How does sorted order help?",
+    "Write 1, skip its duplicate and write 2 at index one. Return length two. Values beyond the prefix do not matter.",
+    [
+      []
+    ],
+    0
+  ],
+  "Intersection of Two Arrays": [
+    "Compare all pairs. How can a match be consumed exactly once?",
+    "The lookup set contains 1 and 2. Match the first 2 and remove it. The second 2 produces no output. Check an empty intersection.",
+    [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    []
+  ],
+  "Group Anagrams": [
+    "Compare each pair of words. What canonical signature do anagrams share?",
+    "eat and tea both sort to aet. bat sorts to abt. Emit the two groups. Compare grouped results without assuming group order.",
+    [
+      [
+        "",
+        ""
+      ]
+    ],
+    [
+      [
+        "",
+        ""
+      ]
+    ]
+  ],
+  "Product of Array Except Self": [
+    "Multiply every other element per index. Can products be reused without division?",
+    "Left products are 1,2,0. Right products are 0,3,1. Pairwise multiplication yields 0,6,0. Test two zeros separately.",
+    [
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "Binary Search": [
+    "Scan from left. Which half cannot contain the target?",
+    "Middle index zero contains 1, below 3. Move left to one and find 3. Exclude a rejected midpoint so the loop makes progress.",
+    [
+      [
+        2
+      ],
+      1
+    ],
+    -1
+  ],
+  "Search Insert Position": [
+    "Scan for the first qualifying value. Can the answer equal the array length?",
+    "Start with [0,2). Index one qualifies at 3, so move right to one. Index zero is too small. Both bounds now equal one.",
+    [
+      [
+        1,
+        2
+      ],
+      3
+    ],
+    2
+  ],
+  "First Bad Version": [
+    "Call the predicate on every release. What is the earliest possible bad candidate?",
+    "Midpoint 3 fails, so retain 3 as the upper bound. Release 2 works, making 3 the first failure. Test a bad first release.",
+    [
+      1,
+      1
+    ],
+    1
+  ],
+  "Valid Parentheses": [
+    "Repeatedly remove matching adjacent pairs. What must close next?",
+    "Opening round then square brackets leave a square closer on top. A round closer violates nesting. Counting openings alone misses this.",
+    [
+      "{[()]}"
+    ],
+    true
+  ],
+  "Min Stack": [
+    "Scan on every minimum request. What minimum should survive a pop?",
+    "Push (2,2) and (1,1). Pop the latter and read minimum 2. Test duplicate minima before relying on a single minimum variable.",
+    [
+      [
+        2,
+        2,
+        "pop",
+        "min",
+        "top"
+      ]
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "Daily Temperatures": [
+    "Scan ahead for each index. Which prior days are still waiting?",
+    "Equal 70s remain on the stack. At 72 pop indices one and zero with waits one and two. The last day has no warmer successor.",
+    [
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "Reverse Linked List": [
+    "Copy values into a new list. Can each link be reversed after saving its successor?",
+    "Save 2 before redirecting 1 to null. Redirect 2 to 1 then 3 to 2. The final previous node is 3. Test one node.",
+    [
+      [
+        8
+      ]
+    ],
+    [
+      8
+    ]
+  ],
+  "Merge Two Sorted Lists": [
+    "Copy values and sort. Which head should become the next result node?",
+    "Append 1, then 2 and 3 while 4 waits. Splice in 4 after the second list empties. A dummy head handles an empty input.",
+    [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "Linked List Cycle": [
+    "Store every node identity. Can pointers with different speeds meet?",
+    "On the first move slow reaches 2 and fast reaches 3. No next node remains, so no cycle. Test a self-link with a node fixture.",
+    [
+      [
+        1
+      ]
+    ],
+    false
+  ],
+  "Middle of the Linked List": [
+    "Count nodes then traverse again. How far has slow moved when fast stops?",
+    "After one step slow is 2 and fast is 3. After two slow is 3 and fast is null. Return the suffix starting at 3.",
+    [
+      [
+        1
+      ]
+    ],
+    [
+      1
+    ]
+  ],
+  "Remove Nth Node From End of List": [
+    "Compute length first. How can you preserve a gap of n nodes?",
+    "From the dummy, advance fast three times to node 3. Slow remains on the dummy. Bypass its next node to remove the head.",
+    [
+      [
+        1
+      ],
+      1
+    ],
+    null
+  ],
+  "Maximum Subarray": [
+    "Enumerate all contiguous ranges. Can extending a negative sum hurt?",
+    "Start at -3. Extending gives -4 while restarting gives -1. Choose -1. Initializing the best to zero would allow a forbidden empty segment.",
+    [
+      [
+        1,
+        -1,
+        3
+      ]
+    ],
+    3
+  ],
+  "Maximum Average Subarray I": [
+    "Sum each complete window. What changes when the window slides?",
+    "First sum is 4. Remove 1 and add 2 to get 5. Divide the best sum by 2 for 2.5. Test an all-negative window.",
+    [
+      [
+        -2,
+        -1
+      ],
+      1
+    ],
+    -1
+  ],
+  "Longest Substring Without Repeating Characters": [
+    "Generate all substrings and reject repeats. Where can the next valid window start?",
+    "ab reaches length two. The second b moves left to index two. The final a was last seen before that boundary, so keep left at two.",
+    [
+      ""
+    ],
+    0
+  ],
+  "Minimum Size Subarray Sum": [
+    "Enumerate all subarrays. Why do positive values allow shrinking?",
+    "2 and 3 meet five. Remove 2 to fall below target. Adding 1 then 2 reaches six in length three. The best remains two.",
+    [
+      [
+        1
+      ],
+      2
+    ],
+    0
+  ],
+  "Permutation in String": [
+    "Generate pattern permutations. What count signature must a matching window have?",
+    "Check ei, id and db. The final ba contains the same counts as ab. Repeated letters require frequencies, not merely membership.",
+    [
+      "aa",
+      "ab"
+    ],
+    false
+  ],
+  "Flood Fill": [
+    "Track visited positions separately. Can recoloring itself mark progress?",
+    "Color the top-left 1, reach its right neighbor then the lower-right 1. Leave the zero unchanged. Exit immediately if replacement equals original.",
+    [
+      [
+        [
+          1
+        ]
+      ],
+      0,
+      0,
+      1
+    ],
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "Maximum Depth of Binary Tree": [
+    "Enumerate all root-to-leaf paths. What summary does each child return?",
+    "Each leaf returns one. Root 2 adds one to the larger child result for depth two. Null contributes zero.",
+    [
+      [
+        5
+      ]
+    ],
+    1
+  ],
+  "Invert Binary Tree": [
+    "Allocate a mirrored copy. Can you exchange child references in place?",
+    "At root 2 exchange leaves 1 and 3. Their empty child pairs need no further changes. Inverting twice should restore the original shape.",
+    [
+      [
+        1
+      ]
+    ],
+    [
+      1
+    ]
+  ],
+  "Same Tree": [
+    "Serialize with null markers. Can two node pairs be compared directly?",
+    "Both roots equal 1 and both left children equal 2. Corresponding missing children agree. A right child in only one tree would fail.",
+    [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    false
+  ],
+  "Diameter of Binary Tree": [
+    "Recompute heights at each node. Can a single traversal supply height and diameter?",
+    "Each leaf has height one. At root 2 the two heights sum to two edges. A longer path may lie entirely below the root.",
+    [
+      [
+        9
+      ]
+    ],
+    0
+  ],
+  "Binary Tree Level Order Traversal": [
+    "Repeatedly search for each depth. What defines one BFS layer?",
+    "The first frontier contains root 2. Its children form the next frontier 1,3. No children remain. Preserve left-before-right order.",
+    [
+      [
+        1
+      ]
+    ],
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "Validate Binary Search Tree": [
+    "Build the entire inorder sequence. Which ancestor bounds constrain a child?",
+    "Root 2 requires a left descendant below 2. Its left child 3 immediately fails. Test a deeper violation that still satisfies its parent.",
+    [
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    true
+  ],
+  "Search in a Binary Search Tree": [
+    "Traverse all nodes. Which child can contain a smaller key?",
+    "At 2 the target 1 is smaller. Descend left to 1 and return that subtree. A missing key eventually reaches null.",
+    [
+      [
+        2,
+        1,
+        3
+      ],
+      9
+    ],
+    null
+  ],
+  "Kth Smallest Element in a BST": [
+    "Collect and sort all keys. When is the kth result known?",
+    "Push root 2 and left child 1. Pop 1 as visit one, then 2 as visit two. Stop before visiting 3. Require valid k.",
+    [
+      [
+        2,
+        1,
+        3
+      ],
+      3
+    ],
+    3
+  ],
+  "Lowest Common Ancestor of a BST": [
+    "Build two paths to the root. When do target directions diverge?",
+    "The targets 1 and 3 lie on opposite sides of 2. Return the subtree rooted at 2 immediately. Equality with one target also ends descent.",
+    [
+      [
+        2,
+        1,
+        3
+      ],
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      3
+    ]
+  ],
+  "Kth Largest Element in an Array": [
+    "Sort everything. Which k values need to stay in memory?",
+    "After seeing 2,3 the heap threshold is 2. The next 3 replaces it, leaving 3,3. The second largest is 3 because duplicates count.",
+    [
+      [
+        4,
+        1,
+        2
+      ],
+      1
+    ],
+    4
+  ],
+  "Top K Frequent Elements": [
+    "Sort keys by frequency. How many different frequency buckets can exist?",
+    "Value 1 belongs in bucket two and 2 belongs in bucket one. From the highest bucket take 1 and stop at k. Ties may permit multiple answers.",
+    [
+      [
+        3,
+        3
+      ],
+      1
+    ],
+    [
+      3
+    ]
+  ],
+  "Number of Islands": [
+    "Launch a separate reachability search for each land cell. Can a completed component be skipped?",
+    "Starting at the upper-left visits all three land cells. Mark them consumed and skip subsequent starts. Only one island exists.",
+    [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    2
+  ],
+  "Max Area of Island": [
+    "List each connected component. Can its size be counted during traversal?",
+    "Count the top-left, top-right and lower-right cells once each. The lower-left zero adds nothing. The best area is three.",
+    [
+      [
+        [
+          0
+        ]
+      ]
+    ],
+    0
+  ],
+  "Find if Path Exists in Graph": [
+    "Enumerate possible paths. Which vertices need visiting only once?",
+    "Source 0 discovers 1. Vertex 1 points back to visited 0. The frontier empties without finding 2, so no path exists.",
+    [
+      1,
+      [],
+      0,
+      0
+    ],
+    true
+  ],
+  "Rotting Oranges": [
+    "Rescan the grid per minute. Can all initially rotten cells share one frontier?",
+    "At minute one the two neighbors of the initial rotten cell change. At minute two the remaining corner changes. Count it only once.",
+    [
+      [
+        [
+          1
+        ]
+      ]
+    ],
+    -1
+  ],
+  "Course Schedule": [
+    "Try all course orderings. Which courses need no remaining prerequisite?",
+    "The two opposite requirements give both vertices indegree one. The initial queue is empty, so neither can finish. Test disconnected acyclic components.",
+    [
+      1,
+      []
+    ],
+    true
+  ],
+  "Subsets": [
+    "Enumerate binary masks. How does each item create two branches?",
+    "Record the empty path. Include 1 and record its copy. Undo the choice. Storing the mutable path itself would corrupt earlier answers.",
+    [
+      []
+    ],
+    [
+      []
+    ]
+  ],
+  "Subsets II": [
+    "Generate all subsets and deduplicate afterward. Which sibling choices repeat work?",
+    "Record empty, select the first 1, then the second to obtain two copies. Skip the second 1 only at the original depth. The double remains valid.",
+    [
+      []
+    ],
+    [
+      []
+    ]
+  ],
+  "Permutations": [
+    "Generate all length-n products then filter. Can each index be chosen exactly once?",
+    "Fix 1 first to obtain 1,2. Undo the choice and fix 2 first to obtain 2,1. Forgetting to restore the swap corrupts sibling branches.",
+    [
+      [
+        1
+      ]
+    ],
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "Combination Sum": [
+    "Enumerate ordered sequences. How do you prevent reordering the same combination?",
+    "Reuse 2 three times to reach six. The branch 2,3 leaves one and fails. Starting at 3 allows 3,3. Never return to an earlier candidate.",
+    [
+      [
+        3
+      ],
+      2
+    ],
+    []
+  ],
+  "Letter Combinations of a Phone Number": [
+    "Build every mixed-radix choice explicitly. How many branches belong to digit 2?",
+    "The initial empty prefix extends to a, b and c. One digit means all three are complete. Empty input should return no strings.",
+    [
+      ""
+    ],
+    []
+  ],
+  "Climbing Stairs": [
+    "Recursively try both final jumps. Which two prior counts are reused?",
+    "There is one route to step one and two to step two. Step three has three. Exponential recursion repeats the same subgoals.",
+    [
+      1
+    ],
+    1
+  ],
+  "Min Cost Climbing Stairs": [
+    "Try every payment path. Which two prior steps can reach each position?",
+    "Start at cost zero on positions zero or one. Reaching two costs 10. Reaching three costs min(15,10+20), so choose 15.",
+    [
+      [
+        0,
+        0
+      ]
+    ],
+    0
+  ],
+  "House Robber": [
+    "Enumerate nonadjacent subsets. Can you retain only two prefix values?",
+    "At 2 the best is two. At 1 it stays two. At 4 choose the earlier 2 plus 4 for six. Test a single house.",
+    [
+      [
+        1
+      ]
+    ],
+    1
+  ],
+  "House Robber II": [
+    "Try all valid circular subsets. Can the first and last both be selected?",
+    "Excluding the last gives best three from 2,3. Excluding the first gives three from 3,2. A linear pass over all three would wrongly allow four.",
+    [
+      [
+        8
+      ]
+    ],
+    8
+  ],
+  "Coin Change": [
+    "Try every coin sequence. Which smaller amount would the last coin leave?",
+    "Only amount zero initially needs zero coins. With coin 2, amount two becomes reachable in one step, but three would need unreachable one. Return -1.",
+    [
+      [
+        1
+      ],
+      0
+    ],
+    0
+  ],
+  "Merge Intervals": [
+    "Compare every pair until stable. Which sorted interval can still overlap?",
+    "Start with [1,3]. The next begins at 3, so extend the end to 5. Closed boundaries touch here. Never shrink a containing interval.",
+    [
+      [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    [
+      [
+        1,
+        5
+      ]
+    ]
+  ],
+  "Insert Interval": [
+    "Append and sort again. Can the three sorted regions be processed once?",
+    "The new [2,4] touches [1,2] and expands to [1,4]. It then touches [4,5], giving [1,5]. Preserve disjoint intervals unchanged.",
+    [
+      [],
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      [
+        2,
+        4
+      ]
+    ]
+  ],
+  "Non-overlapping Intervals": [
+    "Try every set of removals. Which retained interval leaves the most room?",
+    "Keep [1,3] because it ends first. [2,4] starts before 3 and must be removed. A start exactly at 3 would be allowed.",
+    [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    0
+  ],
+  "Jump Game": [
+    "Search all reachable paths. What single frontier summarizes progress?",
+    "The first jump reaches index one. Its zero cannot extend reach. Index two lies beyond the frontier and is unreachable.",
+    [
+      [
+        0
+      ]
+    ],
+    true
+  ],
+  "Gas Station": [
+    "Try every station as a starting point. Which prefix can be discarded?",
+    "Station zero loses one unit and cannot start a tour. Start at one with surplus two and cover the earlier deficit. Total fuel remains nonnegative.",
+    [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    -1
+  ],
+  "Two Sum II": [
+    "Test every ordered pair. Which end can be removed when the sum is too small?",
+    "The endpoint values 2 and 7 sum to 9 immediately. Return positions 1 and 2 because this variant uses one-based output.",
+    [
+      [
+        -3,
+        1,
+        3
+      ],
+      0
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "3Sum": [
+    "Try every triple. After fixing one number what sorted problem remains?",
+    "Fix -1 and pair 0 with the last 1. Skip equivalent duplicates so the triple appears only once. Test four zeros.",
+    [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "Container With Most Water": [
+    "Test every pair of walls. Which wall limits the current height?",
+    "The outside walls hold width two times height one. Moving inward reduces width to one without increasing both heights. Best area stays two.",
+    [
+      [
+        1,
+        1
+      ]
+    ],
+    1
+  ],
+  "Find Minimum in Rotated Sorted Array": [
+    "Scan every value. Which relation to the rightmost value reveals the rotation?",
+    "The middle value 1 is below 2 so keep it as a candidate. Compare 3 with 1 and move left past 3. The minimum is 1.",
+    [
+      [
+        7
+      ]
+    ],
+    7
+  ],
+  "Search in Rotated Sorted Array": [
+    "Linear scan works but ignores sorted regions. Which half is ordered?",
+    "Middle index one holds 5. The ordered left range 4 to 5 excludes 1, so search right. Index two contains 1. Duplicates need different logic.",
+    [
+      [
+        2
+      ],
+      3
+    ],
+    -1
+  ],
+  "LRU Cache": [
+    "Store ages and scan for the oldest key. How can order reflect reads as well as writes?",
+    "After A,B the oldest is A. Reading A makes B oldest. Adding C evicts B, so the reads return 1 then -1. Updating an existing key must refresh recency.",
+    [
+      1,
+      [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          2
+        ],
+        [
+          "A"
+        ]
+      ]
+    ],
+    [
+      2
+    ]
+  ]
+}
