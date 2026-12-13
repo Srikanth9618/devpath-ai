@@ -23,3 +23,15 @@ it("preserves independent work and both competing notes", () => {
     combine(undefined, { start: "2026-10-03" }, { start: "2026-01-01" }).start,
   ).toBe("2026-01-01");
 });
+
+import { accessIssue } from "./github";
+it("distinguishes credentials, repository access, upload permission and throttling", () => {
+  expect(accessIssue(401, "", false, false)).toContain("rejected");
+  expect(accessIssue(404, "", false, false)).toContain(
+    "Only select repositories",
+  );
+  expect(accessIssue(403, "/contents/learning.json", true, false)).toContain(
+    "Upload (403)",
+  );
+  expect(accessIssue(403, "", false, true)).toContain("rate limit");
+});

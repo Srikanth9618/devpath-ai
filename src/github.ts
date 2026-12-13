@@ -38,6 +38,29 @@ export function combine(base: Data | undefined, local: Data, remote: Data) {
   if (!base && remote["start"]) result["start"] = remote["start"];
   return result;
 }
+export function accessIssue(
+  status: number,
+  path: string,
+  writing: boolean,
+  limited: boolean,
+) {
+  const step = writing
+    ? "Upload"
+    : path
+      ? "Read learning.json"
+      : "Repository access";
+  const reason =
+    limited || status === 429
+      ? "GitHub rate limit reached. Wait before reconnecting."
+      : status === 401
+        ? "GitHub rejected the token. Copy the complete, unexpired fine-grained token or create a new one."
+        : !path
+          ? "Check that the token owner is Srikanth9618 and Only select repositories includes devpath-data."
+          : status === 404
+            ? "Check access to devpath-data and confirm learning.json exists on the default branch."
+            : "Open the token settings and check Repository permissions → Contents → Read and write for devpath-data. Save changes and reconnect.";
+  return step + " (" + status + ") · " + reason;
+}
 export class GitHubSync {
   #token = "";
   connected = signal(false);
@@ -114,10 +137,17 @@ export class GitHubSync {
         referrerPolicy: "no-referrer",
         signal: controller.signal,
       });
-      if ([401, 403, 404].includes(response.status)) {
+      if ([401, 403, 404, 429].includes(response.status)) {
+        const limited =
+          response.headers.get("x-ratelimit-remaining") === "0" ||
+          response.headers.has("retry-after") ||
+          (response.status === 403 &&
+            /rate limit/i.test(
+              (await response.json().catch(() => null))?.message || "",
+            ));
         this.stop();
         throw new SyncError(
-          "Check token expiry, repository access, Contents read and write permission or API limits. Reconnect to retry.",
+          accessIssue(response.status, path, !!body, limited),
         );
       }
       check(
