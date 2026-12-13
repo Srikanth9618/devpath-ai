@@ -10,6 +10,7 @@ test("career stage and milestone persist", async ({ page: p }) => {
   await p.locator("summary").first().click();
   await p.getByLabel("Measured results").first().fill("one fixture");
   await p.getByText("Toggle complete").first().click();
+  await expect(p.locator("summary").first()).toContainText("✓");
   await expect(p.locator(".save")).toHaveText("Saved locally");
   await p.reload();
   await expect(p.locator("summary").first()).toContainText("✓");
