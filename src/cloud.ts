@@ -1,9 +1,11 @@
+import { GitHubSync } from "./github";
 import { delta, reconcile } from "./reconcile";
 import { get, set, update } from "idb-keyval";
 import { signal } from "@angular/core";
 import { date, Data, valid, merge } from "./model";
 import type { SupabaseClient } from "@supabase/supabase-js";
 export class Storage {
+  github = new GitHubSync(this);
   data = signal<Data>({});
   status = signal("Opening storage…");
   ready = signal(false);
@@ -17,6 +19,7 @@ export class Storage {
   channel?: BroadcastChannel;
   closed = false;
   close() {
+    this.github.stop();
     this.channel?.close();
     clearTimeout(this.timer);
     this.closed = true;
@@ -75,6 +78,8 @@ export class Storage {
           this.dirty = latest.dirty;
         };
       }
+      if (this.owner === "guest" && local?.gitTime)
+        this.github.last.set(new Date(local.gitTime).toLocaleString());
       this.ready.set(true);
       this.status.set("Local storage ready");
       if (this.owner !== "guest") await this.sync();
@@ -122,6 +127,7 @@ export class Storage {
               this.dirty = true;
           }
           return {
+            ...prior,
             data: merged,
             base: this.base,
             version: this.version,
@@ -129,6 +135,7 @@ export class Storage {
           };
         });
         this.local = merged;
+        if (change) this.github.changed();
         if (ticket !== this.serial) return;
         this.data.set(merged);
         this.channel?.postMessage("updated");

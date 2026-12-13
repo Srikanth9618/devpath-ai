@@ -365,7 +365,10 @@ export class Academy extends Storage {
       this.notify();
       if (navigator.onLine !== this.online()) {
         this.online.set(navigator.onLine);
-        if (navigator.onLine) this.sync();
+        if (navigator.onLine) {
+          this.sync();
+          void this.github.sync();
+        }
       }
     }, 1000);
     inject(DestroyRef).onDestroy(() => {

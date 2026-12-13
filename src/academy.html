@@ -1161,12 +1161,79 @@
               }
             </article>
             <article>
+              @if (owner === "guest") {
+                <h2>Private GitHub sync</h2>
+                <p>
+                  Use only on your own device. All guest records including
+                  notes, career and pay history sync to
+                  <a
+                    href="https://github.com/Srikanth9618/devpath-data"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Srikanth9618/devpath-data</a
+                  >. Earlier copies remain in Git history.
+                </p>
+                <p role="status">
+                  <b>{{ github.message() }}</b>
+                </p>
+                @if (github.last()) {
+                  <p>Last sync on this device · {{ github.last() }}</p>
+                }
+                @if (!github.connected()) {
+                  <p>
+                    <a
+                      href="https://github.com/settings/personal-access-tokens/new"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Create a fine-grained token</a
+                    >. Select only devpath-data. Under Repository permissions
+                    set Contents to Read and write. Use a short expiry. Never
+                    share the token in chat.
+                  </p>
+                  <label
+                    >GitHub sync token<input
+                      #gitKey
+                      type="password"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="github_pat_…"
+                  /></label>
+                  <button
+                    class="primary"
+                    [disabled]="github.working()"
+                    (click)="github.connect(gitKey)"
+                  >
+                    Connect and sync
+                  </button>
+                  <p>
+                    The token stays in this tab’s memory. Reconnect after
+                    reloading. Export a JSON backup before first use.
+                  </p>
+                } @else {
+                  <p>
+                    Changes sync after 10 seconds of inactivity and every minute
+                    while visible. Wait for confirmation before closing.
+                    Simultaneous note edits are kept for review. Other competing
+                    changes favor this device.
+                  </p>
+                  <button
+                    class="primary"
+                    [disabled]="github.working()"
+                    (click)="github.sync()"
+                  >
+                    Sync now
+                  </button>
+                  <button (click)="github.stop()">Disconnect</button>
+                }
+                <p>
+                  Disconnecting keeps local data. To recover a prior version,
+                  download learning.json from the private repository history and
+                  import it above.
+                </p>
+              }
               <h2>Account</h2>
               @if (!cloud) {
-                <p>
-                  Guest mode · Set up Supabase in public/config.json to enable
-                  sign-in and sync.
-                </p>
+                <p>Guest mode · Optional Supabase login is not configured.</p>
               } @else {
                 @if (google && owner === "guest") {
                   <button (click)="signInGoogle()">Continue with Google</button>
