@@ -120,8 +120,14 @@
               <a class="btn primary" [href]="'#/Guided/' + current"
                 >Think like an engineer</a
               >
-            <nav aria-label="Daily missions" class="chips">
-<a [href]="'#/English/'+current">Speak with confidence</a><a [href]="'#/DSA/'+current">Train logical thinking</a><a [href]="'#/Guided/'+current+'/0/recall'">Make knowledge stick</a></nav></div>
+              <nav aria-label="Daily missions" class="chips">
+                <a [href]="'#/English/' + current">Speak with confidence</a
+                ><a [href]="'#/DSA/' + current">Train logical thinking</a
+                ><a [href]="'#/Guided/' + current + '/0/recall'"
+                  >Make knowledge stick</a
+                >
+              </nav>
+            </div>
             <a class="btn" href="#/Timer"
               ><i data-lucide="clock"></i
               >{{
@@ -327,6 +333,49 @@
                 ][stage]
               }}
             </h1>
+            <details>
+              <summary>Study reference</summary>
+              <div class="chips">
+                @for (
+                  level of [
+                    "Quick understanding",
+                    "Practical application",
+                    "Engineering deep dive",
+                  ];
+                  track level
+                ) {
+                  <button
+                    [attr.aria-pressed]="referenceLevel === $index"
+                    (click)="referenceLevel = $index"
+                  >
+                    {{ level }}
+                  </button>
+                }
+              </div>
+              @switch (referenceLevel) {
+                @case (0) {
+                  <p>{{ quick }}</p>
+                }
+                @case (1) {
+                  <p>{{ day.cases?.[sub]?.[0] }}</p>
+                  <p>{{ day.cases?.[sub]?.[1] }}</p>
+                }
+                @case (2) {
+                  <p>{{ day.question }}</p>
+                  <p>{{ day.answer }}</p>
+                }
+              }
+            </details>
+            @if (id <= 7) {
+              <details>
+                <summary>Apply this in Angular</summary>
+                <p>{{ frontendBridges[id - 1][0] }}</p>
+                <details>
+                  <summary>Compare engineering decisions</summary>
+                  {{ frontendBridges[id - 1][1] }}
+                </details>
+              </details>
+            }
             <nav class="chips" aria-label="Practice stages">
               @for (
                 label of ["Reason", "Build", "Validate", "Recall"];
@@ -400,8 +449,9 @@
             <p>{{ status() }}</p>
             <div class="chips">
               <button (click)="focusLearning = !focusLearning">
-                {{ focusLearning ? "Exit focus" : "Focus mode" }}</button
-              ><a [href]="'#/Concept/' + id + '/' + sub">Reference lesson</a
+                {{ focusLearning ? "Exit focus" : "Focus mode" }}</button><a
+                [href]="'#/Concept/' + id + '/' + sub"
+                >Reference lesson</a
               ><a [href]="'#/English/' + id">Practice speaking</a
               ><a [href]="'#/DSA/' + id">Practice DSA</a>
             </div>
@@ -563,10 +613,32 @@
             </button>
           </article>
           <article>
-            <details><summary>My memory card</summary>
-@for(label of ["Recall question","Answer in my own words","Example or counterexample","When I would apply this"];track label;let n=$index){
-<label>{{label}}<input [value]="read('memory'+id+'_'+sub+'_'+n)" (input)="put('memory'+id+'_'+sub+'_'+n,$any($event.target).value)"/></label>}
-</details><h2>Personal notes</h2>
+            <details>
+              <summary>My memory card</summary>
+              @for (
+                label of [
+                  "Recall question",
+                  "Answer in my own words",
+                  "Example or counterexample",
+                  "When I would apply this",
+                ];
+                track label;
+                let n = $index
+              ) {
+                <label
+                  >{{ label
+                  }}<input
+                    [value]="read('memory' + id + '_' + sub + '_' + n)"
+                    (input)="
+                      put(
+                        'memory' + id + '_' + sub + '_' + n,
+                        $any($event.target).value
+                      )
+                    "
+                /></label>
+              }
+            </details>
+            <h2>Personal notes</h2>
             <p>
               Private to this browser or your connected private account. Never
               published as a quick note.
@@ -779,6 +851,31 @@
                     day.review ? "Timed revision" : "Independent coding"
                   }}</small>
                   <h2>{{ day.dsa }}</h2>
+                  <details>
+                    <summary>Plan and test my solution</summary>
+                    @for (
+                      label of [
+                        "Restate the input and output",
+                        "Baseline algorithm and complexity",
+                        "Invariant for the optimized solution",
+                        "Boundary input and expected output",
+                      ];
+                      track label;
+                      let n = $index
+                    ) {
+                      <label
+                        >{{ label
+                        }}<input
+                          [value]="read('strategy' + id + '_' + n)"
+                          (input)="
+                            put(
+                              'strategy' + id + '_' + n,
+                              $any($event.target).value
+                            )
+                          "
+                      /></label>
+                    }
+                  </details>
                   @if (day.problem; as prob) {
                     <small
                       >{{ prob[0][0] === "E" ? "Easy" : "Medium" }} ·
@@ -840,8 +937,38 @@
                 }
                 @case ("English") {
                   <h2>Speak aloud</h2>
+                  <speaking-recorder />
                   <p>{{ day.english }}</p>
                   <h3>Speaking rehearsal</h3>
+                  <details>
+                    <summary>Prepare and repeat your answer</summary>
+                    @for (
+                      label of [
+                        "Opening statement for a teammate",
+                        "Evidence or example",
+                        "Trade-off and recommendation",
+                        "One change after listening to yourself",
+                      ];
+                      track label;
+                      let n = $index
+                    ) {
+                      <label
+                        >{{ label
+                        }}<input
+                          [value]="read('speech' + id + '_' + n)"
+                          (input)="
+                            put(
+                              'speech' + id + '_' + n,
+                              $any($event.target).value
+                            )
+                          "
+                      /></label>
+                    }
+                    <p>
+                      Deliver your answer once without reading, then repeat with
+                      the change you identified.
+                    </p>
+                  </details>
                   <p>
                     Explain this to a colleague in 90 seconds ·
                     {{ day.cases?.[0]?.[0] }}
@@ -873,12 +1000,29 @@
                   }
                 }
                 @case ("Lab") {
-@if(bugEdits[id];as fault){@if(day.example;as sample){
-<h2>Find the bug</h2><p>The expected output is <code>{{sample.output}}</code>. Trace the program and identify the first incorrect operation.</p>
-<pre>{{sample.code.replace(fault[0],fault[1])}}</pre>
-<label>Your diagnosis and regression test<input [value]="read('bug'+id)" (input)="put('bug'+id,$any($event.target).value)"/></label>
-@if(read('bug'+id).trim()){<details><summary>Compare diagnosis and repair</summary><p>{{fault[2]}}</p><pre>{{sample.code}}</pre></details>}
-}}
+                  @if (day.fault; as fault) {
+                    @if (day.example; as sample) {
+                      <h2>Find the bug</h2>
+                      <p>
+                        The expected output is <code>{{ sample.output }}</code>.
+                        Trace the program and identify the first incorrect
+                        operation.
+                      </p>
+                      <pre>{{ sample.code.replace(fault[0], fault[1]) }}</pre>
+                      <label
+                        >Your diagnosis and regression test<input
+                          [value]="read('bug' + id)"
+                          (input)="put('bug' + id, $any($event.target).value)"
+                      /></label>
+                      @if (read("bug" + id).trim()) {
+                        <details>
+                          <summary>Compare diagnosis and repair</summary>
+                          <p>{{ sample.explain }}</p>
+                          <pre>{{ sample.code }}</pre>
+                        </details>
+                      }
+                    }
+                  }
                   <details class="machine">
                     <summary>Machine coding · 45 minutes</summary>
                     @for (item of machines; track item; let j = $index) {
@@ -958,6 +1102,23 @@
                 }
                 @case ("Assessments") {
                   <h2>{{ day.exercise }}</h2>
+                  <details>
+                    <summary>Review my evidence for day {{ id }}</summary>
+                    @for (
+                      item of [
+                        ["Implementation and checks", "guided" + id + "_0_1"],
+                        ["Output prediction", "guided" + id + "_0_2"],
+                        ["Recall explanation", "guided" + id + "_0_3"],
+                        ["Bug diagnosis", "bug" + id],
+                        ["DSA boundary test", "strategy" + id + "_3"],
+                      ];
+                      track item[1]
+                    ) {
+                      <h3>{{ item[0] }}</h3>
+                      <p>{{ read(item[1]) || "No evidence recorded yet." }}</p>
+                    }
+                    <a [href]="'#/Lab/' + id">Attempt the debugging exercise</a>
+                  </details>
                   <div class="chips">
                     @for (w of weeks.slice(0, 16); track w) {
                       <a
@@ -1535,6 +1696,29 @@
             <a href="#/Dashboard">Return home</a>
           } @else {
             @if (page === "Revision") {
+              <article>
+                <h2>Today's active recall</h2>
+                <a [href]="'#/Guided/' + current + '/0/recall'"
+                  >Explain today's engineering decision from memory</a
+                >
+                <h3>Priority spaced reviews</h3>
+                @for (c of priorityReviews; track c.key) {
+                  <a
+                    class="line"
+                    [href]="
+                      '#/' +
+                      (c.kind === 'Concept' ? 'Guided' : c.kind) +
+                      '/' +
+                      c.day +
+                      '/' +
+                      c.index
+                    "
+                    >{{ c.title }} · {{ c.rating }} · due {{ c.due }}</a
+                  >
+                } @empty {
+                  <p>No concept, DSA or interview cards are due.</p>
+                }
+              </article>
               <div class="chips">
                 @for (
                   qt of ["Lessons", "Concept", "DSA", "Interviews"];

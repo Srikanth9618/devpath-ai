@@ -1,4 +1,5 @@
 export interface Day {
+  fault?: [string,string];
   references?: string[];
   example?: { lang: string; code: string; explain: string; output: string };
   cases?: string[][];
@@ -104,6 +105,7 @@ export function valid(x: unknown): x is Data {
       ].includes(v);
     if (/^(guided|memory)\d+_\d+_[0-3]$/.test(k)) return true;
     if (/^bug\d+$/.test(k)) return true;
+    if (/^(speech|strategy)\d+_[0-3]$/.test(k)) return true;
     if (/^proof_\d+_\d+$/.test(k)) return true;
     if (/^ability_\d+_\d+$/.test(k)) return /^[1-5]$/.test(v);
     if (k === "mode")

@@ -1,3 +1,4 @@
+import { SpeakingRecorder } from "./speaking-recorder";
 import { PublicNotes } from "./public-notes";
 import { StudyFlow, flowTitle } from "./flow";
 import { drills, checklist } from "./reviews";
@@ -72,6 +73,7 @@ import {
   selector: "academy-page",
   imports: [
     StudyFlow,
+    SpeakingRecorder,
     SearchPanel,
     Insights,
     ReactiveFormsModule,
@@ -233,17 +235,42 @@ export class Academy extends Storage {
   }
   stage = 0;
   reveal = false;
+  referenceLevel = 0;
+  readonly frontendBridges = [
+    [
+      "A salary field returns a string. Where should conversion happen?",
+      "Convert at the form boundary, validate a finite positive baseline and send a typed number. Test empty text and zero separately.",
+    ],
+    [
+      "A search box fires three requests. How can an old result replace the newest one?",
+      "Trace the response order. Use switchMap for replaceable reads and test by delaying the first response.",
+    ],
+    [
+      "A list reorders after sorting. How do you preserve the right row editor?",
+      "Track a stable entity ID. Reorder two rows with unsaved edits and verify each editor follows its entity.",
+    ],
+    [
+      "Two form components unexpectedly share draft values. What would you inspect?",
+      "Check the provider scope and whether both instances received the same mutable default object. Mount two editors and change only one.",
+    ],
+    [
+      "A nested object changes but a computed view stays stale. Why?",
+      "Trace which signal the computed value reads. Replace the changed object through a signal update and verify the derived value.",
+    ],
+    [
+      "An import preview breaks on quoted commas. Which layer owns parsing?",
+      "Put CSV parsing behind a tested adapter. Present structured rows to the component and test a quoted field with an embedded comma.",
+    ],
+    [
+      "A user double-clicks Submit. How do you avoid a duplicate record?",
+      "Disable repeated submissions while pending and use an idempotency key at the API. Test the retry after a lost response.",
+    ],
+  ];
   focusLearning = false;
   get guidedKey() {
     return "guided" + this.id + "_" + this.sub + "_" + this.stage;
   }
-  readonly bugEdits: Record<number,[string,string,string]> = {
-    1:["/old","/new","The percentage uses the original salary as its baseline. Test a doubling and expect 100%."],
-    2:["enumerate([17,55,42],1)","enumerate([17,55,42],0)","Attempt numbers start at one. A correct first guess must report one."],
-    3:[".casefold()","","Normalize before counting. Red and red must contribute to the same key."],
-    4:["items=None","items=[]","A default list survives across calls. Call twice with no explicit list and check that the outputs are independent."],
-    6:["csv.DictReader(f)","csv.DictReader(f, quoting=csv.QUOTE_NONE)","Ignoring CSV quotes splits the item at its embedded comma. Test a quoted field containing a comma."]
-  };
+
   get day() {
     return this.days[this.id - 1];
   }
@@ -667,6 +694,16 @@ export class Academy extends Storage {
   ratings = ratings;
   get flashcards() {
     return cards(this.days, this.data(), this.one);
+  }
+  get priorityReviews() {
+    const rank = (rating: string) =>
+      rating === "Forgot" ? 0 : rating === "Difficult" ? 1 : 2;
+    return this.flashcards
+      .filter((c) => c.due <= this.today)
+      .sort(
+        (a, b) => rank(a.rating) - rank(b.rating) || a.due.localeCompare(b.due),
+      )
+      .slice(0, 5);
   }
   get visibleCards() {
     return this.flashcards.filter(

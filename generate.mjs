@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const { days, project } = JSON.parse(fs.readFileSync("outline.json"));
+const bugEdits = JSON.parse(fs.readFileSync("bug-edits.json"));
+assert.equal(bugEdits.length, 120);
 const refs = JSON.parse(fs.readFileSync("resources.json"));
 assert.equal(refs.length, 120);
 const bank = JSON.parse(fs.readFileSync("dsa.json"));
@@ -79,6 +81,7 @@ for (const [i, d] of days.entries()) {
   Object.assign(d, {
     references: d.topics.map((_, j) => topicLinks[d.id + "_" + j] || ""),
     example: examples[i],
+    fault: bugEdits[i],
     cases: scenarios.get(d.id),
     solution: solutions[d.dsa],
     walk: traces[d.dsa],
@@ -145,7 +148,7 @@ fs.writeFileSync(
           "Draft",
           "Draft",
           "Pending",
-          "Daily and DSA fixtures",
+          "Daily example, debugging fault and DSA fixtures",
           "Independent technical review and topic-specific resources outstanding",
         ].join(" | "),
       )

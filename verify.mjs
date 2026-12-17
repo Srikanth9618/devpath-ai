@@ -102,7 +102,7 @@ console.log("9 Day 1 Python snippets passed");
 const daily = [...read("examples-0.json"), ...read("examples-60.json")];
 const { PGlite } = await import("@electric-sql/pglite");
 const database = new PGlite();
-for (const [i, d] of daily.entries()) {
+async function execute(d) {
   let got;
   if (d.lang === "Python") {
     py.globals.set("snippet", d.code);
@@ -120,7 +120,21 @@ for (const [i, d] of daily.entries()) {
     );
     got = logs.join("\n");
   }
-  assert.equal(got, d.output, "Day " + (i + 1));
+  return got;
 }
+const bugs = read("bug-edits.json");
+for (const [i, d] of daily.entries()) {
+  assert.equal(await execute(d), d.output, "Reference day " + (i + 1));
+  const [from, to] = bugs[i];
+  assert.ok(d.code.includes(from));
+  let observed;
+  try {
+    observed = await execute({ ...d, code: d.code.replace(from, to) });
+  } catch (error) {
+    observed = String(error);
+  }
+  assert.notEqual(observed, d.output, "Fault undetected on day " + (i + 1));
+}
+console.log("120 faulty examples distinguished from their repairs");
 await database.close();
 console.log(daily.length, "daily example outputs verified");
