@@ -29,3 +29,9 @@ Study schedule suggestions and quick modes, project checklists, English prompts,
 ## Limitations
 
 Keep private JSON backups. Guest data can be evicted. Non-note changes to the same field can overwrite each other. Topic identifiers depend on stable positions. Reminders need the app open or a calendar import. Timers attribute sessions to the stop date. Readiness uses self-reported evidence. No salary or hiring outcome is guaranteed.
+
+## DevPath 2.0 continuation checkpoint
+
+Guided practice is available at #/Guided/DAY/TOPIC (topic is zero-based). The dashboard links directly to speaking, DSA, engineering and recall. Every lesson links to guided practice and has a four-field personal memory card. Guided answers and cards use additive validated fields in the existing IndexedDB and backup schema. No migration rewrites existing records.
+
+Coverage is structural across 120 days. The guided exercises reuse existing topic scenarios, daily implementations, executable examples and interview questions. Independent editorial review remains pending. The enhanced English, DSA, debugging, architecture, AI review, weekly assessments, evidence-based mastery, adaptive revision and complete interface redesign still require work against the 2.0 brief. Next implement interactive debugging with tested faults and fixes, then validate original activities day by day. Existing per-day review status remains in CURRICULUM_STATUS.md.

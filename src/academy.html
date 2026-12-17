@@ -1,5 +1,6 @@
 <div
   class="shell"
+  [class.guidedFocus]="page === 'Guided' && focusLearning"
   [class.compact]="collapsed"
   [class.open]="menu"
   [attr.data-theme]="read('theme', 'System')"
@@ -115,7 +116,12 @@
             <div>
               <small>Personal academy</small>
               <h1>Learning dashboard</h1>
-            </div>
+              <p>{{ day.cases?.[0]?.[0] || day.question }}</p>
+              <a class="btn primary" [href]="'#/Guided/' + current"
+                >Think like an engineer</a
+              >
+            <nav aria-label="Daily missions" class="chips">
+<a [href]="'#/English/'+current">Speak with confidence</a><a [href]="'#/DSA/'+current">Train logical thinking</a><a [href]="'#/Guided/'+current+'/0/recall'">Make knowledge stick</a></nav></div>
             <a class="btn" href="#/Timer"
               ><i data-lucide="clock"></i
               >{{
@@ -308,6 +314,98 @@
               <a href="#/Roadmap">Explore the roadmap →</a>
             </article>
           </div>
+        } @else if (page === "Guided") {
+          <article>
+            <small>Day {{ id }} · {{ day.topics[sub] }}</small>
+            <h1>
+              {{
+                [
+                  "Reason through the problem",
+                  "Build independently",
+                  "Predict and validate",
+                  "Explain from memory",
+                ][stage]
+              }}
+            </h1>
+            <nav class="chips" aria-label="Practice stages">
+              @for (
+                label of ["Reason", "Build", "Validate", "Recall"];
+                track label
+              ) {
+                <button
+                  [attr.aria-pressed]="stage === $index"
+                  (click)="stage = $index; reveal = false"
+                >
+                  {{ label }}
+                </button>
+              }
+            </nav>
+            <h2>
+              {{
+                [
+                  day.cases?.[sub]?.[0],
+                  day.exercise,
+                  "Predict the output before running this example.",
+                  day.question,
+                ][stage]
+              }}
+            </h2>
+            @if (stage === 2) {
+              <pre>{{ day.example?.code }}</pre>
+            }
+            <label
+              >Your answer or implementation evidence<textarea
+                [value]="read(guidedKey)"
+                (input)="
+                  put(guidedKey, $any($event.target).value); reveal = false
+                "
+              ></textarea>
+            </label>
+            @if (stage === 1) {
+              <p>
+                Run your implementation. Record an input, the expected result
+                and the observed result.
+              </p>
+            } @else {
+              <button
+                [disabled]="!read(guidedKey).trim()"
+                (click)="reveal = true"
+              >
+                Compare with reference
+              </button>
+              @if (reveal) {
+                <p>
+                  {{
+                    [
+                      day.cases?.[sub]?.[1],
+                      "",
+                      day.example?.output,
+                      day.answer,
+                    ][stage]
+                  }}
+                </p>
+                @if (stage === 2) {
+                  <p>{{ day.example?.explain }}</p>
+                }
+              }
+            }
+            @if (stage < 3) {
+              <button
+                class="primary"
+                (click)="stage = stage + 1; reveal = false"
+              >
+                Next activity
+              </button>
+            }
+            <p>{{ status() }}</p>
+            <div class="chips">
+              <button (click)="focusLearning = !focusLearning">
+                {{ focusLearning ? "Exit focus" : "Focus mode" }}</button
+              ><a [href]="'#/Concept/' + id + '/' + sub">Reference lesson</a
+              ><a [href]="'#/English/' + id">Practice speaking</a
+              ><a [href]="'#/DSA/' + id">Practice DSA</a>
+            </div>
+          </article>
         } @else if (["Today", "Lesson", "Concept"].includes(page)) {
           <div class="row">
             <small>Day {{ id }} / 120 · Essential</small
@@ -316,6 +414,9 @@
             </button>
           </div>
           <h1>{{ day.topics[sub] }}</h1>
+          <a class="btn" [href]="'#/Guided/' + id + '/' + sub"
+            >Guided practice</a
+          >
           <article>
             <h2>Public quick note · Day {{ id }}</h2>
             @if (shared.editor() && shared.loaded()) {
@@ -462,7 +563,10 @@
             </button>
           </article>
           <article>
-            <h2>Personal notes</h2>
+            <details><summary>My memory card</summary>
+@for(label of ["Recall question","Answer in my own words","Example or counterexample","When I would apply this"];track label;let n=$index){
+<label>{{label}}<input [value]="read('memory'+id+'_'+sub+'_'+n)" (input)="put('memory'+id+'_'+sub+'_'+n,$any($event.target).value)"/></label>}
+</details><h2>Personal notes</h2>
             <p>
               Private to this browser or your connected private account. Never
               published as a quick note.

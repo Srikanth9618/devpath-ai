@@ -154,6 +154,7 @@ export class Academy extends Storage {
     Settings: "settings",
   };
   pages = [
+    "Guided",
     "Lesson",
     "Concept",
     "Search",
@@ -229,6 +230,12 @@ export class Academy extends Storage {
         1 + (Date.parse(this.today) - Date.parse(this.start)) / 86400000,
       ),
     );
+  }
+  stage = 0;
+  reveal = false;
+  focusLearning = false;
+  get guidedKey() {
+    return "guided" + this.id + "_" + this.sub + "_" + this.stage;
   }
   get day() {
     return this.days[this.id - 1];
@@ -397,7 +404,9 @@ export class Academy extends Storage {
       this.page = this.pages.includes(p) ? p : "Not found";
       this.id =
         Number.isInteger(+n) && +n >= 1 && +n <= 120 ? +n : this.current;
-      this.sub = p === "Concept" ? +c || 0 : 0;
+      this.stage = p === "Guided" && parts[3]?.path === "recall" ? 3 : 0;
+      this.reveal = false;
+      this.sub = p === "Concept" || p === "Guided" ? +c || 0 : 0;
       this.linkIndex = n ? Number(n) - 1 : -1;
       this.linkGroup = Number(c) || 0;
       if (p !== "Search") {

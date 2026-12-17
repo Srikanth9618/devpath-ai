@@ -528,3 +528,12 @@ canvas {
     padding: 2px 7px;
   }
 }
+.shell.guidedFocus aside,
+.shell.guidedFocus header {
+  display: none;
+}
+.shell.guidedFocus .main {
+  margin-left: 0;
+  max-width: 54rem;
+  margin-inline: auto;
+}
