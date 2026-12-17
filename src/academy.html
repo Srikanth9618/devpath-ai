@@ -14,7 +14,7 @@
   }
   <aside>
     <a class="brand" href="#/Dashboard"
-      ><img src="mark.svg" width="34" alt="" />DevPath <b>AI</b></a
+      ><img src="mark.svg" width="34" alt="" />DevPath <b>AI 2.0</b></a
     >
     @for (g of groups; track g) {
       <small>{{ g[0] }}</small>
@@ -873,6 +873,12 @@
                   }
                 }
                 @case ("Lab") {
+@if(bugEdits[id];as fault){@if(day.example;as sample){
+<h2>Find the bug</h2><p>The expected output is <code>{{sample.output}}</code>. Trace the program and identify the first incorrect operation.</p>
+<pre>{{sample.code.replace(fault[0],fault[1])}}</pre>
+<label>Your diagnosis and regression test<input [value]="read('bug'+id)" (input)="put('bug'+id,$any($event.target).value)"/></label>
+@if(read('bug'+id).trim()){<details><summary>Compare diagnosis and repair</summary><p>{{fault[2]}}</p><pre>{{sample.code}}</pre></details>}
+}}
                   <details class="machine">
                     <summary>Machine coding · 45 minutes</summary>
                     @for (item of machines; track item; let j = $index) {

@@ -103,6 +103,7 @@ export function valid(x: unknown): x is Data {
         "Independent",
       ].includes(v);
     if (/^(guided|memory)\d+_\d+_[0-3]$/.test(k)) return true;
+    if (/^bug\d+$/.test(k)) return true;
     if (/^proof_\d+_\d+$/.test(k)) return true;
     if (/^ability_\d+_\d+$/.test(k)) return /^[1-5]$/.test(v);
     if (k === "mode")

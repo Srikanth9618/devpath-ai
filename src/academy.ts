@@ -237,6 +237,13 @@ export class Academy extends Storage {
   get guidedKey() {
     return "guided" + this.id + "_" + this.sub + "_" + this.stage;
   }
+  readonly bugEdits: Record<number,[string,string,string]> = {
+    1:["/old","/new","The percentage uses the original salary as its baseline. Test a doubling and expect 100%."],
+    2:["enumerate([17,55,42],1)","enumerate([17,55,42],0)","Attempt numbers start at one. A correct first guess must report one."],
+    3:[".casefold()","","Normalize before counting. Red and red must contribute to the same key."],
+    4:["items=None","items=[]","A default list survives across calls. Call twice with no explicit list and check that the outputs are independent."],
+    6:["csv.DictReader(f)","csv.DictReader(f, quoting=csv.QUOTE_NONE)","Ignoring CSV quotes splits the item at its embedded comma. Test a quoted field containing a comma."]
+  };
   get day() {
     return this.days[this.id - 1];
   }
