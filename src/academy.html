@@ -511,7 +511,7 @@
               >
             }
             @if (flowTitle(id); as title) {
-              @defer (on viewport) {
+              @defer (on idle) {
                 <study-flow [title]="title" />
               } @placeholder {
                 <p>Loading {{ title }}…</p>
