@@ -36,8 +36,10 @@ test("guest study and restore", async ({ page: p }) => {
   const download = p.waitForEvent("download");
   await p.getByText("Export all").click();
   const file = await (await download).path();
-  p.on("dialog", (d) => d.accept());
+  await p.getByLabel("Theme").selectOption("Light");
+  const accepted = p.waitForEvent("dialog").then(dialog => dialog.accept());
   await p.locator("[type=file]").setInputFiles(file);
+  await accepted;
   await expect(p.locator(".shell")).toHaveAttribute("data-theme", "Dark");
 });
 for (const width of [320, 375, 768, 1024, 1440])
