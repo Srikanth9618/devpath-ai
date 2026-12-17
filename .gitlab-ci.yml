@@ -5,11 +5,11 @@ deploy-pages:
   resource_group: pages
   variables:
     GIT_DEPTH: "0"
-    RELEASE_VERSION: "v2.0.1"
+    RELEASE_VERSION: "v3.0.0"
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   script:
-    - case "$RELEASE_VERSION" in v1.0.0|v2.0.0|v2.0.1) ;; *) exit 1 ;; esac
+    - case "$RELEASE_VERSION" in v1.0.0|v2.0.0|v2.0.1|v3.0.0) ;; *) exit 1 ;; esac
     - git checkout --detach "refs/tags/$RELEASE_VERSION"
     - npm ci
     - npm run lint
