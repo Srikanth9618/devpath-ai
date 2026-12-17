@@ -47,7 +47,7 @@
         aria-label="Open navigation"
         (click)="menu = true"
       >
-        <i data-lucide="menu"></i>
+        <i data-lucide="menu"></i> Menu
       </button>
       <label class="search"
         ><i data-lucide="search"></i
@@ -64,6 +64,7 @@
       }}</a>
     </header>
     <main>
+      @if(page!=="Dashboard"){<nav class="location" aria-label="Current location"><a href="#/Dashboard">Home</a><span aria-hidden="true"> / </span><span>{{page==="Concept"||page==="Lesson"||page==="Today"?"Lesson · Day "+id:page}}</span></nav>}
       @if (
         owner === "guest" &&
         github.last() &&
@@ -116,17 +117,7 @@
             <div>
               <small>Personal academy</small>
               <h1>Learning dashboard</h1>
-              <p>{{ day.cases?.[0]?.[0] || day.question }}</p>
-              <a class="btn primary" [href]="'#/Guided/' + current"
-                >Think like an engineer</a
-              >
-              <nav aria-label="Daily missions" class="chips">
-                <a [href]="'#/English/' + current">Speak with confidence</a
-                ><a [href]="'#/DSA/' + current">Train logical thinking</a
-                ><a [href]="'#/Guided/' + current + '/0/recall'"
-                  >Make knowledge stick</a
-                >
-              </nav>
+
             </div>
             <a class="btn" href="#/Timer"
               ><i data-lucide="clock"></i
@@ -138,7 +129,7 @@
               }}</a
             >
           </div>
-          <p>
+          <p class="device-status">
             {{
               owner === "guest"
                 ? "Guest mode · Your work is saved in this browser on
@@ -182,6 +173,7 @@
               </div>
             </div>
           </section>
+          <nav aria-label="Practice shortcuts" class="practice-links"><a [href]="'#/Guided/'+current">Engineering practice</a><a [href]="'#/English/'+current">Speaking practice</a><a [href]="'#/DSA/'+current">Coding practice</a><a href="#/Revision">Review what I learned</a></nav>
           <div class="stats">
             @for (
               m of [
@@ -467,44 +459,6 @@
           <a class="btn" [href]="'#/Guided/' + id + '/' + sub"
             >Guided practice</a
           >
-          <article>
-            <h2>Public quick note · Day {{ id }}</h2>
-            @if (shared.editor() && shared.loaded()) {
-              <label
-                >Public text · Anyone can read it. Auto-publishes after 8
-                seconds.
-                <textarea
-                  maxlength="4000"
-                  [value]="
-                    shared.drafts()[id]?.text ?? shared.notes()[id] ?? ''
-                  "
-                  (input)="shared.edit(id, $any($event.target).value)"
-                ></textarea>
-              </label>
-              <button
-                class="primary"
-                [disabled]="shared.working() || !shared.unsent"
-                (click)="shared.publish()"
-              >
-                Publish now
-              </button>
-            } @else {
-              <p style="white-space: pre-wrap; overflow-wrap: anywhere">
-                {{
-                  shared.notes()[id] ||
-                    (shared.loaded() ? "No public note yet." : "")
-                }}
-              </p>
-              <a href="#/Settings">Publisher settings</a>
-            }
-            <button
-              (click)="shared.refresh(true)"
-              [disabled]="shared.working()"
-            >
-              Refresh public notes
-            </button>
-            <p role="status">{{ shared.message() }}</p>
-          </article>
           <nav class="chips">
             @for (t of day.topics; track $index; let j = $index) {
               <a
@@ -528,7 +482,10 @@
                 }}</a>
               </p>
             }
-            <h3>1 · Fundamentals</h3>
+            <section class="concept-start"><h2>What do you think {{day.topics[sub]}} means?</h2>
+<label>Your first guess<input [value]="read('guess'+id+'_'+sub)" (input)="put('guess'+id+'_'+sub,$any($event.target).value)" placeholder="Use your own words or recall a similar situation"/></label>
+<details><summary>Explore the concept</summary>
+<div class="concept-path"><div><small>Topic</small><strong>{{day.topics[sub]}}</strong></div><span aria-hidden="true">→</span><div><small>Where it matters</small><p>{{day.cases?.[sub]?.[0]}}</p></div></div>
             @if (id > 112) {
               <p>{{ day.answer }}</p>
             }
@@ -543,6 +500,7 @@
               <h2>Learn the concept</h2>
               <p>{{ quick }}</p>
             }
+            </details></section>
             @if (day.references?.[sub]; as ref) {
               <a
                 class="line"
@@ -560,8 +518,16 @@
               }
             }
             @if (day.cases?.[sub]; as scenario) {
-              <h3>2 · Professional application</h3>
+              <h3>Check your understanding</h3>
+<p>Which response best addresses this situation?</p>
               <p>{{ scenario[0] }}</p>
+<div class="answer-options">@for(option of day.checks?.[sub];track option;let n=$index){
+<button [attr.aria-pressed]="read('choice'+id+'_'+sub)===(''+n)" (click)="put('choice'+id+'_'+sub,''+n)">{{option}}</button>
+}</div>
+@if(read('choice'+id+'_'+sub)!==''){
+<p role="status">{{day.checks?.[sub]?.[+read('choice'+id+'_'+sub)]===scenario[1]?'Correct. Explain why this response fits before you continue.':'Try again. Identify the constraint in the question, then compare the actions.'}}</p>
+}
+<label>Practice · Describe your own solution and a test for it<input [value]="read('apply'+id+'_'+sub)" (input)="put('apply'+id+'_'+sub,$any($event.target).value)"/></label>
               <details>
                 <summary>Compare your approach</summary>
                 <p>{{ scenario[1] }}</p>
@@ -611,6 +577,44 @@
                   : "Complete concept"
               }}
             </button>
+          </article>
+          <article>
+            <h2>Public quick note · Day {{ id }}</h2>
+            @if (shared.editor() && shared.loaded()) {
+              <label
+                >Public text · Anyone can read it. Auto-publishes after 8
+                seconds.
+                <textarea
+                  maxlength="4000"
+                  [value]="
+                    shared.drafts()[id]?.text ?? shared.notes()[id] ?? ''
+                  "
+                  (input)="shared.edit(id, $any($event.target).value)"
+                ></textarea>
+              </label>
+              <button
+                class="primary"
+                [disabled]="shared.working() || !shared.unsent"
+                (click)="shared.publish()"
+              >
+                Publish now
+              </button>
+            } @else {
+              <p style="white-space: pre-wrap; overflow-wrap: anywhere">
+                {{
+                  shared.notes()[id] ||
+                    (shared.loaded() ? "No public note yet." : "")
+                }}
+              </p>
+              <a href="#/Settings">Publisher settings</a>
+            }
+            <button
+              (click)="shared.refresh(true)"
+              [disabled]="shared.working()"
+            >
+              Refresh public notes
+            </button>
+            <p role="status">{{ shared.message() }}</p>
           </article>
           <article>
             <details>
@@ -883,7 +887,7 @@
                     >
                     <p>{{ prob[1] }}</p>
                     <details>
-                      <summary>Baseline and first hint</summary>
+                      <summary>Give me the core logic</summary><p>{{prob[2]}}</p>
                       {{ day.walk?.[0] }}
                     </details>
                     <details>
@@ -904,7 +908,13 @@
                     rel="noopener noreferrer"
                     >Open problem ↗</a
                   >
-                  @if (day.solution; as sol) {
+                  @if(day.walk;as trace){
+<h3>Test your reasoning</h3><p>Predict the result for these arguments: {{stringify(trace[2])}}</p>
+<label>Expected result (JSON)<input [value]="read('dsapredict'+id)" (input)="put('dsapredict'+id,$any($event.target).value)"/></label>
+@if(read('dsapredict'+id)){<p role="status">{{matchesPrediction(read('dsapredict'+id),trace[3])?'Correct for this input.':'Check your trace and JSON format.'}}</p>}
+<details><summary>Show expected result</summary>{{stringify(trace[3])}}</details>
+}
+@if (day.solution; as sol) {
                     <p>
                       Arguments · {{ stringify(sol.input) }} →
                       {{ stringify(sol.output) }}
@@ -930,8 +940,8 @@
                       </p>
                       <h3>Python</h3>
                       <pre><code [innerHTML]="sol.python | python"></code></pre>
-                      <h3>JavaScript</h3>
-                      <pre>{{ sol.javascript }}</pre>
+                      <details><summary>Optional JavaScript version</summary>
+                      <pre>{{ sol.javascript }}</pre></details>
                     </details>
                   }
                 }

@@ -267,6 +267,10 @@ export class Academy extends Storage {
     ],
   ];
   focusLearning = false;
+  matchesPrediction(raw:string, expected:unknown) {
+    try { return JSON.stringify(JSON.parse(raw))===JSON.stringify(expected); }
+    catch { return false; }
+  }
   get guidedKey() {
     return "guided" + this.id + "_" + this.sub + "_" + this.stage;
   }

@@ -83,6 +83,13 @@ for (const [i, d] of days.entries()) {
     example: examples[i],
     fault: bugEdits[i],
     cases: scenarios.get(d.id),
+    checks: scenarios.get(d.id).map(([question,answer],j)=>{
+      const pool = [...scenarios.get(d.id),...scenarios.get(d.id%120+1),...scenarios.get(1)].filter(pair=>pair[1]!==answer);
+      const options=[...new Set(pool.map(pair=>pair[1]))].slice(0,2);
+      assert.equal(options.length,2,question);
+      options.splice((d.id*7+j)%3,0,answer);
+      return options;
+    }),
     solution: solutions[d.dsa],
     walk: traces[d.dsa],
     problem: bank[d.dsa],
@@ -116,6 +123,7 @@ fs.writeFileSync(
         problem,
         solution,
         references,
+        checks,
         walk,
         example,
         cases,
